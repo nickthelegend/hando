@@ -139,7 +139,11 @@ async function main() {
       if (local) await pub.request({method:'qore_devMine',params:[6]});
       if (await pub.readContract({address:dep.settlement,abi:abi('FhishSettlement'),functionName:'verifyResult',
         args:[BigInt(info.batchId),BigInt(info.seq),movement,info.postedDigest,info.proof]})) {
-        log.data.receipt.batch=info; log.data.status='Encrypted result finalized'; log.save();
+        const posted=await (await fetch(relayer+'/batch/'+info.batchId)).json();
+        const chainBatch=await pub.readContract({address:dep.settlement,abi:abi('FhishSettlement'),functionName:'batches',args:[BigInt(info.batchId)]});
+        assert.equal(posted.root,chainBatch[3]);
+        log.data.receipt.batch={...info,root:posted.root,tx:posted.tx,finalAt:Number(chainBatch[5])};
+        log.data.status='Encrypted result finalized'; log.save();
         if (local) {
           const committee=json(path.join(ROOT,'.data/local/keys/public.json')).nodes.map(n=>n.mldsaKeyHash);
           const opened=await userDecrypt({network,pub,wallet:owner.wallet,dep,handle:movement,sealKeys:ownerSeal,nodeUrls,committeeKeyHashes:committee});
