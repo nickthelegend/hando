@@ -1,0 +1,90 @@
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.28;
+
+import {BlindBuyer} from "../src/BlindBuyer.sol";
+import {TokenApp, FhishToken} from "fhish/src/usecases/TokenApp.sol";
+import {externalEuint64, externalEbool, euint64} from "fhish/src/FHE.sol";
+import {FhishBase, Vm, FhishExecutor} from "fhish/test/utils/FhishBase.sol";
+import {Pqc} from "fhish/test/utils/PqcHarness.sol";
+
+contract BlindBuyerTest is FhishBase {
+    BlindBuyer buyer;
+    FhishToken cash;
+    bytes sellerKey;
+    bytes agentKey;
+    mapping(bytes32 => uint256) values;
+
+    function setUp() public override {
+        super.setUp();
+        sellerKey = Pqc.pk(31);
+        agentKey = Pqc.pk(32);
+        cash = new FhishToken(executor, oracle, FhishToken.Mode.Native, address(0), 1, 0, "Unit", "U");
+        buyer = new BlindBuyer(cash, alice, keccak256(agentKey));
+        cash.wrap{value: 20}(address(buyer), 20);
+    }
+
+    function candidate(address payee, bool allowed) private returns (BlindBuyer.Candidate memory) {
+        bytes32 id = keccak256(abi.encode(payee, allowed));
+        values[id] = allowed ? 1 : 0;
+        (bytes32 h, bytes memory p) = _input(address(buyer), address(this), id, 0);
+        return BlindBuyer.Candidate(payee, keccak256(sellerKey), externalEbool.wrap(h), p);
+    }
+
+    function configure(bool allowed, uint64 limit) private {
+        BlindBuyer.Candidate[] memory roster = new BlindBuyer.Candidate[](2);
+        roster[0] = candidate(address(this), allowed);
+        roster[1] = candidate(address(cash), !allowed);
+        bytes32 id = keccak256(abi.encode("limit", limit));
+        values[id] = limit;
+        (bytes32 h, bytes memory p) = _input(address(buyer), address(this), id, 5);
+        buyer.configure(TokenApp.Input(externalEuint64.wrap(h), p), roster);
+    }
+
+    // Interpret the actual executor instructions over known test vectors.
+    function evaluate() private {
+        Vm.Log[] memory logs = vm.getRecordedLogs();
+        for (uint i; i < logs.length; ++i) {
+            if (logs[i].emitter != address(executor) || logs[i].topics[0] != FhishExecutor.FheOp.selector) continue;
+            (FhishExecutor.Op op, bytes32 a, bytes32 b, bytes32 c,) =
+                abi.decode(logs[i].data, (FhishExecutor.Op,bytes32,bytes32,bytes32,bytes32));
+            uint256 v;
+            if (op == FhishExecutor.Op.Input) v = values[a];
+            else if (op == FhishExecutor.Op.Trivial) v = uint256(a);
+            else if (op == FhishExecutor.Op.Select) v = values[a] == 1 ? values[b] : values[c];
+            else if (op == FhishExecutor.Op.Le) v = values[a] <= values[b] ? 1 : 0;
+            else if (op == FhishExecutor.Op.Sub) v = values[a] - values[b];
+            else if (op == FhishExecutor.Op.Add) v = values[a] + values[b];
+            else revert("unexpected operation");
+            values[logs[i].topics[2]] = v;
+        }
+    }
+    function exercise(bool allowed, uint64 limit, uint64 price, uint64 paid) private {
+        configure(allowed, limit);
+        BlindBuyer.Offer memory o = BlindBuyer.Offer(address(this), price, uint64(block.timestamp), keccak256("paper"));
+        bytes32 quote = buyer.offerDigest(o);
+        bytes memory sig = Pqc.sign(31, quote);
+        bytes memory order = Pqc.sign(32, buyer.orderDigest(quote));
+        vm.prank(alice);
+        buyer.accept(o, sellerKey, sig, agentKey, order);
+        evaluate();
+        assertEq(values[euint64.unwrap(cash.confidentialBalanceOf(address(this)))], paid);
+        assertEq(values[euint64.unwrap(cash.confidentialBalanceOf(address(buyer)))], 20 - paid);
+        vm.expectRevert("agent or consumed");
+        vm.prank(alice);
+        buyer.accept(o, sellerKey, sig, agentKey, order);
+    }
+    function testInclusiveCeiling() public { exercise(true, 9, 9, 9); }
+    function testOverLimit() public { exercise(true, 8, 9, 0); }
+    function testDeniedSupplier() public { exercise(false, 12, 9, 0); }
+    function testInsufficientFunding() public { exercise(true, 21, 21, 0); }
+    function testChangedPriceInvalidatesSignature() public {
+        configure(true, 9);
+        BlindBuyer.Offer memory o = BlindBuyer.Offer(address(this), 8, uint64(block.timestamp), bytes32(0));
+        bytes memory sig = Pqc.sign(31, buyer.offerDigest(o));
+        ++o.price;
+        vm.expectRevert("supplier signature");
+        vm.prank(alice);
+        buyer.accept(o, sellerKey, sig, agentKey, "");
+        assertFalse(buyer.consumed());
+    }
+}
