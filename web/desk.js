@@ -31,7 +31,11 @@ function paint(){
   if(v)r.append(make('p',v.messages+' signed messages checked on '+v.network+' at block '+v.block.toLocaleString()+'.'));
   if(run.error)r.append(make('p',run.error));
   if(!run.receipt)r.append(make('p','No payment receipt for this session.'));
-  else r.append(make('p','Payment amount and eligibility remain sealed.'));
+  else {
+    const receipt=run.receipt;
+    r.append(make('p',receipt.batch?'Batch '+receipt.batch.batchId+' · inclusion verified for the encrypted movement.':'Order recorded at block '+receipt.block+'.'));
+    r.append(make('p','Payment amount and eligibility remain sealed.'));
+  }
   const details=make('details','');details.append(make('summary','Inspect evidence'));
   if(run.receipt)details.append(make('code',run.receipt.tx));
   const a=make('a','Open signed session ↗');a.href='/runs/'+run.id+'.json';a.target='_blank';a.rel='noopener';details.append(a);r.append(details);
