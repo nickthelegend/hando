@@ -8,7 +8,7 @@ The default e2e uses the running devchain on 8645, gateway on 8701 and decryptio
 
 ## Diana
 
-**BLOCKED** until Blind Buyer has funded, registered owner and agent accounts with accessible signing paths. Supply the EVM private key **file paths**, native CLI keyring aliases and PQ key aliases for those same accounts. The two payout addresses need registered Fhish seal keys. The owner needs sufficient test QOR for deployment, configuration, wrapping and native fees. The agent needs gas for the scoped payment and native window. Install the QoreChain CLI with the hybrid cosign command on the signing host.
+**BLOCKED** until Blind Buyer has funded, registered owner and agent accounts with accessible signing paths. Supply the EVM private key **file paths**, and registered ML-DSA-87 seed **file paths** for those same accounts. The two payout addresses need registered Fhish seal keys. The owner needs sufficient test QOR for deployment, configuration, wrapping and native fees. The agent needs gas for the scoped payment and native window. The runner uses the QoreSign package from Fhish’s install.
 
 Set `BB_DIANA_CONFIG` to a private operator JSON file outside the repo with this shape. Values in angle brackets describe fields.
 
@@ -16,12 +16,10 @@ Set `BB_DIANA_CONFIG` to a private operator JSON file outside the repo with this
 {
   "owner": {
     "evmKeyFile": "<absolute path containing a 0x-prefixed private key>",
-    "keyring": "<owner alias>", "pqKey": "<registered PQ alias>",
-    "nativeAddress": "<owner qor1 address>", "policyFile": "<private JSON path>"
+    "pqSeedFile": "<owner ML-DSA seed path>", "policyFile": "<private JSON path>"
   },
   "agent": {
-    "evmKeyFile": "<agent key path>", "keyring": "<agent alias>",
-    "pqKey": "<agent PQ alias>", "nativeAddress": "<agent qor1 address>"
+    "evmKeyFile": "<agent key path>", "pqSeedFile": "<agent ML-DSA seed path>"
   },
   "payees": ["<Folio Mill EVM address>", "<Ochre Press EVM address>"]
 }
