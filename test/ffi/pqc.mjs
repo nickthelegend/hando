@@ -1,0 +1,1 @@
+../../../fhish-qore/packages/contracts/test/ffi/pqc.mjs

@@ -1,0 +1,9 @@
+[profile.default]
+solc_version = "0.8.28"
+evm_version = "cancun"
+optimizer = true
+via_ir = true
+ffi = true
+libs = []
+allow_paths = ["../fhish-qore/packages/contracts"]
+remappings = ["fhish/=../fhish-qore/packages/contracts/", "forge-std/=../fhish-qore/packages/contracts/lib/forge-std/src/"]
