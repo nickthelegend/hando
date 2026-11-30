@@ -72,7 +72,7 @@ function paint() {
         "p",
         v.messages +
           " signed messages checked on " +
-          v.network +
+          (v.network === "local" ? "the Fhish devchain" : "Diana") +
           " at block " +
           v.block.toLocaleString() +
           ".",

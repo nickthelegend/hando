@@ -266,7 +266,7 @@ h2 {
     monospace;
   color: #72403b;
 }
-.offer {
+.sheet .offer {
   display: flex;
   justify-content: space-between;
   gap: 10px;
@@ -274,17 +274,17 @@ h2 {
   padding: 17px 0;
   border-bottom: 1px solid var(--line);
 }
-.offer:last-child {
+.sheet .offer:last-child {
   border: 0;
 }
-.offer strong,
-.offer small {
+.sheet .offer strong,
+.sheet .offer small {
   display: block;
 }
-.offer strong {
+.sheet .offer strong {
   font-weight: 580;
 }
-.offer small {
+.sheet .offer small {
   color: var(--muted);
   font-size: 12px;
 }
