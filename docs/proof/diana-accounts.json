@@ -1,0 +1,82 @@
+{
+  "chainId": 9800,
+  "accounts": {
+    "owner": {
+      "bech32": "qor1jejw2lxwrcvepmr66cga8z9wfyrpzgq5xddlsx",
+      "hex": "0x9664E57cCe1e1990ec7aD611D388AE4906112014",
+      "bytes": {
+        "0": 150,
+        "1": 100,
+        "2": 229,
+        "3": 124,
+        "4": 206,
+        "5": 30,
+        "6": 25,
+        "7": 144,
+        "8": 236,
+        "9": 122,
+        "10": 214,
+        "11": 17,
+        "12": 211,
+        "13": 136,
+        "14": 174,
+        "15": 73,
+        "16": 6,
+        "17": 17,
+        "18": 32,
+        "19": 20
+      }
+    },
+    "agent": {
+      "bech32": "qor1dcf5sl9rt3jhawy6t0jml8s3zl8vuppzfdqtx5",
+      "hex": "0x6e13487Ca35C657eb89a5Be5bf9E1117cece0422",
+      "bytes": {
+        "0": 110,
+        "1": 19,
+        "2": 72,
+        "3": 124,
+        "4": 163,
+        "5": 92,
+        "6": 101,
+        "7": 126,
+        "8": 184,
+        "9": 154,
+        "10": 91,
+        "11": 229,
+        "12": 191,
+        "13": 158,
+        "14": 17,
+        "15": 23,
+        "16": 206,
+        "17": 206,
+        "18": 4,
+        "19": 34
+      }
+    }
+  },
+  "transactions": {
+    "funding": {
+      "hash": "98BDFFC37DD65C59A320046C2C07DB3DA090C450960C8E3CEEB5D32B18CE82A4",
+      "block": 11053229,
+      "gasUsed": "236700",
+      "from": "0x3Bbd1B4B1E0A867893B01720718Ac02cd65C1eFE",
+      "amountsUqor": {
+        "owner": 2000000,
+        "agent": 1000000
+      },
+      "explorer": "https://explore.qore.network/tx/98BDFFC37DD65C59A320046C2C07DB3DA090C450960C8E3CEEB5D32B18CE82A4"
+    },
+    "ownerRegistration": {
+      "hash": "2679E843F6F672B0FC6059BB9A5A4E53FD3C64EB38781854B69F21F469EA6376",
+      "block": 11053232,
+      "gasUsed": "299281",
+      "explorer": "https://explore.qore.network/tx/2679E843F6F672B0FC6059BB9A5A4E53FD3C64EB38781854B69F21F469EA6376"
+    },
+    "agentRegistration": {
+      "hash": "BBC606D6B034FF0D1ACA577BB307C08F42D7B39AA09D3D0250209D8355A8D011",
+      "block": 11053234,
+      "gasUsed": "299251",
+      "explorer": "https://explore.qore.network/tx/BBC606D6B034FF0D1ACA577BB307C08F42D7B39AA09D3D0250209D8355A8D011"
+    }
+  }
+}

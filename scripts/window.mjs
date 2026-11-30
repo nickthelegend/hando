@@ -33,39 +33,27 @@ function varint(value) {
   bytes.push(Number(n));
   return Buffer.from(bytes);
 }
-function field(number, value) {
+export function field(number, value) {
   if (typeof value === "bigint")
     return Buffer.concat([varint(number * 8), varint(value)]);
   const bytes = Buffer.from(value);
   return Buffer.concat([varint(number * 8 + 2), varint(bytes.length), bytes]);
 }
-const message = (...parts) => Buffer.concat(parts);
+export const message = (...parts) => Buffer.concat(parts);
 const keyBytes = (file) =>
   fromHex(readFileSync(file, "utf8").trim().replace(/^0x/, ""));
 
-export async function openWindow(role, address, targets, count, blocks) {
-  const classical = classicalKeyFromPrivate(
-    keyBytes(role.evmKeyFile),
-    "eth_secp256k1",
-  );
-  const pq = pqKeyFromSeed(keyBytes(role.pqSeedFile));
-  const sender = addressFromPublicKey(classical.publicKey, classical.type);
-  assert.equal(sender.hex.toLowerCase(), address.toLowerCase());
+export function signerFor(evmKey, seedFile) {
+  const classical = classicalKeyFromPrivate(fromHex(evmKey), "eth_secp256k1");
+  const pq = pqKeyFromSeed(keyBytes(seedFile));
+  return { classical, pq, sender: addressFromPublicKey(classical.publicKey, classical.type) };
+}
+export async function sendNative({classical, pq, sender}, messages, mode = "hybrid") {
   const { account } = await get(
     "/cosmos/auth/v1beta1/accounts/" + sender.bech32,
   );
   const native = account.base_account ?? account;
-  const window = message(
-    field(1, sender.bech32),
-    field(2, BigInt(blocks)),
-    field(3, BigInt(count)),
-    field(4, "1000000"),
-    ...targets.map((t) => field(6, t)),
-  );
-  const bodyBytes = field(
-    1,
-    encodeAny({ typeUrl: "/qorechain.pqc.v1.MsgOpenEVMWindow", value: window }),
-  );
+  const bodyBytes = message(...messages.map(m => field(1, encodeAny(m))));
   const pubKey = encodeAny({
     typeUrl: "/cosmos.evm.crypto.v1.ethsecp256k1.PubKey",
     value: field(1, classical.publicKey),
@@ -81,7 +69,7 @@ export async function openWindow(role, address, targets, count, blocks) {
     const fee = message(field(1, coin), field(2, gas));
     return signHybrid({
       chainId,
-      mode: "hybrid",
+      mode,
       classicalKey: classical,
       pqKey: pq,
       bodyBytes,
@@ -109,7 +97,7 @@ export async function openWindow(role, address, targets, count, blocks) {
     }
     const receipt = tx.tx_response;
     assert.equal(Number(receipt.code), 0);
-    assert(
+    if (mode === "hybrid") assert(
       receipt.events.some(
         (e) =>
           e.type === "pqc_hybrid_verify" &&
@@ -118,7 +106,23 @@ export async function openWindow(role, address, targets, count, blocks) {
           ),
       ),
     );
-    const state = await get("/qorechain/pqc/v1/evm_window/" + sender.bech32);
+    return { hash, block: Number(receipt.height), gasUsed: receipt.gas_used };
+  }
+  throw Error("Timed out waiting for native receipt " + hash);
+}
+
+export async function openWindow(role, address, targets, count, blocks) {
+  const signer = signerFor(readFileSync(role.evmKeyFile,"utf8").trim(), role.pqSeedFile);
+  assert.equal(signer.sender.hex.toLowerCase(), address.toLowerCase());
+  const window = message(
+    field(1, signer.sender.bech32),
+    field(2, BigInt(blocks)),
+    field(3, BigInt(count)),
+    field(4, "1000000"),
+    ...targets.map((t) => field(6, t)),
+  );
+  const receipt = await sendNative(signer,[{typeUrl:"/qorechain.pqc.v1.MsgOpenEVMWindow",value:window}]);
+  const state = await get("/qorechain/pqc/v1/evm_window/" + signer.sender.bech32);
     assert(
       state.live &&
         Number(state.max_txs) === count &&
@@ -129,10 +133,8 @@ export async function openWindow(role, address, targets, count, blocks) {
       blocks,
     );
     assert.deepEqual(
-      state.allowed_targets.map((t) => t.toLowerCase()),
-      targets.map((t) => t.toLowerCase()),
+      (state.allowed_targets ?? []).map((t) => t.toLowerCase()).sort(),
+      targets.map((t) => t.toLowerCase()).sort(),
     );
-    return { hash, state };
-  }
-  throw Error("Timed out waiting for window receipt " + hash);
+  return {...receipt,state};
 }
