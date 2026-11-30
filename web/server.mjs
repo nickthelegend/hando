@@ -1,12 +1,25 @@
 import { createServer } from 'node:http';
 import { readdir, readFile } from 'node:fs/promises';
 import { ROOT } from '@fhish/node/src/lib.mjs';
+import { ledger, negotiate } from '../agent/negotiate.mjs';
+const port=Number(process.env.BB_PORT??4178);
+let active=null;
 const files=new Map([['/',['web/index.html','text/html']],['/desk.css',['web/desk.css','text/css']],['/desk.js',['web/desk.js','text/javascript']]]);
 for(const name of ['geist-latin-wght-normal.woff2','instrument-serif-latin-400-italic.woff2'])files.set('/fonts/'+name,[ROOT+'/packages/dashboard/public/fonts/'+name,'font/woff2']);
 const valid=/^[a-f0-9-]{36}\.json$/;
 createServer(async(req,res)=>{
   try{
     const p=new URL(req.url,'http://localhost').pathname;
+    if(p==='/api/negotiate'){
+      if(req.method!=='POST'){res.writeHead(405).end();return;}
+      const origins=['http://127.0.0.1:'+port,'http://localhost:'+port];
+      if(!origins.includes(req.headers.origin) || req.headers.origin!=='http://'+req.headers.host){res.writeHead(403).end();return;}
+      if(active){res.writeHead(409).end();return;}
+      const log=ledger('Negotiation only');active=log.data.id;
+      res.writeHead(202,{'content-type':'application/json'}).end(JSON.stringify({id:active}));
+      negotiate(log).catch(e=>{log.data.status='Setup required';log.data.error=e.message;log.save();}).finally(()=>{active=null;});
+      return;
+    }
     let data,type;
     if(p==='/api/sessions'){
       const all=await readdir('docs/runs').catch(e=>{if(e.code==='ENOENT')return [];throw e;});
@@ -18,4 +31,4 @@ createServer(async(req,res)=>{
     else{res.writeHead(404).end();return;}
     res.writeHead(200,{'content-type':type,'cache-control':'no-store','x-content-type-options':'nosniff'}).end(data);
   }catch(e){res.writeHead(e.code==='ENOENT'?404:500).end();}
-}).listen(Number(process.env.BB_PORT??4178),'127.0.0.1');
+}).listen(port,'127.0.0.1');

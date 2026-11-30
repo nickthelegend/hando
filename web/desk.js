@@ -47,4 +47,21 @@ async function load(){
   }catch{el('feed').textContent='Could not load the session ledger. Refresh to retry.';el('offers').textContent='Offers unavailable.';el('record').textContent='Receipt unavailable.';}
   finally{el('refresh').disabled=false;}
 }
+el('start').onclick=async()=>{
+  const button=el('start'),status=el('action-status');
+  button.disabled=true;status.textContent='Starting a Haiku negotiation…';
+  try{
+    const response=await fetch('/api/negotiate',{method:'POST'});
+    if(!response.ok)throw Error(response.status===409?'A negotiation is already running.':'Could not start the agent.');
+    const {id}=await response.json();
+    for(;;){
+      await load();const run=runs.find(r=>r.id===id);
+      if(!run)throw Error('Could not load the new negotiation.');
+      el('runs').value=id;paint();
+      if(run.status!=='Negotiating'){status.textContent=run.error??run.status;break;}
+      status.textContent='Haiku is negotiating with the mills…';
+      await new Promise(resolve=>setTimeout(resolve,1200));
+    }
+  }catch(e){status.textContent=e.message;}finally{button.disabled=false;}
+};
 el('refresh').onclick=load;el('runs').onchange=paint;load();
