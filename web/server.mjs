@@ -1,6 +1,7 @@
 import { createServer } from 'node:http';
 import { readdir, readFile } from 'node:fs/promises';
 import { ROOT } from '@fhish/node/src/lib.mjs';
+import { verifyMessages } from '../scripts/verify.mjs';
 import { ledger, negotiate } from '../agent/negotiate.mjs';
 const port=Number(process.env.BB_PORT??4178);
 let active=null;
@@ -17,7 +18,11 @@ createServer(async(req,res)=>{
       if(active){res.writeHead(409).end();return;}
       const log=ledger('Negotiation only');active=log.data.id;
       res.writeHead(202,{'content-type':'application/json'}).end(JSON.stringify({id:active}));
-      negotiate(log).catch(e=>{log.data.status='Setup required';log.data.error=e.message;log.save();}).finally(()=>{active=null;});
+      negotiate(log).then(async()=>{
+        log.data.status='Verifying signatures';log.save();
+        log.data.verification=await verifyMessages(log.data,'diana');
+        log.data.status='Quote selected';log.save();
+      }).catch(e=>{log.data.status='Setup required';log.data.error=e.message;log.save();}).finally(()=>{active=null;});
       return;
     }
     let data,type;

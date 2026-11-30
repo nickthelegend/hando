@@ -13,7 +13,7 @@ npm run link
 npm run web
 ```
 
-Open http://127.0.0.1:4178. The session menu reads real run files. **Inspect evidence** opens the original signed transcript. **Refresh** picks up changes while a CLI run is active.
+Open http://127.0.0.1:4178. The session menu reads real run files. **Inspect evidence** opens the original signed transcript. **Start negotiation** runs a new Haiku session, streams the conversation into the desk and verifies the messages on Diana. This action uses Anthropic API credit. **Refresh** picks up changes from CLI runs.
 
 ```sh
 npm run agent                 # new negotiation, one Anthropic API session

@@ -58,8 +58,8 @@ el('start').onclick=async()=>{
       await load();const run=runs.find(r=>r.id===id);
       if(!run)throw Error('Could not load the new negotiation.');
       el('runs').value=id;paint();
-      if(run.status!=='Negotiating'){status.textContent=run.error??run.status;break;}
-      status.textContent='Haiku is negotiating with the mills…';
+      if(!['Negotiating','Verifying signatures'].includes(run.status)){status.textContent=run.error??run.status;break;}
+      status.textContent=run.status==='Verifying signatures'?'Checking signatures on Diana…':'Haiku is negotiating with the mills…';
       await new Promise(resolve=>setTimeout(resolve,1200));
     }
   }catch(e){status.textContent=e.message;}finally{button.disabled=false;}
