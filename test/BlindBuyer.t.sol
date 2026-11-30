@@ -31,9 +31,14 @@ contract BlindBuyerTest is FhishBase {
     }
 
     function configure(bool allowed, uint64 limit) private {
-        BlindBuyer.Candidate[] memory roster = new BlindBuyer.Candidate[](2);
+        configureRoster(allowed, limit, 2);
+    }
+
+    function configureRoster(bool allowed, uint64 limit, uint256 count) private {
+        BlindBuyer.Candidate[] memory roster = new BlindBuyer.Candidate[](count);
         roster[0] = candidate(address(this), allowed);
         roster[1] = candidate(address(cash), !allowed);
+        if (count == 3) roster[2] = candidate(address(token), false);
         bytes32 id = keccak256(abi.encode("limit", limit));
         values[id] = limit;
         (bytes32 h, bytes memory p) = _input(address(buyer), address(this), id, 5);
@@ -63,14 +68,18 @@ contract BlindBuyerTest is FhishBase {
 
     function exercise(bool allowed, uint64 limit, uint64 price, uint64 paid) private {
         configure(allowed, limit);
-        BlindBuyer.Offer memory o = BlindBuyer.Offer(address(this), price, uint64(block.timestamp), keccak256("paper"));
+        checkTransfer(address(this), price, paid);
+    }
+
+    function checkTransfer(address payee, uint64 price, uint64 paid) private {
+        BlindBuyer.Offer memory o = BlindBuyer.Offer(payee, price, uint64(block.timestamp), keccak256("paper"));
         bytes32 quote = buyer.offerDigest(o);
         bytes memory sig = Pqc.sign(31, quote);
         bytes memory order = Pqc.sign(32, buyer.orderDigest(quote));
         vm.prank(alice);
         buyer.accept(o, sellerKey, sig, agentKey, order);
         evaluate();
-        assertEq(values[euint64.unwrap(cash.confidentialBalanceOf(address(this)))], paid);
+        assertEq(values[euint64.unwrap(cash.confidentialBalanceOf(payee))], paid);
         assertEq(values[euint64.unwrap(cash.confidentialBalanceOf(address(buyer)))], 20 - paid);
         vm.expectRevert("agent or consumed");
         vm.prank(alice);
@@ -87,6 +96,11 @@ contract BlindBuyerTest is FhishBase {
 
     function testDeniedSupplier() public {
         exercise(false, 12, 9, 0);
+    }
+
+    function testThirdSupplierWithEncryptedDenial() public {
+        configureRoster(true, 12, 3);
+        checkTransfer(address(token), 9, 0);
     }
 
     function testInsufficientFunding() public {

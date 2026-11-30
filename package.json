@@ -12,7 +12,7 @@
   },
   "scripts": {
     "link": "node scripts/link.mjs",
-    "test": "scripts/heavy.sh forge test",
+    "test": "node --test test/*.test.mjs && scripts/heavy.sh forge test --offline",
     "agent": "node agent/negotiate.mjs",
     "web": "node web/server.mjs",
     "e2e": "scripts/heavy.sh node scripts/chain-run.mjs"
