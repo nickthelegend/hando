@@ -47,6 +47,8 @@ contract BlindBuyerTest is FhishBase {
             if (logs[i].emitter != address(executor) || logs[i].topics[0] != FhishExecutor.FheOp.selector) continue;
             (FhishExecutor.Op op, bytes32 a, bytes32 b, bytes32 c,) =
                 abi.decode(logs[i].data, (FhishExecutor.Op,bytes32,bytes32,bytes32,bytes32));
+            assertFalse(executor.isAllowed(logs[i].topics[2], alice));
+            assertFalse(executor.publicDecryptable(logs[i].topics[2]));
             uint256 v;
             if (op == FhishExecutor.Op.Input) v = values[a];
             else if (op == FhishExecutor.Op.Trivial) v = uint256(a);
