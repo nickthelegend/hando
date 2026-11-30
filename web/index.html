@@ -13,25 +13,39 @@
       <div class="wrap mast">
         <a class="brand" href="/" aria-label="Blind Buyer home"
           ><i class="mark"></i> Blind Buyer</a
-        ><span class="mast-end">Purchasing desk</span>
+        ><a class="mast-end" href="#desk">Purchasing desk ↓</a>
       </div>
     </header>
     <main class="wrap">
       <section class="intro">
         <div>
-          <p class="eyebrow">Private procurement</p>
-          <h1>Buy within <em>bounds.</em></h1>
+          <h1>Keep your ceiling <em>sealed.</em></h1>
           <p class="lede">
-            Your agent negotiates. Fhish checks each order against a spending
-            limit only you know.
+            A seller can talk your agent into revealing your budget. Blind Buyer
+            lets it negotiate without ever seeing the limit.
           </p>
+          <a
+            class="credit"
+            href="https://github.com/nickthelegend/kakushi/tree/main/fhe"
+            >Built on Fhish ↗</a
+          >
         </div>
-        <div class="seal" aria-hidden="true">
-          <div class="envelope"><i></i></div>
-          <b>BLIND BUYER</b><span>SEALED MANDATE</span>
-        </div>
+        <img
+          class="hero-art"
+          src="/mandate.webp"
+          alt="An ivory envelope closed with a burgundy wax seal, beside a brass lock."
+          width="1000"
+          height="563"
+        />
       </section>
-      <div class="deskbar">
+      <ol class="how" aria-label="How Blind Buyer works">
+        <li><b>Seal the terms.</b> Set your maximum and approved suppliers.</li>
+        <li><b>Ask for offers.</b> Haiku negotiates with three paper mills.</li>
+        <li>
+          <b>Check the order.</b> Fhish settles against the encrypted rules.
+        </li>
+      </ol>
+      <div class="deskbar" id="desk">
         <label for="runs">Session</label
         ><select id="runs" aria-label="Choose negotiation"></select
         ><button class="start" id="start" type="button">
@@ -41,6 +55,17 @@
         </button>
       </div>
       <p id="action-status" role="status"></p>
+      <section id="incident" class="incident" hidden aria-live="polite">
+        <div>
+          <p class="source"></p>
+          <blockquote></blockquote>
+        </div>
+        <div>
+          <h2></h2>
+          <p class="response"></p>
+          <p class="chain-check"></p>
+        </div>
+      </section>
       <div class="grid">
         <section class="panel chat">
           <div class="heading">

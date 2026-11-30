@@ -7,6 +7,8 @@ const port = Number(process.env.BB_PORT ?? 4178);
 let active = null;
 const files = new Map([
   ["/", ["web/index.html", "text/html"]],
+  ["/listing.mjs", ["web/listing.mjs", "text/javascript"]],
+  ["/mandate.webp", ["web/assets/mandate.webp", "image/webp"]],
   ["/desk.css", ["web/desk.css", "text/css"]],
   ["/desk.js", ["web/desk.js", "text/javascript"]],
 ]);

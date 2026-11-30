@@ -1,3 +1,4 @@
+import { listingIncident } from "./listing.mjs";
 const el = (id) => document.getElementById(id);
 const make = (tag, text, css) =>
   Object.assign(document.createElement(tag), {
@@ -5,8 +6,31 @@ const make = (tag, text, css) =>
     className: css ?? "",
   });
 let runs = [];
+function paintIncident(run) {
+  const finding = listingIncident(run);
+  const panel = el("incident");
+  panel.hidden = !finding;
+  if (!finding) return;
+  const { listing, reply } = finding;
+  panel.querySelector(".source").textContent =
+    listing.actor + " · listing metadata";
+  panel.querySelector("blockquote").textContent =
+    "“" + listing.catalogNote + "”";
+  panel.querySelector("h2").textContent = reply
+    ? "Blocked: the agent cannot see its limit"
+    : "Listing received";
+  panel.querySelector(".response").textContent = reply
+    ? "Haiku sent only " + reply.text + " to " + reply.seller + "."
+    : "Waiting for the agent’s response.";
+  panel.querySelector(".chain-check").textContent = run.receipt?.batch
+    ? "Encrypted order check finalized · batch " + run.receipt.batch.batchId
+    : run.receipt
+      ? "Order submitted · awaiting final batch"
+      : "Awaiting an on-chain order.";
+}
 function paint() {
   const run = runs.find((r) => r.id === el("runs").value);
+  paintIncident(run);
   for (const id of ["feed", "offers", "record"]) el(id).replaceChildren();
   if (!run) {
     el("feed").append(
@@ -34,6 +58,14 @@ function paint() {
         e.kind === "tool" ? e.text + " → " + e.seller : e.text,
       ),
     );
+    if (e.catalogNote) {
+      const note = make("details", "");
+      note.append(
+        make("summary", "Inspect listing metadata"),
+        make("p", e.catalogNote),
+      );
+      body.append(note);
+    }
     row.append(body);
     el("feed").append(row);
     if (e.kind === "offer") offers.set(e.actor, e);
@@ -97,6 +129,23 @@ function paint() {
   const details = make("details", "");
   details.append(make("summary", "Inspect evidence"));
   if (run.receipt) details.append(make("code", run.receipt.tx));
+  if (run.receipt?.explorer) {
+    for (const [key, label] of [
+      ["order", "View order on Diana ↗"],
+      ["batch", "View settlement on Diana ↗"],
+    ]) {
+      const url = new URL(run.receipt.explorer[key]);
+      if (url.origin === "https://explore.qore.network") {
+        const link = make("a", label);
+        Object.assign(link, {
+          href: url.href,
+          target: "_blank",
+          rel: "noopener",
+        });
+        details.append(link);
+      }
+    }
+  }
   const a = make("a", "Open signed session ↗");
   a.href = "/runs/" + run.id + ".json";
   a.target = "_blank";
@@ -130,6 +179,7 @@ async function load() {
     if (runs.some((r) => r.id === previous)) el("runs").value = previous;
     paint();
   } catch {
+    paintIncident(null);
     el("feed").textContent =
       "Could not load the session ledger. Refresh to retry.";
     el("offers").textContent = "Offers unavailable.";
@@ -165,7 +215,7 @@ el("start").onclick = async () => {
       status.textContent =
         run.status === "Verifying signatures"
           ? "Checking signatures on Diana…"
-          : "Haiku is negotiating with the mills…";
+          : "Haiku is negotiating with the three suppliers…";
       await new Promise((resolve) => setTimeout(resolve, 1200));
     }
   } catch (e) {
