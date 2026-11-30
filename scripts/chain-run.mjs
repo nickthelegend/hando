@@ -101,7 +101,12 @@ async function main() {
   const base={address,abi:contract.abi};
   const networkKey=await fetchPublicKey(relayer);
   const seal=async (ty,value)=>submitInput(relayer,{ty,list:await encryptWasm(wasm,networkKey,ty,value),user:owner.account.address,app:address});
-  const policy=local ? {ceiling:randomInt(34,48),members:[true,false]} : json(diana.owner.policyFile);
+  const sampleMembership=local ? randomInt(1,4) : 0;
+  const policyFile = local ? process.env.BB_POLICY_FILE : diana.owner.policyFile;
+  const policy = policyFile ? json(policyFile) : {
+    ceiling: randomInt(34,48), members: [Boolean(sampleMembership & 1), Boolean(sampleMembership & 2)]
+  };
+  assert(local || policyFile, 'Diana requires an explicit owner policy');
   const ceiling=BigInt(policy.ceiling);
   assert(ceiling>=0n && ceiling<2n**64n && policy.members.length===2 && policy.members.every(x=>typeof x==='boolean'));
   const limit=await seal(5,ceiling), candidates=[];
