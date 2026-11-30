@@ -27,7 +27,7 @@ Docker’s daemon was unreachable, and the local gateway had no listener. Under 
 
 `npm run e2e` expects the local stack to be running. The script checks chain identity, seals the owner policy using the relayer public key, runs a fresh negotiation, verifies signed messages, submits an order, verifies the final Merkle proof, then checks the private movement using the owner’s sealed decryption. The run file records the comparison result without publishing the decrypted amount.
 
-`scripts/heavy.sh node scripts/shots.mjs` captures full-page JPEGs at 375 and 1440 CSS pixels, checks horizontal overflow, opens the evidence control and refreshes the session ledger.
+`scripts/heavy.sh node scripts/shots.mjs` captures full-page JPEGs at 375 and 1440 CSS pixels, checks horizontal overflow, opens the evidence control and refreshes the session ledger. The refreshed captures show the Diana session, its three offers, the blocked listing and batch 43. The browser also checked that the legacy devchain session hides the listing verdict and that the Diana settlement link matches the proof archive.
 
 Diana confirmed 13 transactions, including the setup batches for policy inputs and funding. Order block 11,055,772 emitted the encrypted movement. Fhish batch 43 includes sequence 661 and became final at block 11,055,841. The public proof verifies inclusion. The owner-only plaintext comparison is documented separately in the archived local-chain run. [Diana proof](docs/proof/diana-checkout.json) · [Settlement explorer](https://explore.qore.network/tx/7A9EB5FE7FDB002032AFE72B2881C5F57DF2C5E1DBECC2A47490E0ABEA464170).
 

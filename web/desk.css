@@ -315,6 +315,10 @@ footer {
   outline: 2px solid #ad6a24;
   outline-offset: 2px;
 }
+.chat #feed {
+  max-height: 520px;
+  overflow-y: auto;
+}
 @media (max-width: 760px) {
   .wrap {
     width: calc(100% - 32px);
