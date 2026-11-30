@@ -23,6 +23,8 @@ npm run e2e                   # existing devchain :8645 and Fhish gateway :8701
 
 Haiku reads its API key from `~/.config/grokbot/anthropic.env`. The operator process sends only the paper order, public seller replies and tool results to Anthropic. No tool accepts a free-text message, filesystem path, recipient address, arbitrary calldata or budget. The seller bots generate opening prices per session and sign their replies.
 
+The [recorded checkout](docs/runs/cf93303c-2ad8-4594-922d-4d2f7ef428b9.json) includes the buyer contract address, transaction, encrypted movement and final batch proof. The owner privately verified the amount with all three Fhish decryption nodes. [Mobile desk](docs/shots/desk-375.jpg) · [Test results](TESTING.md)
+
 ## What the track requirements look like
 
 | Post-Quantum AI Agents requirement | Implementation and evidence |
