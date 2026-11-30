@@ -2,7 +2,7 @@
 
 ## Local
 
-Use the already installed Fhish tree alongside this repository. Run `npm run link`. Heavy steps use `scripts/heavy.sh`, which takes the shared lock and checks the PID before releasing it. Run `npm test` before the chain runner to generate the BlindBuyer artifact. Run scripts from this repository root. Fhish’s existing compiled contracts and native engine must be available.
+Use the already installed Fhish tree alongside this repository. Run `npm run link`. Heavy steps use `scripts/heavy.sh`, which takes the shared lock and checks the PID before releasing it. The chain runner builds the current BlindBuyer artifact under that same lock with the installed compiler. Run scripts from this repository root. Fhish’s existing compiled contracts and native engine must be available.
 
 The default e2e uses the running devchain on 8645, gateway on 8701 and decryption nodes on 8710–8712. If the stack is down and the ports are free, `npm run e2e -- local --isolated` uses the installed Fhish devchain, engine and three nodes with temporary state in this repository. This mode reads the existing ceremony, including the three already-opened shares files. It closes its own services and removes its scratch directory. The local encrypted token and test purchases use devchain funds.
 

@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
+import { execFileSync } from "node:child_process";
 import path from "node:path";
 import { randomInt } from "node:crypto";
 import { setTimeout as wait } from "node:timers/promises";
@@ -108,6 +109,7 @@ async function stack() {
 }
 
 async function main() {
+  execFileSync("forge", ["build", "--offline", "--skip", "test"], { stdio: "inherit" });
   const contract = json("out/BlindBuyer.sol/BlindBuyer.json");
   const dep = await stack();
   const st = await (await fetch(relayer + "/status")).json();
