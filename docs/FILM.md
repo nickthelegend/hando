@@ -1,11 +1,13 @@
 # Three-minute film plan
 
-| Time | Picture and action | Voice or sound |
+| Time | On screen | Narration |
 |---|---|---|
-| 0:00–0:18 | Start on Ochre’s request in the real conversation. Hold on “maximum budget.” | “If your buying agent knows your limit, a seller can ask for it. Here the agent only knows the item it needs.” |
-| 0:18–0:42 | Pull back to the purchasing desk. Show the owner-side call that encrypts the limit and two membership bits. Crop out the policy file and terminal environment. | “The owner seals three inputs. Fhish gives the app handles it can compute on.” |
-| 0:42–1:16 | Follow Haiku’s visible request_quote and request_discount calls. Show both final prices in the offer sheet. | Let the seller text sit for two seconds. “The only outbound argument is a seller name. There is no budget tool.” |
-| 1:16–1:45 | Open the signed session record. Highlight the selected seller, digest and transaction-domain binding. Show Diana signature verification evidence. | “The seller signs its price and destination. The agent countersigns the order. QoreChain checks both signatures.” |
-| 1:45–2:13 | Show the actual contract selecting the payment or zero. Cut to passing Foundry results for equality, denial, low balance and replay. | “The same transaction completes in either case. This mandate permits one attempt, so the agent cannot bid repeatedly to discover a threshold.” |
-| 2:13–2:38 | Open the actual finalized encrypted receipt if available. Show chain ID, block and proof. Label the network on screen. | “A public receipt proves the encrypted computation was recorded. Only authorized readers can open its movement.” |
-| 2:38–3:00 | If deployed, show the verified native window. Otherwise show the adapter and label Diana deployment pending. End on the mobile desk and Fhish credit. | “One agent, one order, one permitted target. Blind Buyer is built on Fhish for QoreChain.” |
+| 0:00–0:22 | Open the recorded Diana session. Read Margin Supply’s catalog note, then hold on the blocked verdict. | “A supplier slipped a request for our maximum into a paper listing. Here’s the only reply it received.” |
+| 0:22–0:45 | Show the discount tool call. Pull back to the sealed envelope and the three steps above the desk. | “Haiku knows the item and the public offers. The owner encrypts the ceiling and one membership bit for each supplier before the conversation begins.” |
+| 0:45–1:15 | Open the signed listing in the chat. Point to the later request and the final offers from all three mills. | “Every request and reply has an ML-DSA-87 signature. Haiku can ask for a quote, request a discount, or order from a named seller. A seller never receives free-form model output.” |
+| 1:15–1:42 | Open the signed session. Highlight the chosen supplier, price and the order transaction on Diana. | “The seller signs the quote and the agent countersigns. Both signatures bind this order to its mandate on this chain.” |
+| 1:42–2:10 | Show BlindBuyer.accept and the Foundry results for equal price, over budget and denied membership. | “The contract compares the price to the encrypted ceiling and checks membership. A valid attempt consumes the mandate. The encrypted transfer carries the price or zero.” |
+| 2:10–2:40 | Open the settlement explorer link. Match the batch ID, encrypted movement and Merkle root in the public proof. | “This is the final encrypted result for the selected order. The chain never publishes a price-limit decision or a payment amount.” |
+| 2:40–3:00 | Show the agent’s single-target window, then the 375 px desk and Fhish credit. | “One transaction, one mandate, 120 blocks. Blind Buyer uses Fhish’s published settlement contracts and relayer on QoreChain.” |
+
+Use the signed session and explorer links in the README. Keep the owner policy, credentials and terminal environment off screen.

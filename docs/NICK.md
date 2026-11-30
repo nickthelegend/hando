@@ -8,23 +8,22 @@ The default e2e uses the running devchain on 8645, gateway on 8701 and decryptio
 
 ## Diana
 
-**BLOCKED** until Blind Buyer has funded, registered owner and agent accounts with accessible signing paths. Supply the EVM private key **file paths**, and registered ML-DSA-87 seed **file paths** for those same accounts. The two payout addresses need registered Fhish seal keys. The owner needs sufficient test QOR for deployment, configuration, wrapping and native fees. The agent needs gas for the scoped payment and native window. The runner uses the QoreSign package from Fhish’s install.
+The app has dedicated owner and agent signers. Each EVM and ML-DSA credential is read by path. Keep the ignored `.diana` directory private and backed up. It contains the funded accounts, private policy, signed checkout journal and the ciphertexts required by this checkout. The public [funding and registration record](proof/diana-accounts.json) identifies both accounts.
 
-Set `BB_DIANA_CONFIG` to a private operator JSON file outside the repo with this shape. Values in angle brackets describe fields.
+From the repository root, check an archived checkout using `node scripts/diana-proof.mjs`. This command needs only the public archive, Fhish dependency links, and Diana's EVM and native REST endpoints.
 
-```json
-{
-  "owner": {
-    "evmKeyFile": "<absolute path containing a 0x-prefixed private key>",
-    "pqSeedFile": "<owner ML-DSA seed path>", "policyFile": "<private JSON path>"
-  },
-  "agent": {
-    "evmKeyFile": "<agent key path>", "pqSeedFile": "<agent ML-DSA seed path>"
-  },
-  "payees": ["<Folio Mill EVM address>", "<Ochre Press EVM address>"]
-}
+The live operator workflow is:
+
+```sh
+npm run link
+node scripts/diana-accounts.mjs
+scripts/heavy.sh scripts/run-diana.sh
 ```
 
-The policy file holds `ceiling` as a decimal string in token units and `members` as two booleans in payee order. Keep it local. The demo wraps a fixed 64 native token units across policies. The owner can recover residual tokens using `reclaim` with an owner-attested uint64 input and a registered owner seal key.
+Provisioning generates local keys only on first use, checks prior funding and submits native registrations. The initial transfer from the Fhish deployer is 2 test QOR for the owner and 1 for the agent. The checkout resumes from its journal. Its creation window permits one deployment. Its second owner window permits two calls to the mandate and FhishToken. The agent window permits one call to the mandate, has a 1 QOR cap including fees, and lasts 120 blocks.
 
-Run `npm run e2e -- diana` with Fhish's existing Diana RPC, manifest and relayer. The script opens the owner's creation window, checks the receipt, configures the mandate, funds it and negotiates. Its agent window allows one call to the deployed mandate for 120 blocks, capped at 1 QOR including fees. A native window opening replaces the account’s previous window. Use accounts dedicated to this app.
+The runner first checks the published Diana gateway on port 8820. When it is offline, it starts Fhish’s installed coprocessor against the deployed executor and settlement contracts, reusing the existing ceremony by path. The evaluator writes into Blind Buyer’s private state directory. The three demo sellers use Fhish’s registered Alice, Bob and agent wallets as payout addresses in listing order. Their quote-signing keys are independent of these wallets. The new Blind Buyer agent only signs purchasing actions and the checkout order.
+
+`BB_DIANA_CONFIG` identifies the operator config. Its owner entry contains `evmKeyFile`, `pqSeedFile` and `policyFile`. Its agent entry contains `evmKeyFile` and `pqSeedFile`. The three `payees` correspond to Folio Mill, Ochre Press and Margin Supply. The policy stores the ceiling in token units and one Boolean per payee. The demo wraps a fixed 64 units. Retain all credentials and journal state when resuming.
+
+If Fhish’s shared gateway returns with an older ciphertext store, the operator can resubmit Blind Buyer’s four `.diana/*.sealed.json` request bodies through its standard `POST /input` endpoint. Compare the returned handles with the original checkout journal. These bodies contain encrypted inputs only.
