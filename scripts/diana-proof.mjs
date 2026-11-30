@@ -1,7 +1,7 @@
 // Recheck both transaction indexes and the final encrypted movement on public Diana RPCs.
 import fs from "node:fs";
 import assert from "node:assert/strict";
-import { parseAbi, parseEventLogs } from "viem";
+import { keccak256, parseAbi, parseEventLogs } from "viem";
 import { abi, clients, loadDeployment } from "@fhish/node/src/lib.mjs";
 import { verifyMessages } from "./verify.mjs";
 import { listingIncident } from "../web/listing.mjs";
@@ -26,6 +26,7 @@ const contractAbi = parseAbi([
   "function owner() view returns(address)",
   "function agent() view returns(address)",
   "function consumed() view returns(bool)",
+  "function agentKeyHash() view returns(bytes32)",
   "event Processed(bytes32 indexed quote, bytes32 encryptedMovement)",
 ]);
 const base = { address: deployment.address, abi: contractAbi };
@@ -38,6 +39,19 @@ assert(await pub.readContract({ ...base, functionName: "consumed" }));
 const sigs = await verifyMessages(run, "diana");
 assert.equal(sigs.messages, 13);
 assert(listingIncident(run)?.reply);
+assert.equal(
+  keccak256(run.events.find((e) => e.kind === "tool").auth.publicKey),
+  await pub.readContract({ ...base, functionName: "agentKeyHash" }),
+);
+const windows = capture
+  ? Object.fromEntries(
+      ["creationWindow", "ownerWindow", "agentWindow"].map((k) => [
+        k,
+        journal[k].state,
+      ]),
+    )
+  : saved.windows;
+const settlement = { address: dep.settlement, abi: abi("FhishSettlement") };
 const transactions = {};
 const hashes = capture
   ? {
@@ -87,6 +101,16 @@ for (const [step, hash] of Object.entries(hashes)) {
     tx.evmHash = hash;
     if (step === "deployment")
       assert.equal(r.contractAddress.toLowerCase(), base.address.toLowerCase());
+    if (step === "batch") {
+      const event = parseEventLogs({
+        abi: settlement.abi,
+        logs: r.logs.filter(
+          (l) => l.address.toLowerCase() === settlement.address.toLowerCase(),
+        ),
+        eventName: "BatchPosted",
+      }).find((l) => Number(l.args.batchId) === batch.batchId);
+      assert.equal(event?.args.resultsRoot, batch.root);
+    }
     if (step === "order") {
       const event = parseEventLogs({
         abi: contractAbi,
@@ -98,10 +122,31 @@ for (const [step, hash] of Object.entries(hashes)) {
       assert.equal(event.args.encryptedMovement, receipt.movement);
       assert.equal(event.args.quote, receipt.quote);
     }
-  } else assert.equal(tx.nativeHash, hash);
+  } else {
+    assert.equal(tx.nativeHash, hash);
+    if (step in windows) {
+      const msg = result.tx.body.messages[0];
+      const state = windows[step];
+      assert.equal(msg["@type"], "/qorechain.pqc.v1.MsgOpenEVMWindow");
+      assert.equal(
+        msg.sender,
+        accounts.accounts[step === "agentWindow" ? "agent" : "owner"].bech32,
+      );
+      assert.equal(
+        Number(msg.blocks),
+        Number(state.expiry_height) - Number(state.opened_height),
+      );
+      assert.equal(Number(msg.max_txs), Number(state.max_txs));
+      assert.equal(String(msg.max_value), String(state.max_value));
+      const targets = (a) => (a ?? []).map((t) => t.toLowerCase()).sort();
+      assert.deepEqual(
+        targets(msg.allowed_targets),
+        targets(state.allowed_targets),
+      );
+    }
+  }
   transactions[step] = tx;
 }
-const settlement = { address: dep.settlement, abi: abi("FhishSettlement") };
 const chainBatch = await pub.readContract({
   ...settlement,
   functionName: "batches",
@@ -124,12 +169,6 @@ assert.equal(
   true,
 );
 if (capture) {
-  const windows = Object.fromEntries(
-    ["creationWindow", "ownerWindow", "agentWindow"].map((k) => [
-      k,
-      journal[k].state,
-    ]),
-  );
   write(file, {
     network: "qorechain-diana",
     chainId: 9800,
@@ -147,7 +186,14 @@ if (capture) {
     batch: transactions.batch.explorer,
   };
   write(runFile, run);
-} else assert.deepEqual(transactions, saved.transactions);
+} else {
+  assert.deepEqual(transactions, saved.transactions);
+  assert.deepEqual(saved.encryptedResult, {
+    movement: receipt.movement,
+    ...batch,
+    verified: true,
+  });
+}
 console.log(
   id,
   Object.keys(transactions).length +

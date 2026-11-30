@@ -266,13 +266,23 @@ async function main() {
   log.save();
   const base = { address, abi: contract.abi };
   const networkKey = await fetchPublicKey(relayer);
-  const seal = async (ty, value) =>
-    submitInput(relayer, {
+  async function seal(label, ty, value) {
+    const input = {
       ty,
       list: await encryptWasm(wasm, networkKey, ty, value),
       user: owner.account.address,
       app: address,
-    });
+    };
+    if (!local) {
+      // Keep the randomized encrypted input for a gateway that rejoins after this checkout.
+      fs.writeFileSync(
+        path.join(operatorDir, label + ".sealed.json"),
+        JSON.stringify(input),
+        { mode: 0o600 },
+      );
+    }
+    return submitInput(relayer, input);
+  }
   const sampleMembership = local ? randomInt(1, 1 << names.length) : 0;
   const policyFile = local
     ? process.env.BB_POLICY_FILE
@@ -291,11 +301,11 @@ async function main() {
       policy.members.length === names.length &&
       policy.members.every((x) => typeof x === "boolean"),
   );
-  const limit = await once("limitInput", () => seal(5, ceiling)),
+  const limit = await once("limitInput", () => seal("limit", 5, ceiling)),
     candidates = [];
   for (let i = 0; i < names.length; i++) {
     const { handle, proof } = await once("membershipInput" + i, () =>
-      seal(0, policy.members[i]),
+      seal("member-" + i, 0, policy.members[i]),
     );
     candidates.push({
       payee: payees[i],
@@ -384,6 +394,7 @@ async function main() {
     movement,
     quote,
   };
+  delete log.data.error;
   log.data.status = "Awaiting final batch";
   log.save();
   for (let i = 0; i < 240; i++) {
