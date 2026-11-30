@@ -10,7 +10,7 @@ export async function verifyMessages(run, network = 'diana') {
   const actors = new Map();
   let count = 0;
   for (const [i, event] of run.events.entries()) {
-    if (!['offer', 'tool'].includes(event.kind)) continue;
+    if (!['offer', 'tool'].includes(event.kind)) throw Error('Unrecognized message at index ' + i);
     const { kind, actor, text, auth, ...extra } = event;
     const digest = keccak256(stringToHex(JSON.stringify([run.id, i, kind, actor, text, extra])));
     const pinned = actors.get(actor) ?? auth.publicKey;

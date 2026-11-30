@@ -77,6 +77,17 @@ contract BlindBuyerTest is FhishBase {
     function testOverLimit() public { exercise(true, 8, 9, 0); }
     function testDeniedSupplier() public { exercise(false, 12, 9, 0); }
     function testInsufficientFunding() public { exercise(true, 21, 21, 0); }
+    function testSupplierCannotAuthorizeBuyerOrder() public {
+        configure(true, 9);
+        BlindBuyer.Offer memory o = BlindBuyer.Offer(address(this), 8, uint64(block.timestamp), bytes32(0));
+        bytes32 quote = buyer.offerDigest(o);
+        bytes memory sellerSig = Pqc.sign(31, quote);
+        bytes memory wrongOrder = Pqc.sign(31, buyer.orderDigest(quote));
+        vm.expectRevert("agent signature");
+        vm.prank(alice);
+        buyer.accept(o, sellerKey, sellerSig, agentKey, wrongOrder);
+        assertFalse(buyer.consumed());
+    }
     function testChangedPriceInvalidatesSignature() public {
         configure(true, 9);
         BlindBuyer.Offer memory o = BlindBuyer.Offer(address(this), 8, uint64(block.timestamp), bytes32(0));
