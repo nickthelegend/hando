@@ -1,0 +1,167 @@
+{
+  "network": "qorechain-diana",
+  "chainId": 9800,
+  "session": "6b894462-852c-4c9d-8b62-6262aa76eef1",
+  "contract": "0xf4f82bd9e49d1eb7600bdd126a1e470050bb2c48",
+  "token": "0xf2a07dad02f95c18eba09f84c6ad7b76b651150a",
+  "settlement": "0xc0f79c4479cc3926334d4a836080e1daade2f1aa",
+  "windows": {
+    "creationWindow": {
+      "found": true,
+      "live": true,
+      "opened_height": "11055749",
+      "expiry_height": "11055989",
+      "max_txs": "1",
+      "used_txs": "0",
+      "max_value": "1000000",
+      "used_value": "0",
+      "remaining_blocks": "239",
+      "remaining_txs": "1",
+      "remaining_value": "1000000",
+      "native_only": false,
+      "allowed_targets": [],
+      "validators": [],
+      "staking_validators": [],
+      "ibc_receivers": []
+    },
+    "ownerWindow": {
+      "found": true,
+      "live": true,
+      "opened_height": "11055755",
+      "expiry_height": "11056235",
+      "max_txs": "2",
+      "used_txs": "0",
+      "max_value": "1000000",
+      "used_value": "0",
+      "remaining_blocks": "480",
+      "remaining_txs": "2",
+      "remaining_value": "1000000",
+      "native_only": false,
+      "allowed_targets": [
+        "0xf4f82bd9e49d1eb7600bdd126a1e470050bb2c48",
+        "0xf2a07dad02f95c18eba09f84c6ad7b76b651150a"
+      ],
+      "validators": [],
+      "staking_validators": [],
+      "ibc_receivers": []
+    },
+    "agentWindow": {
+      "found": true,
+      "live": true,
+      "opened_height": "11055768",
+      "expiry_height": "11055888",
+      "max_txs": "1",
+      "used_txs": "0",
+      "max_value": "1000000",
+      "used_value": "0",
+      "remaining_blocks": "120",
+      "remaining_txs": "1",
+      "remaining_value": "1000000",
+      "native_only": false,
+      "allowed_targets": [
+        "0xf4f82bd9e49d1eb7600bdd126a1e470050bb2c48"
+      ],
+      "validators": [],
+      "staking_validators": [],
+      "ibc_receivers": []
+    }
+  },
+  "transactions": {
+    "funding": {
+      "nativeHash": "98BDFFC37DD65C59A320046C2C07DB3DA090C450960C8E3CEEB5D32B18CE82A4",
+      "block": 11053229,
+      "explorer": "https://explore.qore.network/tx/98BDFFC37DD65C59A320046C2C07DB3DA090C450960C8E3CEEB5D32B18CE82A4"
+    },
+    "ownerRegistration": {
+      "nativeHash": "2679E843F6F672B0FC6059BB9A5A4E53FD3C64EB38781854B69F21F469EA6376",
+      "block": 11053232,
+      "explorer": "https://explore.qore.network/tx/2679E843F6F672B0FC6059BB9A5A4E53FD3C64EB38781854B69F21F469EA6376"
+    },
+    "agentRegistration": {
+      "nativeHash": "BBC606D6B034FF0D1ACA577BB307C08F42D7B39AA09D3D0250209D8355A8D011",
+      "block": 11053234,
+      "explorer": "https://explore.qore.network/tx/BBC606D6B034FF0D1ACA577BB307C08F42D7B39AA09D3D0250209D8355A8D011"
+    },
+    "creationWindow": {
+      "nativeHash": "8038C6C30DDEAC8C7E5A4AE3406B742A0CA17C2FC2479114BEDABC5608F405AA",
+      "block": 11055749,
+      "explorer": "https://explore.qore.network/tx/8038C6C30DDEAC8C7E5A4AE3406B742A0CA17C2FC2479114BEDABC5608F405AA"
+    },
+    "deployment": {
+      "nativeHash": "4C3029D398C54085AF960D99292F9B495AF26E6DF696C9E3944637F2B375FF2C",
+      "block": 11055753,
+      "explorer": "https://explore.qore.network/tx/4C3029D398C54085AF960D99292F9B495AF26E6DF696C9E3944637F2B375FF2C",
+      "evmHash": "0x581e1f58a555c8420c4d96decc8914a8e8c6db2ff8295cdda8bcb084c202186f"
+    },
+    "ownerWindow": {
+      "nativeHash": "B0E9A3C14D349DD2B41CE32A8DCD7705EBEE41F775BEF12BB15BC4109A183801",
+      "block": 11055755,
+      "explorer": "https://explore.qore.network/tx/B0E9A3C14D349DD2B41CE32A8DCD7705EBEE41F775BEF12BB15BC4109A183801"
+    },
+    "configuration": {
+      "nativeHash": "90730CB039F80554AD8B41A7F6D2591383E694D003767D5E2B915F820BF8C06F",
+      "block": 11055759,
+      "explorer": "https://explore.qore.network/tx/90730CB039F80554AD8B41A7F6D2591383E694D003767D5E2B915F820BF8C06F",
+      "evmHash": "0xef87a6ef5bce32261a9b308ab70829d2a3a2473a1d2d3cdafaac8e9cc2cbab03"
+    },
+    "wrap": {
+      "nativeHash": "32E11938FAA8DAABCCE2A16AF419897EA3A0FFD47BC435CD9C21FD84178BAF0B",
+      "block": 11055761,
+      "explorer": "https://explore.qore.network/tx/32E11938FAA8DAABCCE2A16AF419897EA3A0FFD47BC435CD9C21FD84178BAF0B",
+      "evmHash": "0xe561fd620c6e284ad2f9c945f50444ed9fd93c281b4ea608bff4c8795d8e3aad"
+    },
+    "agentWindow": {
+      "nativeHash": "561A55B5FB3C70A43BA923E1BB0404B7427E51E8C7292BED116CFFC47F2AF892",
+      "block": 11055768,
+      "explorer": "https://explore.qore.network/tx/561A55B5FB3C70A43BA923E1BB0404B7427E51E8C7292BED116CFFC47F2AF892"
+    },
+    "order": {
+      "nativeHash": "514D4C4A9450F9DFAC9C7513EBAF438162583E3A6770E21877CAAA72BB4E4BCF",
+      "block": 11055772,
+      "explorer": "https://explore.qore.network/tx/514D4C4A9450F9DFAC9C7513EBAF438162583E3A6770E21877CAAA72BB4E4BCF",
+      "evmHash": "0x11a6349193225be9b4a774efe5235c9a7d88977f734d8112610f7335a9cdb37e"
+    },
+    "batch": {
+      "nativeHash": "7A9EB5FE7FDB002032AFE72B2881C5F57DF2C5E1DBECC2A47490E0ABEA464170",
+      "block": 11055781,
+      "explorer": "https://explore.qore.network/tx/7A9EB5FE7FDB002032AFE72B2881C5F57DF2C5E1DBECC2A47490E0ABEA464170",
+      "evmHash": "0xaa4e5f7f3053ee2ca44e03cd684407d98b9c5e2a5a89692f31c41b18cf0026dd"
+    },
+    "fhishBatch41": {
+      "nativeHash": "69E3B61505E59C299500CC39CC8B01375E13284E63A410F6E66C17137A9E9E86",
+      "block": 11055763,
+      "explorer": "https://explore.qore.network/tx/69E3B61505E59C299500CC39CC8B01375E13284E63A410F6E66C17137A9E9E86",
+      "evmHash": "0xd860b672fcbaf164629ea07a13c33e953874f17eb98ff4738c5500cddb8edf75"
+    },
+    "fhishBatch42": {
+      "nativeHash": "EBDB4D6103D82D814721D60736541256679378F6E3DAD1BB925432E74A98A7F4",
+      "block": 11055772,
+      "explorer": "https://explore.qore.network/tx/EBDB4D6103D82D814721D60736541256679378F6E3DAD1BB925432E74A98A7F4",
+      "evmHash": "0x1c9f85196aabda03642bba6da40665a3f55b343c1cd7c936c04e5f407b67b90b"
+    }
+  },
+  "verification": {
+    "network": "diana",
+    "chainId": 9800,
+    "block": 11055876,
+    "messages": 13
+  },
+  "encryptedResult": {
+    "movement": "0x91b200baaf758f2d19fcb755a476ad0313223ecc8af7274d5e5654ded32d0501",
+    "seq": 661,
+    "op": "select",
+    "digest": "0x7d8d3eb592631c9fdce97e4a2e6e88025f3c146ef263c24c6a5405331048f6f2",
+    "batchId": 43,
+    "postedDigest": "0x7d8d3eb592631c9fdce97e4a2e6e88025f3c146ef263c24c6a5405331048f6f2",
+    "proof": [
+      "0x101b606c8f8a6048742ab7fd780de4aeba71e9e9868f28210c07e9b2ccb60e36",
+      "0x8b0ad051706adfca396ed6d4e9e30482b30a070d64d2bbb6d013e32cd86da421",
+      "0xe8b533d3a08abadefe4cbb36f3c07fd3f345462940da9acb19d0a4b0d06ad71c",
+      "0xd325d056b248224297f45c61c2bec984ebcb73b4488b55869bdfca14fad9cf12"
+    ],
+    "root": "0x4d3452428b29e612c3fea510ae54cdfabb062173ec7791596ebf72f985984a46",
+    "tx": "0xaa4e5f7f3053ee2ca44e03cd684407d98b9c5e2a5a89692f31c41b18cf0026dd",
+    "finalAt": 11055841,
+    "verified": true
+  }
+}

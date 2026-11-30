@@ -73,6 +73,33 @@ const hashes = capture
         v.evmHash ?? v.nativeHash,
       ]),
     );
+const configReceipt = await pub.getTransactionReceipt({
+  hash: hashes.configuration,
+});
+const tokenReceipt = await pub.getTransactionReceipt({ hash: hashes.wrap });
+const sequences = [configReceipt, tokenReceipt].flatMap((r) =>
+  parseEventLogs({
+    abi: abi("FhishExecutor"),
+    eventName: "FheOp",
+    logs: r.logs.filter(
+      (l) => l.address.toLowerCase() === dep.executor.toLowerCase(),
+    ),
+  }).map((l) => l.args.seq),
+);
+const posted = await pub.getLogs({
+  address: dep.settlement,
+  event: settlement.abi.find((e) => e.name === "BatchPosted"),
+  fromBlock: configReceipt.blockNumber,
+  toBlock: BigInt(batch.finalAt),
+});
+for (const seq of sequences) {
+  const entry = posted.find(
+    (l) => l.args.fromSeq <= seq && l.args.toSeq >= seq,
+  );
+  assert(entry, "Missing batch for setup operation " + seq);
+  if (entry.transactionHash !== batch.tx)
+    hashes["fhishBatch" + entry.args.batchId] = entry.transactionHash;
+}
 for (const [step, hash] of Object.entries(hashes)) {
   const evm = hash.startsWith("0x");
   const route = evm
