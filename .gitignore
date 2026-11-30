@@ -8,3 +8,4 @@ dist/
 *.log
 .bb-state-*/
 .diana/
+.data/

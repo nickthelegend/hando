@@ -46,14 +46,22 @@ const keyBytes = (file) =>
 export function signerFor(evmKey, seedFile) {
   const classical = classicalKeyFromPrivate(fromHex(evmKey), "eth_secp256k1");
   const pq = pqKeyFromSeed(keyBytes(seedFile));
-  return { classical, pq, sender: addressFromPublicKey(classical.publicKey, classical.type) };
+  return {
+    classical,
+    pq,
+    sender: addressFromPublicKey(classical.publicKey, classical.type),
+  };
 }
-export async function sendNative({classical, pq, sender}, messages, mode = "hybrid") {
+export async function sendNative(
+  { classical, pq, sender },
+  messages,
+  mode = "hybrid",
+) {
   const { account } = await get(
     "/cosmos/auth/v1beta1/accounts/" + sender.bech32,
   );
   const native = account.base_account ?? account;
-  const bodyBytes = message(...messages.map(m => field(1, encodeAny(m))));
+  const bodyBytes = message(...messages.map((m) => field(1, encodeAny(m))));
   const pubKey = encodeAny({
     typeUrl: "/cosmos.evm.crypto.v1.ethsecp256k1.PubKey",
     value: field(1, classical.publicKey),
@@ -97,22 +105,26 @@ export async function sendNative({classical, pq, sender}, messages, mode = "hybr
     }
     const receipt = tx.tx_response;
     assert.equal(Number(receipt.code), 0);
-    if (mode === "hybrid") assert(
-      receipt.events.some(
-        (e) =>
-          e.type === "pqc_hybrid_verify" &&
-          e.attributes.some(
-            (a) => a.key === "status" && a.value === "verified",
-          ),
-      ),
-    );
+    if (mode === "hybrid")
+      assert(
+        receipt.events.some(
+          (e) =>
+            e.type === "pqc_hybrid_verify" &&
+            e.attributes.some(
+              (a) => a.key === "status" && a.value === "verified",
+            ),
+        ),
+      );
     return { hash, block: Number(receipt.height), gasUsed: receipt.gas_used };
   }
   throw Error("Timed out waiting for native receipt " + hash);
 }
 
 export async function openWindow(role, address, targets, count, blocks) {
-  const signer = signerFor(readFileSync(role.evmKeyFile,"utf8").trim(), role.pqSeedFile);
+  const signer = signerFor(
+    readFileSync(role.evmKeyFile, "utf8").trim(),
+    role.pqSeedFile,
+  );
   assert.equal(signer.sender.hex.toLowerCase(), address.toLowerCase());
   const window = message(
     field(1, signer.sender.bech32),
@@ -121,20 +133,24 @@ export async function openWindow(role, address, targets, count, blocks) {
     field(4, "1000000"),
     ...targets.map((t) => field(6, t)),
   );
-  const receipt = await sendNative(signer,[{typeUrl:"/qorechain.pqc.v1.MsgOpenEVMWindow",value:window}]);
-  const state = await get("/qorechain/pqc/v1/evm_window/" + signer.sender.bech32);
-    assert(
-      state.live &&
-        Number(state.max_txs) === count &&
-        BigInt(state.max_value) === 1000000n,
-    );
-    assert.equal(
-      Number(state.expiry_height) - Number(state.opened_height),
-      blocks,
-    );
-    assert.deepEqual(
-      (state.allowed_targets ?? []).map((t) => t.toLowerCase()).sort(),
-      targets.map((t) => t.toLowerCase()).sort(),
-    );
-  return {...receipt,state};
+  const receipt = await sendNative(signer, [
+    { typeUrl: "/qorechain.pqc.v1.MsgOpenEVMWindow", value: window },
+  ]);
+  const state = await get(
+    "/qorechain/pqc/v1/evm_window/" + signer.sender.bech32,
+  );
+  assert(
+    state.live &&
+      Number(state.max_txs) === count &&
+      BigInt(state.max_value) === 1000000n,
+  );
+  assert.equal(
+    Number(state.expiry_height) - Number(state.opened_height),
+    blocks,
+  );
+  assert.deepEqual(
+    (state.allowed_targets ?? []).map((t) => t.toLowerCase()).sort(),
+    targets.map((t) => t.toLowerCase()).sort(),
+  );
+  return { ...receipt, state };
 }

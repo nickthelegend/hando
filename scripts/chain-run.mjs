@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import { execFileSync } from "node:child_process";
 import path from "node:path";
-import { randomInt } from "node:crypto";
+import { randomInt, randomUUID } from "node:crypto";
 import { setTimeout as wait } from "node:timers/promises";
 import {
   decodeEventLog,
@@ -31,6 +31,7 @@ import {
   submitInput,
   userDecrypt,
 } from "@fhish/node/src/client.mjs";
+import { checkoutJournal, persistentKey, sendEvm } from "./diana-session.mjs";
 import { openWindow } from "./window.mjs";
 import { verifyMessages } from "./verify.mjs";
 import {
@@ -109,7 +110,9 @@ async function stack() {
 }
 
 async function main() {
-  execFileSync("forge", ["build", "--offline", "--skip", "test"], { stdio: "inherit" });
+  execFileSync("forge", ["build", "--offline", "--skip", "test"], {
+    stdio: "inherit",
+  });
   const contract = json("out/BlindBuyer.sol/BlindBuyer.json");
   const dep = await stack();
   const st = await (await fetch(relayer + "/status")).json();
@@ -131,12 +134,31 @@ async function main() {
       : fs.readFileSync(diana.agent.evmKeyFile, "utf8").trim(),
   );
   assert.notEqual(owner.account.address, agent.account.address);
-  const sellerKeys = names.map(keypair),
-    buyerKey = keypair();
+  const operatorDir = local
+    ? null
+    : path.dirname(path.resolve(process.env.BB_DIANA_CONFIG));
+  const checkpoint = local
+    ? undefined
+    : checkoutJournal(path.join(operatorDir, "checkout.json"));
+  const once = (label, fn) => (checkpoint ? checkpoint.once(label, fn) : fn());
+  const sellerKeys = names.map((_, i) =>
+    local
+      ? keypair()
+      : persistentKey(path.join(operatorDir, "supplier-" + i + ".pq")),
+  );
+  const buyerKey = local ? keypair() : persistentKey(diana.agent.pqSeedFile);
+  const write = (label, client, call) =>
+    once(label, () =>
+      local
+        ? call.bytecode
+          ? client.wallet.deployContract(call)
+          : client.wallet.writeContract(call)
+        : sendEvm(client, call),
+    );
   const publicHash = (k) => keccak256(toHex(k.publicKey));
   async function mined(hash) {
     const r = await pub.waitForTransactionReceipt({ hash: await hash });
-    assert.equal(r.status, "success");
+    assert.equal(r.status, "success", r.transactionHash);
     return r;
   }
   const ownerSeal = local && generateSealKeys();
@@ -201,8 +223,8 @@ async function main() {
   } else {
     payees = diana.payees;
     assert(
-      payees.length === 2 &&
-        new Set(payees.map((x) => x.toLowerCase())).size === 2,
+      payees.length === names.length &&
+        new Set(payees.map((x) => x.toLowerCase())).size === names.length,
     );
     for (const account of payees)
       assert(
@@ -215,17 +237,24 @@ async function main() {
           }),
         ) !== 0n,
       );
-    await openWindow(diana.owner, owner.account.address, [], 3, 240);
+    await once("creationWindow", () =>
+      openWindow(diana.owner, owner.account.address, [], 1, 240),
+    );
   }
   const deployed = await mined(
-    owner.wallet.deployContract({
+    write("deployment", owner, {
       abi: contract.abi,
       bytecode: contract.bytecode.object,
       args: [cash, agent.account.address, publicHash(buyerKey)],
     }),
   );
   const address = deployed.contractAddress;
-  log = ledger(network === "diana" ? "Diana testnet" : "Fhish devchain");
+  const runId = await once("runId", async () => randomUUID());
+  log = ledger(network === "diana" ? "Diana testnet" : "Fhish devchain", runId);
+  if (!local)
+    await once("ownerWindow", () =>
+      openWindow(diana.owner, owner.account.address, [address, cash], 2, 480),
+    );
   log.data.deployment = {
     network,
     chainId: dep.chainId,
@@ -244,7 +273,7 @@ async function main() {
       user: owner.account.address,
       app: address,
     });
-  const sampleMembership = local ? randomInt(1, 4) : 0;
+  const sampleMembership = local ? randomInt(1, 1 << names.length) : 0;
   const policyFile = local
     ? process.env.BB_POLICY_FILE
     : diana.owner.policyFile;
@@ -252,20 +281,22 @@ async function main() {
     ? json(policyFile)
     : {
         ceiling: randomInt(34, 48),
-        members: [Boolean(sampleMembership & 1), Boolean(sampleMembership & 2)],
+        members: names.map((_, i) => Boolean(sampleMembership & (1 << i))),
       };
   assert(local || policyFile, "Diana requires an explicit owner policy");
   const ceiling = BigInt(policy.ceiling);
   assert(
     ceiling >= 0n &&
       ceiling < 2n ** 64n &&
-      policy.members.length === 2 &&
+      policy.members.length === names.length &&
       policy.members.every((x) => typeof x === "boolean"),
   );
-  const limit = await seal(5, ceiling),
+  const limit = await once("limitInput", () => seal(5, ceiling)),
     candidates = [];
-  for (let i = 0; i < 2; i++) {
-    const { handle, proof } = await seal(0, policy.members[i]);
+  for (let i = 0; i < names.length; i++) {
+    const { handle, proof } = await once("membershipInput" + i, () =>
+      seal(0, policy.members[i]),
+    );
     candidates.push({
       payee: payees[i],
       signingKeyHash: publicHash(sellerKeys[i]),
@@ -274,7 +305,7 @@ async function main() {
     });
   }
   await mined(
-    owner.wallet.writeContract({
+    write("configuration", owner, {
       ...base,
       functionName: "configure",
       args: [limit, candidates],
@@ -287,7 +318,7 @@ async function main() {
   });
   const funding = 64n * unit; // fixed across orders and independent of the private ceiling
   await mined(
-    owner.wallet.writeContract({
+    write("fundMandate", owner, {
       address: cash,
       abi: abi("FhishToken"),
       functionName: "wrap",
@@ -295,21 +326,23 @@ async function main() {
       value: funding,
     }),
   );
-  const pick = await negotiate(log, buyerKey, sellerKeys);
+  const pick = await once("selected", () =>
+    negotiate(log, buyerKey, sellerKeys),
+  );
   log.data.verification = await verifyMessages(log.data, network);
   if (!local)
-    log.data.window = await openWindow(
-      diana.agent,
-      agent.account.address,
-      [address],
-      1,
-      120,
+    log.data.window = await once("agentWindow", () =>
+      openWindow(diana.agent, agent.account.address, [address], 1, 120),
     );
   log.save();
   const o = {
     payee: payees[pick.seller],
     price: BigInt(pick.price),
-    expires: (await pub.getBlock()).timestamp + 600n,
+    expires: BigInt(
+      await once("expiry", async () =>
+        String((await pub.getBlock()).timestamp + 900n),
+      ),
+    ),
     terms: keccak256(stringToHex(log.data.id + "|one ream of ivory stock")),
   };
   const quote = await pub.readContract({
@@ -327,7 +360,7 @@ async function main() {
     }),
   );
   const tx = await mined(
-    agent.wallet.writeContract({
+    write("accept", agent, {
       ...base,
       functionName: "accept",
       args: [
