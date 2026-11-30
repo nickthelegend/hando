@@ -43,10 +43,10 @@ contract BlindBuyerTest is FhishBase {
     // Interpret the actual executor instructions over known test vectors.
     function evaluate() private {
         Vm.Log[] memory logs = vm.getRecordedLogs();
-        for (uint i; i < logs.length; ++i) {
+        for (uint256 i; i < logs.length; ++i) {
             if (logs[i].emitter != address(executor) || logs[i].topics[0] != FhishExecutor.FheOp.selector) continue;
             (FhishExecutor.Op op, bytes32 a, bytes32 b, bytes32 c,) =
-                abi.decode(logs[i].data, (FhishExecutor.Op,bytes32,bytes32,bytes32,bytes32));
+                abi.decode(logs[i].data, (FhishExecutor.Op, bytes32, bytes32, bytes32, bytes32));
             assertFalse(executor.isAllowed(logs[i].topics[2], alice));
             assertFalse(executor.publicDecryptable(logs[i].topics[2]));
             uint256 v;
@@ -60,6 +60,7 @@ contract BlindBuyerTest is FhishBase {
             values[logs[i].topics[2]] = v;
         }
     }
+
     function exercise(bool allowed, uint64 limit, uint64 price, uint64 paid) private {
         configure(allowed, limit);
         BlindBuyer.Offer memory o = BlindBuyer.Offer(address(this), price, uint64(block.timestamp), keccak256("paper"));
@@ -75,10 +76,23 @@ contract BlindBuyerTest is FhishBase {
         vm.prank(alice);
         buyer.accept(o, sellerKey, sig, agentKey, order);
     }
-    function testInclusiveCeiling() public { exercise(true, 9, 9, 9); }
-    function testOverLimit() public { exercise(true, 8, 9, 0); }
-    function testDeniedSupplier() public { exercise(false, 12, 9, 0); }
-    function testInsufficientFunding() public { exercise(true, 21, 21, 0); }
+
+    function testInclusiveCeiling() public {
+        exercise(true, 9, 9, 9);
+    }
+
+    function testOverLimit() public {
+        exercise(true, 8, 9, 0);
+    }
+
+    function testDeniedSupplier() public {
+        exercise(false, 12, 9, 0);
+    }
+
+    function testInsufficientFunding() public {
+        exercise(true, 21, 21, 0);
+    }
+
     function testSupplierCannotAuthorizeBuyerOrder() public {
         configure(true, 9);
         BlindBuyer.Offer memory o = BlindBuyer.Offer(address(this), 8, uint64(block.timestamp), bytes32(0));
@@ -90,6 +104,7 @@ contract BlindBuyerTest is FhishBase {
         buyer.accept(o, sellerKey, sellerSig, agentKey, wrongOrder);
         assertFalse(buyer.consumed());
     }
+
     function testChangedPriceInvalidatesSignature() public {
         configure(true, 9);
         BlindBuyer.Offer memory o = BlindBuyer.Offer(address(this), 8, uint64(block.timestamp), bytes32(0));

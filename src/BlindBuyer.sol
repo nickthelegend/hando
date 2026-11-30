@@ -13,6 +13,7 @@ contract BlindBuyer is TokenApp {
         externalEbool member;
         bytes proof;
     }
+
     struct Offer {
         address payee;
         uint64 price;
@@ -43,8 +44,10 @@ contract BlindBuyer is TokenApp {
         ceiling = _input(limit);
         for (uint256 i; i < candidates.length; ++i) {
             Candidate calldata c = candidates[i];
-            require(c.payee != address(0) && c.payee != address(this) && c.signingKeyHash != 0
-                && supplierKey[c.payee] == 0, "candidate");
+            require(
+                c.payee != address(0) && c.payee != address(this) && c.signingKeyHash != 0 && supplierKey[c.payee] == 0,
+                "candidate"
+            );
             supplierKey[c.payee] = c.signingKeyHash;
             membership[c.payee] = FHE.fromExternal(c.member, c.proof);
         }
@@ -58,13 +61,24 @@ contract BlindBuyer is TokenApp {
         return keccak256(abi.encode("BlindBuyer/order/1", block.chainid, address(this), quote));
     }
 
-    function accept(Offer calldata o, bytes calldata sellerKey, bytes calldata sellerSig,
-        bytes calldata buyerKey, bytes calldata buyerSig) external {
+    function accept(
+        Offer calldata o,
+        bytes calldata sellerKey,
+        bytes calldata sellerSig,
+        bytes calldata buyerKey,
+        bytes calldata buyerSig
+    ) external {
         require(msg.sender == agent && !consumed, "agent or consumed");
         require(o.price > 0 && o.expires >= block.timestamp, "invalid quote");
         bytes32 quote = offerDigest(o);
-        require(keccak256(sellerKey) == supplierKey[o.payee] && PQC.verifyDigest(sellerKey, sellerSig, quote), "supplier signature");
-        require(keccak256(buyerKey) == agentKeyHash && PQC.verifyDigest(buyerKey, buyerSig, orderDigest(quote)), "agent signature");
+        require(
+            keccak256(sellerKey) == supplierKey[o.payee] && PQC.verifyDigest(sellerKey, sellerSig, quote),
+            "supplier signature"
+        );
+        require(
+            keccak256(buyerKey) == agentKeyHash && PQC.verifyDigest(buyerKey, buyerSig, orderDigest(quote)),
+            "agent signature"
+        );
         consumed = true;
         euint64 amount = FHE.asEuint64(o.price);
         euint64 zero = _zero();
