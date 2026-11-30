@@ -1,0 +1,21 @@
+import { createServer } from 'node:http';
+import { readdir, readFile } from 'node:fs/promises';
+import { ROOT } from '@fhish/node/src/lib.mjs';
+const files=new Map([['/',['web/index.html','text/html']],['/desk.css',['web/desk.css','text/css']],['/desk.js',['web/desk.js','text/javascript']]]);
+for(const name of ['geist-latin-wght-normal.woff2','instrument-serif-latin-400-italic.woff2'])files.set('/fonts/'+name,[ROOT+'/packages/dashboard/public/fonts/'+name,'font/woff2']);
+const valid=/^[a-f0-9-]{36}\.json$/;
+createServer(async(req,res)=>{
+  try{
+    const p=new URL(req.url,'http://localhost').pathname;
+    let data,type;
+    if(p==='/api/sessions'){
+      const all=await readdir('docs/runs').catch(e=>{if(e.code==='ENOENT')return [];throw e;});
+      const runs=await Promise.all(all.filter(n=>valid.test(n)).map(async n=>JSON.parse(await readFile('docs/runs/'+n))));
+      for(const r of runs)for(const e of r.events)delete e.auth;
+      data=JSON.stringify(runs.sort((a,b)=>b.started.localeCompare(a.started)));type='application/json';
+    }else if(p.startsWith('/runs/')&&valid.test(p.slice(6))){data=await readFile('docs'+p);type='application/json';}
+    else if(files.has(p)){const [file,mime]=files.get(p);data=await readFile(file);type=mime;}
+    else{res.writeHead(404).end();return;}
+    res.writeHead(200,{'content-type':type,'cache-control':'no-store','x-content-type-options':'nosniff'}).end(data);
+  }catch(e){res.writeHead(e.code==='ENOENT'?404:500).end();}
+}).listen(Number(process.env.BB_PORT??4178),'127.0.0.1');
