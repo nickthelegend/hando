@@ -20,7 +20,7 @@ try {
     await page.goto(home + "?run=" + proof.id);
     await page.getByRole("heading", { name: "Nothing moved." }).waitFor();
     await page.evaluate(() => document.fonts.ready);
-    await page.locator(".hero-art").evaluate((e) => e.decode());
+    await page.locator(".hero-art img").evaluate((e) => e.decode());
     assert.equal(await page.locator("#feed .event").count(), 13);
     assert.equal(await page.locator("#offers .offer").count(), 3);
     assert.equal(

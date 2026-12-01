@@ -7,7 +7,8 @@ import { stateDir } from "./identity.mjs";
 import { budget, buyerReserve, relayReserve } from "./budget.mjs";
 import { setup, submit, settle } from "./checkout.mjs";
 
-const origin = "https://blind-buyer-qorechain.vercel.app";
+// the public desk: Hando's new Vercel project, and the old Blind Buyer address while it redirects
+const origins = ["https://hando-qorechain.vercel.app", "https://blind-buyer-qorechain.vercel.app"];
 const dir = path.join(stateDir, "runs");
 fs.mkdirSync(dir, { recursive: true });
 const admissions = budget(stateDir);
@@ -81,15 +82,15 @@ const api = createServer(async (req, res) => {
   res.setHeader("cache-control", "no-store");
   res.setHeader("x-content-type-options", "nosniff");
   res.setHeader("vary", "Origin");
-  if (req.headers.origin === origin)
-    res.setHeader("access-control-allow-origin", origin);
+  if (origins.includes(req.headers.origin))
+    res.setHeader("access-control-allow-origin", req.headers.origin);
   function send(status, body) {
     res
       .writeHead(status, { "content-type": "application/json" })
       .end(JSON.stringify(body));
   }
   try {
-    if (req.method === "OPTIONS" && req.headers.origin === origin) {
+    if (req.method === "OPTIONS" && origins.includes(req.headers.origin)) {
       res.setHeader("access-control-allow-headers", "Content-Type");
       res.setHeader("access-control-allow-methods", "GET, POST, OPTIONS");
       return send(204);
@@ -119,7 +120,7 @@ const api = createServer(async (req, res) => {
     }
     if (req.method !== "POST" || url.pathname !== "/api/negotiate")
       return send(404, { error: "Unknown endpoint" });
-    if (req.headers.origin !== origin)
+    if (!origins.includes(req.headers.origin))
       return send(403, {
         error: "Open the public purchasing desk to start a run.",
       });

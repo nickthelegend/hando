@@ -3,62 +3,72 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#332326" />
-    <title>Blind Buyer · Purchasing desk</title>
+    <meta name="theme-color" content="#120f19" />
+    <title>Hando · Your agent never sees your limit</title>
+    <meta name="description" content="Hando (한도, Korean for limit): an AI purchasing agent bargains with suppliers while your spending limit stays sealed. Fhish settles the order on QoreChain against the encrypted rules." />
+    <meta property="og:title" content="Hando · Your agent never sees your limit" />
+    <meta property="og:description" content="An AI buyer bargains for you. Your ceiling stays encrypted, and QoreChain decides whether the order gets paid." />
+    <meta property="og:image" content="/og.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.png" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Urbanist:ital,wght@0,400;0,500;0,600;0,700;0,800;1,300&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="/desk.css" />
     <script type="module" src="/desk.js"></script>
   </head>
   <body data-record="">
-    <header>
-      <div class="wrap mast">
-        <a class="brand" href="/" aria-label="Blind Buyer home"
-          ><i class="mark"></i> Blind Buyer</a
-        ><a class="mast-end" href="#desk">Purchasing desk ↓</a>
-      </div>
-    </header>
-    <main class="wrap">
-      <section class="intro" aria-label="Purchasing desk">
+    <div class="hero-wrap">
+      <header class="wrap l-nav">
+        <a class="brand" href="/" aria-label="Hando home"><img src="/wordmark.webp" alt="Hando" width="121" height="32" /></a>
+        <nav class="l-links" aria-label="Sections"><a href="#how">How it works</a><a href="#desk">Purchasing desk</a><a href="#privacy">Privacy</a></nav>
+        <a class="pill-btn" href="#desk">Open the desk</a>
+      </header>
+      <section class="wrap hero intro" aria-label="Purchasing desk">
         <div class="brief">
-          <p class="eyebrow">Private purchasing &nbsp; / &nbsp; Diana testnet</p>
+          <span class="pill-live"><i class="live" aria-hidden="true"></i>Hando · Private purchasing on Diana testnet</span>
           <h1>Keep your ceiling <em>sealed.</em></h1>
-          <p class="lede">Let an agent bargain with suppliers while your spending limit stays private. Watch Diana decide whether the order gets paid.</p>
+          <p class="lede"><b>Your agent never sees your limit.</b> Let it bargain with suppliers while your spending limit stays private. Watch Diana decide whether the order gets paid.</p>
           <div class="controls">
             <label>Order<select id="market"><option value="premium">Premium ivory stock</option><option value="standard">Standard ivory stock</option><option value="restricted">Restricted supplier</option></select></label>
             <label>Buyer<select id="engine"><option value="haiku">Claude Haiku</option><option value="local">No LLM</option></select></label>
           </div>
           <button class="start" id="start" type="button">Run a live negotiation</button>
-          <a class="receipt-shortcut" href="https://blind-buyer-qorechain.vercel.app/?run=51af31c8-d146-4f6a-8c34-a0817b722348">Inspect a confirmed rejection ↗</a>
           <p id="action-status" role="status"></p>
         </div>
-        <section class="dispatch" aria-label="Settlement slip">
-          <div class="dispatch-art"><img class="hero-art" src="/mandate.webp" alt="" width="1000" height="563" /></div>
-          <div class="slip">
+        <div class="hero-art"><img src="/hero.webp" alt="A price tag sealed inside a frosted violet glass envelope" width="1024" height="1024" fetchpriority="high" /></div>
+      </section>
+      <section class="wrap dispatch" aria-label="Settlement slip">
+        <div class="slip">
+          <img src="/seal.webp" alt="" width="84" height="84" />
+          <div>
             <p class="eyebrow" id="slip-kind">Settlement slip</p>
             <h2 id="slip-title">Checking the ledger…</h2>
-            <p id="slip-detail"></p><a id="slip-link" hidden target="_blank" rel="noopener">View committee receipt ↗</a>
+            <p id="slip-detail"></p>
           </div>
-        </section>
+          <a id="slip-link" hidden target="_blank" rel="noopener">View committee receipt ↗</a>
+        </div>
       </section>
-      <ol class="how" aria-label="How Blind Buyer works">
+    </div>
+    <main class="wrap">
+      <ol class="how" id="how" aria-label="How Hando works">
         <li><b>Seal the terms.</b> Set your maximum and approved suppliers.</li>
         <li><b>Ask for offers.</b> Compare opening and final prices from three mills.</li>
-        <li>
-          <b>Check the order.</b> Fhish settles against the encrypted rules.
-        </li>
+        <li><b>Check the order.</b> Fhish settles against the encrypted rules.</li>
       </ol>
       <div class="deskbar" id="desk">
         <label for="runs">Session</label
         ><select id="runs" aria-label="Choose negotiation"></select
-        ><button id="refresh" type="button">
-          Refresh <span aria-hidden="true">↻</span>
-        </button>
+        ><button id="refresh" type="button">Refresh <span aria-hidden="true">↻</span></button>
       </div>
       <section id="incident" class="incident" hidden aria-live="polite">
         <div>
           <p class="source"></p>
           <blockquote></blockquote>
         </div>
-        <div>
+        <div class="incident-verdict">
+          <img class="incident-art" src="/tag.webp" alt="" width="72" height="72" />
           <h2></h2>
           <p class="response"></p>
           <p class="chain-check"></p>
@@ -93,13 +103,13 @@
           </section>
         </aside>
       </div>
-      <details class="privacy"><summary>Transcript privacy and receipt visibility</summary>
+      <details class="privacy" id="privacy"><summary>Transcript privacy and receipt visibility</summary>
         <p>Haiku receives the paper order, supplier text, prices, tool definitions and prior turns. Signed actions and seller replies are public. The owner seals the ceiling and supplier permissions before the buyer starts. Choose <b>No LLM</b> to compare live signed quotes locally on the server with the same Diana checkout.</p>
         <p>The hosted mandate publishes whether the transfer moved zero. A nonzero result and the public quote reveal the paid price. Fhish evaluates ciphertexts off-chain. Two of its three committee nodes can decrypt, and one operator hosts them.</p>
       </details>
     </main>
     <footer class="wrap">
-      <span>Blind Buyer</span><span>Built on Fhish &nbsp; / &nbsp; MIT</span>
+      <span><b>Hando</b> · 한도, Korean for “limit”</span><span>Built on Fhish · MIT · art generated with ChatGPT</span>
     </footer>
   </body>
 </html>

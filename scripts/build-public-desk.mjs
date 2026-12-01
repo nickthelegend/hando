@@ -15,15 +15,12 @@ assert.equal(run.receipt.batch.tx, proof.encryptedResult.tx);
 assert.equal(run.receipt.batch.root, proof.encryptedResult.root);
 assert.equal(proof.encryptedResult.verified, true);
 await mkdir(output + "/runs", { recursive: true });
-await mkdir(output + "/fonts", { recursive: true });
 for (const name of ["desk.js", "desk.css", "listing.mjs"])
   await copyFile("web/" + name, output + "/" + name);
-await copyFile("web/assets/mandate.webp", output + "/mandate.webp");
+for (const name of ["hero.webp", "seal.webp", "tag.webp", "wordmark.webp", "mark.webp", "favicon.png", "apple-touch-icon.png", "og.jpg"])
+  await copyFile("web/assets/" + name, output + "/" + name);
 await copyFile("docs/" + record, output + "/" + record);
 await copyFile(proofPath, output + "/diana-checkout.json");
-for (const name of ["geist-latin-wght-normal.woff2", "geist-OFL.txt",
-  "instrument-serif-latin-400-italic.woff2", "instrument-serif-OFL.txt"])
-  await copyFile("vendor/fhish/packages/dashboard/public/fonts/" + name, output + "/fonts/" + name);
 const html = await readFile("web/index.html", "utf8");
 assert(html.includes('data-record=""'));
 await writeFile(output + "/index.html", html.replace('data-record=""', 'data-record="/' + record + '"'));

@@ -1,6 +1,5 @@
 import { createServer } from "node:http";
 import { readdir, readFile } from "node:fs/promises";
-import { ROOT } from "@fhish/node/src/lib.mjs";
 import { verifyMessages } from "../scripts/verify.mjs";
 import { ledger, negotiate } from "../agent/negotiate.mjs";
 const port = Number(process.env.BB_PORT ?? 4178);
@@ -8,18 +7,12 @@ let active = null;
 const files = new Map([
   ["/", ["web/index.html", "text/html"]],
   ["/listing.mjs", ["web/listing.mjs", "text/javascript"]],
-  ["/mandate.webp", ["web/assets/mandate.webp", "image/webp"]],
+  ...["hero.webp", "seal.webp", "tag.webp", "wordmark.webp", "mark.webp"].map((n) => ["/" + n, ["web/assets/" + n, "image/webp"]]),
+  ["/favicon.png", ["web/assets/favicon.png", "image/png"]],
+  ["/apple-touch-icon.png", ["web/assets/apple-touch-icon.png", "image/png"]],
   ["/desk.css", ["web/desk.css", "text/css"]],
   ["/desk.js", ["web/desk.js", "text/javascript"]],
 ]);
-for (const name of [
-  "geist-latin-wght-normal.woff2",
-  "instrument-serif-latin-400-italic.woff2",
-])
-  files.set("/fonts/" + name, [
-    ROOT + "/packages/dashboard/public/fonts/" + name,
-    "font/woff2",
-  ]);
 const valid = /^[a-f0-9-]{36}\.json$/;
 createServer(async (req, res) => {
   try {
