@@ -13,7 +13,6 @@ import { mldsa87 } from "@qorechain/pqc";
 
 const project = fileURLToPath(new URL("../../", import.meta.url));
 const vendor = path.join(project, "vendor/fhish");
-const fixtureRoot = process.env.FHISH_FIXTURE_ROOT || vendor;
 const deps = createRequire(path.join(vendor, "cosmos/package.json"));
 const {
   EthNativeSigner,
@@ -22,7 +21,8 @@ const {
   signProofOfPossession,
   unifiedAccountFromSeed,
 } = deps("@qorechain/sdk");
-const { StargateClient } = deps("@cosmjs/stargate");
+const { StargateClient, defaultRegistryTypes } = deps("@cosmjs/stargate");
+const { Registry } = deps("@cosmjs/proto-signing");
 const { connectNative } = await import(
   pathToFileURL(path.join(vendor, "cosmos/transport.mjs"))
 );
@@ -34,11 +34,11 @@ const { withdrawalMember } = await import(
 );
 const { startEngines } = await import(
   pathToFileURL(
-    path.join(fixtureRoot, "packages/node/test/production/engine-fixture.mjs"),
+    path.join(vendor, "packages/node/test/production/engine-fixture.mjs"),
   )
 );
 const { encrypt } = await import(
-  pathToFileURL(path.join(fixtureRoot, "packages/node/src/client.mjs"))
+  pathToFileURL(path.join(vendor, "packages/node/src/client.mjs"))
 );
 const chainId = "qorechain-devnet",
   rpc = "http://127.0.0.1:27657",
@@ -67,6 +67,7 @@ const stopped = new Promise((resolve) => validator.once("close", resolve));
 const evidence = { chainId, transactions: [], purchases: [] };
 function record(step, tx) {
   assert.equal(tx.code, 0, step);
+  console.error(step + " confirmed at private block " + tx.height);
   evidence.transactions.push({
     step,
     tx: tx.transactionHash,
@@ -94,13 +95,16 @@ try {
     await wait(400);
   }
   reader = await StargateClient.connect(rpc);
-  async function register(account, label) {
+  async function accountState(account) {
     const response = await fetch(
       rest + "/cosmos/auth/v1beta1/accounts/" + account.cosmos,
     );
     assert(response.ok);
     const raw = (await response.json()).account;
-    const base = raw.base_account || raw;
+    return raw.base_account ?? raw;
+  }
+  async function register(account, label) {
+    const base = await accountState(account);
     const reg = buildRegisterPqcKeyMsg(account.cosmos, {
       pqcKeypair: account.pqc,
       ecdsaPubkey: Buffer.from(account.publicKey.slice(2), "hex"),
@@ -124,16 +128,27 @@ try {
     return connectNative({ rpc, rest, chainId, account });
   }
   ownerClient = await register(owner, "register owner");
+  const accountBase = await accountState(owner);
+  const bankSigner = new EthNativeSigner(owner, {
+    rest,
+    registry: new Registry(defaultRegistryTypes),
+  });
   record(
     "fund local agent",
-    await ownerClient.transact([{
-      typeUrl: "/cosmos.bank.v1beta1.MsgSend",
-      value: {
-        fromAddress: owner.cosmos,
-        toAddress: agent.cosmos,
-        amount: [{ denom: "uqor", amount: "20000000" }],
-      },
-    }]),
+    await bankSigner.signAndBroadcast(reader, {
+      chainId,
+      accountNumber: BigInt(accountBase.account_number),
+      sequence: BigInt(accountBase.sequence),
+      fee: { amount: [{ denom: "uqor", amount: "300000" }], gas: "2000000" },
+      messages: [{
+        typeUrl: "/cosmos.bank.v1beta1.MsgSend",
+        value: {
+          fromAddress: owner.cosmos,
+          toAddress: agent.cosmos,
+          amount: [{ denom: "uqor", amount: "20000000" }],
+        },
+      }],
+    }),
   );
   agentClient = await register(agent, "register agent");
   const grant = record(
@@ -217,7 +232,7 @@ try {
   }
   const keySet = JSON.parse(
     fs.readFileSync(
-      path.join(fixtureRoot, ".data/local/keys/tfhe/key_set.json"),
+      path.join(vendor, ".data/local/keys/tfhe/key_set.json"),
     ),
   ).key_set_id;
   const attester = mldsa87.keygen(),
