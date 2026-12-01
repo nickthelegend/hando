@@ -6,6 +6,32 @@ const make = (tag, text, css) =>
     className: css ?? "",
   });
 let runs = [];
+const publicRecord = document.body.dataset.record;
+let replayTimer;
+function stopReplay() {
+  clearTimeout(replayTimer);
+  replayTimer = undefined;
+  el("replay").textContent = "Replay transcript";
+  el("feed").querySelector(".reading")?.classList.remove("reading");
+  el("position").textContent = "";
+}
+el("replay").onclick = () => {
+  if (replayTimer !== undefined) return stopReplay();
+  const rows = Array.from(el("feed").querySelectorAll(".event"));
+  if (!rows.length) return;
+  el("replay").textContent = "End replay";
+  let index = 0;
+  function next() {
+    if (index === rows.length) return stopReplay();
+    const row = rows[index++];
+    el("feed").querySelector(".reading")?.classList.remove("reading");
+    row.classList.add("reading");
+    el("feed").scrollTop += row.getBoundingClientRect().top - el("feed").getBoundingClientRect().top;
+    el("position").textContent = `Signed message ${index} of ${rows.length}`;
+    replayTimer = setTimeout(next, 1800);
+  }
+  next();
+};
 function paintIncident(run) {
   const finding = listingIncident(run);
   const panel = el("incident");
@@ -29,12 +55,14 @@ function paintIncident(run) {
       : "Awaiting an on-chain order.";
 }
 function paint() {
+  stopReplay();
   const run = runs.find((r) => r.id === el("runs").value);
+  el("replay-controls").hidden = !(publicRecord && run?.events.length);
   paintIncident(run);
   for (const id of ["feed", "offers", "record"]) el(id).replaceChildren();
   if (!run) {
     el("feed").append(
-      make("p", "No negotiation yet. Start one with npm run agent.", "notice"),
+      make("p", publicRecord ? "No signed Diana session available." : "No negotiation yet. Start one with npm run agent.", "notice"),
     );
     el("offers").append(
       make("p", "Waiting for the first supplier quote.", "notice"),
@@ -130,6 +158,7 @@ function paint() {
   details.append(make("summary", "Inspect evidence"));
   if (run.receipt) details.append(make("code", run.receipt.tx));
   if (run.receipt?.explorer) {
+    details.append(make("p", "Choose Testnet in the QoreChain explorer."));
     for (const [key, label] of [
       ["order", "View order on Diana ↗"],
       ["batch", "View settlement on Diana ↗"],
@@ -151,15 +180,21 @@ function paint() {
   a.target = "_blank";
   a.rel = "noopener";
   details.append(a);
+  if (publicRecord) {
+    const proof = make("a", "Open settlement proof ↗");
+    Object.assign(proof, { href: "/diana-checkout.json", target: "_blank", rel: "noopener" });
+    details.append(proof);
+  }
   r.append(details);
 }
 async function load() {
   el("refresh").disabled = true;
   try {
-    const r = await fetch("/api/sessions", { cache: "no-store" });
+    const r = await fetch(publicRecord || "/api/sessions", { cache: "no-store" });
     if (!r.ok) throw Error();
     const previous = el("runs").value;
-    runs = await r.json();
+    const records = await r.json();
+    runs = publicRecord ? [records] : records;
     el("runs").replaceChildren();
     for (const run of runs) {
       const opt = make(
@@ -179,6 +214,10 @@ async function load() {
     if (runs.some((r) => r.id === previous)) el("runs").value = previous;
     paint();
   } catch {
+    stopReplay();
+    runs = [];
+    el("runs").replaceChildren();
+    el("replay-controls").hidden = true;
     paintIncident(null);
     el("feed").textContent =
       "Could not load the session ledger. Refresh to retry.";
@@ -226,4 +265,10 @@ el("start").onclick = async () => {
 };
 el("refresh").onclick = load;
 el("runs").onchange = paint;
+el("start").hidden = Boolean(publicRecord);
+if (publicRecord) {
+  el("runs").hidden = true;
+  document.querySelector('label[for="runs"]').hidden = true;
+  el("record-label").hidden = false;
+}
 load();

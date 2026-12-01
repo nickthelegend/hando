@@ -511,6 +511,20 @@ button:disabled {
   text-decoration: underline;
   cursor: pointer;
 }
+[hidden] { display: none !important; }
+#record-label { font-weight: 600; font-size: 14px; }
+#record-label:not([hidden]) ~ #refresh { margin-left: auto; }
+.replay {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 0 24px;
+  border-bottom: 1px solid var(--line);
+}
+.replay button { margin: 0; padding: 0 4px; color: var(--wine); text-decoration: underline; }
+.replay span { font-size: 12px; color: var(--muted); }
+.event.reading { background: #f3e7cc; box-shadow: inset 3px 0 var(--wine); padding-left: 10px; }
+.verdict details > p { margin-top: 8px; }
 @media (max-width: 760px) {
   .intro {
     grid-template-columns: 1fr 102px;

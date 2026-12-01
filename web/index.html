@@ -8,7 +8,7 @@
     <link rel="stylesheet" href="/desk.css" />
     <script type="module" src="/desk.js"></script>
   </head>
-  <body>
+  <body data-record="">
     <header>
       <div class="wrap mast">
         <a class="brand" href="/" aria-label="Blind Buyer home"
@@ -48,7 +48,8 @@
       <div class="deskbar" id="desk">
         <label for="runs">Session</label
         ><select id="runs" aria-label="Choose negotiation"></select
-        ><button class="start" id="start" type="button">
+        ><span id="record-label" hidden>Diana checkout · Read-only</span
+        ><button class="start" id="start" type="button" hidden>
           Start negotiation</button
         ><button id="refresh" type="button">
           Refresh <span aria-hidden="true">↻</span>
@@ -71,6 +72,10 @@
           <div class="heading">
             <span class="eyebrow">Agent activity</span>
             <h2>Negotiation</h2>
+          </div>
+          <div class="replay" id="replay-controls" hidden>
+            <button id="replay" type="button">Replay transcript</button>
+            <span id="position" aria-live="off"></span>
           </div>
           <div id="feed" aria-live="polite">Loading conversation…</div>
         </section>
