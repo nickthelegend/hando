@@ -6,7 +6,8 @@ import {keccak256,stringToHex,parseAbi,parseEventLogs} from "viem";
 import {clients,loadDeployment} from "@fhish/node/src/lib.mjs";
 import {negotiate,signed} from "../agent/negotiate.mjs";
 import {identity,role,stateDir} from "./identity.mjs";
-import {evmMax,nativeMax,maxGoods} from "./budget.mjs";
+import {relayCheck,receiptSigner} from "./relay.mjs";
+import {evmMax,nativeMax,maxGoods,relayReserve} from "./budget.mjs";
 import {openWindow} from "../scripts/window.mjs";
 import {sendEvm} from "../scripts/diana-session.mjs";
 import {verifyMessages} from "../scripts/verify.mjs";
@@ -30,7 +31,7 @@ export function setup() {
  assert.equal(mandate.agent.toLowerCase(),id.public.agent.hex.toLowerCase());
  assert.equal(mandate.settlement.toLowerCase(),dep.settlement.toLowerCase());
  assert.equal(mandate.oracle.toLowerCase(),dep.oracle.toLowerCase());
- return {mandate,id,client:clients("diana",id.key)};
+ return {mandate,id,relay:receiptSigner(),client:clients("diana",id.key)};
 }
 export async function nativeExplorer(hash) {
  const query = new URLSearchParams({query:"ethereum_tx.ethereumTxHash='"+hash+"'"});
@@ -69,7 +70,7 @@ export async function submit(log,ctx) {
  log.save();
 }
 const events = (r,abi,address,name) => parseEventLogs({abi,eventName:name,logs:r.logs.filter(l=>l.address.toLowerCase()===address.toLowerCase()),strict:true});
-export async function settle(log,{mandate,client},admissions) {
+export async function settle(log,{mandate,client,relay},admissions) {
  const {pub} = client, run=log.data, {submission} = run;
  const desk={address:mandate.address,abi:deskAbi};
  if (!submission.tx) {
@@ -108,6 +109,7 @@ export async function settle(log,{mandate,client},admissions) {
      }
      if(r.batch) {
        const checked=await pub.getLogs({address:desk.address,event:deskAbi.find(e=>e.name==="OrderChecked"),args:{id:check.id,quote:submission.quote},fromBlock:order.blockNumber});
+       if(!checked.length && !run.relay?.attempted) await relayCheck(log,dep,relay,await get("/handle/"+check.zeroCheck));
        if(checked.length) {
          const tx=await pub.getTransactionReceipt({hash:checked[0].transactionHash});
          const oracle=events(tx,oracleAbi,dep.oracle,"DecryptionSettled").find(e=>e.args.id===check.id)?.args;
@@ -115,7 +117,15 @@ export async function settle(log,{mandate,client},admissions) {
          assert(tx.status==="success" && oracle?.handle===check.zeroCheck && oracle.plaintext===(nothingMoved?1n:0n));
          r.explorer.check=await nativeExplorer(tx.transactionHash);
          r.check={...r.check,nothingMoved,tx:tx.transactionHash,block:Number(tx.blockNumber),receiptHash:oracle.receiptHash,signers:String(oracle.signers),batchId:Number(oracle.batchId)};
-         admissions.reconcile(run.id,BigInt(run.window.feeUqor)*10n**12n + order.gasUsed*order.effectiveGasPrice + (nothingMoved?0n:BigInt(submission.goodsWei)));
+         let relayFee=0n;
+         if(run.relay?.attempted) {
+           relayFee=relayReserve;
+           if(run.relay.tx) {
+             const delivered=await pub.getTransactionReceipt({hash:run.relay.tx});
+             relayFee=BigInt(run.relay.window.feeUqor)*10n**12n+delivered.gasUsed*delivered.effectiveGasPrice;
+           }
+         }
+         admissions.reconcile(run.id,relayFee+BigInt(run.window.feeUqor)*10n**12n + order.gasUsed*order.effectiveGasPrice + (nothingMoved?0n:BigInt(submission.goodsWei)));
          run.status=nothingMoved?"Rejected · nothing moved":"Payment settled";
          run.done=true;
          delete run.error;

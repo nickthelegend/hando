@@ -10,8 +10,9 @@ import { persistentKey } from "../scripts/diana-session.mjs";
 import { signerFor, sendNative } from "../scripts/window.mjs";
 
 export const stateDir = process.env.BB_STATE || ".diana/hosted";
-export const role = { evmKeyFile: path.join(stateDir,"agent.evm"), pqSeedFile: path.join(stateDir,"agent.pq") };
-export function identity(create = false) {
+export const filesFor = name => ({ evmKeyFile:path.join(stateDir,name+".evm"), pqSeedFile:path.join(stateDir,name+".pq") });
+export const role = filesFor("agent");
+export function identity(create = false, role = filesFor("agent")) {
   if (create) {
     fs.mkdirSync(stateDir, { recursive: true, mode: 0o700 });
     for (const [file, generate] of [[role.evmKeyFile, generatePrivateKey], [role.pqSeedFile, () => randomBytes(32).toString("hex")]]) {
@@ -30,7 +31,7 @@ export function identity(create = false) {
   return { key, buyer, sellers, signer, public: { agent: signer.sender, keyHash: hash(buyer), suppliers: sellers.map(hash) } };
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const id = identity(process.argv[2] === "init");
+  const id = identity(process.argv[2] === "init", filesFor(process.argv[3] === "receipt" ? "receipt" : "agent"));
   if (process.argv[2] === "register") {
     const status = () => fetchPqKeyStatus({ rest: "https://api-testnet.qore.host", address: id.signer.sender.bech32 });
     if (!(await status()).registered) {

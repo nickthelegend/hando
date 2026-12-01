@@ -4,7 +4,7 @@ import path from "node:path";
 import {randomUUID} from "node:crypto";
 import {ledger} from "../agent/negotiate.mjs";
 import {stateDir} from "./identity.mjs";
-import {budget,reservation} from "./budget.mjs";
+import {budget,buyerReserve,relayReserve} from "./budget.mjs";
 import {setup,submit,settle} from "./checkout.mjs";
 
 const origin="https://blind-buyer-qorechain.vercel.app";
@@ -88,8 +88,8 @@ const api=createServer(async(req,res)=>{
    const id=randomUUID();
    active=id;
    try {
-     const {mandate,client}=setup();
-     if(await client.pub.getBalance({address:mandate.agent})<reservation) return send(503,{error:"Setup required · The Diana agent has insufficient QOR for another checkout."});
+     const {mandate,client,relay}=setup();
+     if(await client.pub.getBalance({address:mandate.agent})<buyerReserve || await client.pub.getBalance({address:relay.client.account.address})<relayReserve) return send(503,{error:"Setup required · The Diana agent has insufficient QOR for another checkout."});
      admissions.reserve(id,req.headers["x-real-ip"] || req.socket.remoteAddress);
      const log=ledger("Live Diana",id,dir);
      Object.assign(log.data,{market,noLLM:mode==="local",done:false});

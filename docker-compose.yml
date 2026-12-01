@@ -21,7 +21,7 @@ services:
       - ./diana.json:/repo/deployments/diana.json:ro
       - ./state:/data
       - ./.env:/run/secrets/anthropic.env:ro
-    networks: [coolify]
+    networks: [coolify, committee]
     healthcheck:
       test: ["CMD","node","-e","fetch('http://127.0.0.1:4180/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
       interval: 40s
@@ -37,3 +37,4 @@ services:
       traefik.http.services.hk-blind-buyer.loadbalancer.server.port: "4180"
 networks:
   coolify: {external: true}
+  committee: {external: true, name: fhish_relayer}
