@@ -17,30 +17,30 @@
       </div>
     </header>
     <main class="wrap">
-      <section class="intro">
-        <div>
+      <section class="intro" aria-label="Purchasing desk">
+        <div class="brief">
+          <p class="eyebrow">Private purchasing &nbsp; / &nbsp; Diana testnet</p>
           <h1>Keep your ceiling <em>sealed.</em></h1>
-          <p class="lede">
-            A seller can talk your agent into revealing your budget. Blind Buyer
-            lets it negotiate without ever seeing the limit.
-          </p>
-          <a
-            class="credit"
-            href="https://github.com/nickthelegend/kakushi/tree/main/fhe"
-            >Built on Fhish ↗</a
-          >
+          <p class="lede">Let an agent bargain with suppliers while your spending limit stays private. Watch Diana decide whether the order gets paid.</p>
+          <div class="controls">
+            <label>Order<select id="market"><option value="premium">Premium ivory stock</option><option value="standard">Standard ivory stock</option><option value="restricted">Restricted supplier</option></select></label>
+            <label>Buyer<select id="engine"><option value="haiku">Claude Haiku</option><option value="local">No LLM</option></select></label>
+          </div>
+          <button class="start" id="start" type="button">Run a live negotiation</button>
+          <p id="action-status" role="status"></p>
         </div>
-        <img
-          class="hero-art"
-          src="/mandate.webp"
-          alt="An ivory envelope closed with a burgundy wax seal, beside a brass lock."
-          width="1000"
-          height="563"
-        />
+        <section class="dispatch" aria-label="Settlement slip">
+          <div class="dispatch-art"><img class="hero-art" src="/mandate.webp" alt="" width="1000" height="563" /></div>
+          <div class="slip">
+            <p class="eyebrow" id="slip-kind">Settlement slip</p>
+            <h2 id="slip-title">Checking the ledger…</h2>
+            <p id="slip-detail"></p><a id="slip-link" hidden target="_blank" rel="noopener">View committee receipt ↗</a>
+          </div>
+        </section>
       </section>
       <ol class="how" aria-label="How Blind Buyer works">
         <li><b>Seal the terms.</b> Set your maximum and approved suppliers.</li>
-        <li><b>Ask for offers.</b> Haiku negotiates with three paper mills.</li>
+        <li><b>Ask for offers.</b> Compare opening and final prices from three mills.</li>
         <li>
           <b>Check the order.</b> Fhish settles against the encrypted rules.
         </li>
@@ -48,14 +48,10 @@
       <div class="deskbar" id="desk">
         <label for="runs">Session</label
         ><select id="runs" aria-label="Choose negotiation"></select
-        ><span id="record-label" hidden>Diana checkout · Read-only</span
-        ><button class="start" id="start" type="button" hidden>
-          Start negotiation</button
         ><button id="refresh" type="button">
           Refresh <span aria-hidden="true">↻</span>
         </button>
       </div>
-      <p id="action-status" role="status"></p>
       <section id="incident" class="incident" hidden aria-live="polite">
         <div>
           <p class="source"></p>
@@ -96,6 +92,10 @@
           </section>
         </aside>
       </div>
+      <details class="privacy"><summary>Transcript privacy and receipt visibility</summary>
+        <p>Haiku receives the paper order, supplier text, prices, tool definitions and prior turns. Signed actions and seller replies are public. The owner seals the ceiling and supplier permissions before the buyer starts. Choose <b>No LLM</b> to compare live signed quotes locally on the server with the same Diana checkout.</p>
+        <p>The hosted mandate publishes whether the transfer moved zero. A nonzero result and the public quote reveal the paid price. Fhish evaluates ciphertexts off-chain. Two of its three committee nodes can decrypt, and one operator hosts them.</p>
+      </details>
     </main>
     <footer class="wrap">
       <span>Blind Buyer</span><span>Built on Fhish &nbsp; / &nbsp; MIT</span>

@@ -46,7 +46,7 @@ createServer(async (req, res) => {
       res
         .writeHead(202, { "content-type": "application/json" })
         .end(JSON.stringify({ id: active }));
-      negotiate(log)
+      negotiate(log, undefined, undefined, {noLLM:new URL(req.url,"http://localhost").searchParams.get("mode")==="local",market:new URL(req.url,"http://localhost").searchParams.get("market") || "paper"})
         .then(async () => {
           log.data.status = "Verifying signatures";
           log.save();
