@@ -1,0 +1,30 @@
+{
+  "node": "v26.5.0",
+  "modes": [
+    {
+      "mode": "haiku",
+      "ownerRead": "ERR_ACCESS_DENIED",
+      "ownerWrite": false,
+      "subprocess": false,
+      "productionPolicyRead": false,
+      "modelCredential": true,
+      "envNames": [
+        "BB_ANTHROPIC_FILE",
+        "__CF_USER_TEXT_ENCODING"
+      ]
+    },
+    {
+      "mode": "local",
+      "ownerRead": "ERR_ACCESS_DENIED",
+      "ownerWrite": false,
+      "subprocess": false,
+      "productionPolicyRead": false,
+      "modelCredential": false,
+      "envNames": [
+        "__CF_USER_TEXT_ENCODING"
+      ]
+    }
+  ],
+  "signedLocalEvents": 13,
+  "providerMessages": 0
+}
