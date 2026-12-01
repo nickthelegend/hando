@@ -2,8 +2,11 @@ import { createServer } from "node:http";
 import { readdir, readFile } from "node:fs/promises";
 import { verifyMessages } from "../scripts/verify.mjs";
 import { ledger, negotiate } from "../agent/negotiate.mjs";
+import { buildOwner } from "./owner/build.mjs";
 const port = Number(process.env.BB_PORT ?? 4178);
 let active = null;
+const ownerDir = "dist/local-owner";
+let ownerBuild;
 const files = new Map([
   ["/", ["web/index.html", "text/html"]],
   ["/listing.mjs", ["web/listing.mjs", "text/javascript"]],
@@ -17,6 +20,39 @@ const valid = /^[a-f0-9-]{36}\.json$/;
 createServer(async (req, res) => {
   try {
     const p = new URL(req.url, "http://localhost").pathname;
+    if (p === "/owner" || p === "/owner/" || p.startsWith("/owner/")) {
+      if (p === "/owner/relay/input" && req.method === "POST") {
+        if (req.headers.origin !== "http://" + req.headers.host ||
+            req.headers["content-type"]?.split(";")[0] !== "application/json") return res.writeHead(403).end();
+        const chunks = [];
+        let size = 0;
+        for await (const chunk of req) {
+          size += chunk.length;
+          if (size > 1024 * 1024) return res.writeHead(413).end();
+          chunks.push(chunk);
+        }
+        const upstream = await fetch("https://fhish-api.201-18-198-162.sslip.io/input", {
+          method: "POST", headers: { "content-type": "application/json" },
+          body: Buffer.concat(chunks), signal: AbortSignal.timeout(30000),
+        });
+        return res.writeHead(upstream.status, { "content-type": "application/json" }).end(await upstream.text());
+      }
+      if (req.method !== "GET") return res.writeHead(405).end();
+      res.setHeader("cross-origin-opener-policy", "same-origin");
+      res.setHeader("cross-origin-embedder-policy", "require-corp");
+      if (p === "/owner/public-key") {
+        const key = await fetch("https://fhish-api.201-18-198-162.sslip.io/keys/public", { signal: AbortSignal.timeout(15000) });
+        if (!key.ok) return res.writeHead(503).end();
+        return res.writeHead(200, { "content-type": "application/octet-stream" }).end(Buffer.from(await key.arrayBuffer()));
+      }
+      const name = p.slice("/owner/".length) || "index.html";
+      const types = { html: "text/html", css: "text/css", js: "text/javascript", wasm: "application/wasm" };
+      if (!/^(index\.html|owner\.css|wallet\.js|lib-[A-Z0-9]+\.js|tfhe_bg\.wasm)$/.test(name))
+        return res.writeHead(404).end();
+      await (ownerBuild ??= buildOwner(ownerDir).catch(error => { ownerBuild = null; throw error; }));
+      const content = await readFile(ownerDir + "/" + name);
+      return res.writeHead(200, { "content-type": types[name.split(".").pop()] }).end(content);
+    }
     if (p === "/api/negotiate") {
       if (req.method !== "POST") {
         res.writeHead(405).end();

@@ -3,7 +3,7 @@ import { copyFile, mkdir, readFile, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import assert from "node:assert/strict";
 
-const output = resolve(process.argv[2] || "dist/desk");
+const output = resolve(process.argv[2] || "dist/hando-desk");
 const proofPath = "docs/proof/diana-checkout.json";
 const proof = JSON.parse(await readFile(proofPath, "utf8"));
 assert.equal(proof.chainId, 9800);
@@ -30,4 +30,7 @@ await copyFile(proofPath, output + "/diana-checkout.json");
 const html = await readFile("web/index.html", "utf8");
 assert(html.includes('data-record=""'));
 await writeFile(output + "/index.html", html.replace('data-record=""', 'data-record="/' + record + '"'));
+const { buildOwner } = await import("../web/owner/build.mjs");
+await buildOwner(output + "/owner");
+await copyFile("web/vercel.json", output + "/vercel.json");
 console.log(output);

@@ -1,0 +1,16 @@
+.owner-page { background: var(--night, #120f19); color: white; min-height: 100vh; }
+.owner-page main { max-width: 640px; padding-block: 40px; display: grid; gap: 26px; }
+.owner-page .panel { padding: clamp(20px, 4vw, 38px); color: var(--ink); }
+.owner-page h1 { font: 700 clamp(2rem, 7vw, 3.5rem)/1.05 var(--sans); margin: 0; }
+.owner-page p { overflow-wrap: anywhere; }
+.owner-page label, .owner-page form { display: grid; gap: 10px; }
+.owner-page input { width: 100%; min-height: 46px; border: 1px solid var(--accent-line); border-radius: 8px; padding-inline: 12px; }
+.owner-page input, .owner-page .pill-btn { background: var(--accent-soft); color: var(--ink); }
+.owner-page form { margin-block: 16px; }
+.owner-page a { display: inline-flex; align-items: center; min-height: 44px; }
+
+.owner-page .panel > *, .owner-page #wallet > * { margin-block: 12px; }
+.owner-page fieldset { border: 1px solid var(--accent-line); border-radius: 8px; }
+.owner-page fieldset label { display: flex; align-items: center; min-height: 44px; }
+.owner-page input[type=checkbox] { width: 20px; min-height: 20px; }
+.owner-page summary { cursor: pointer; min-height: 44px; }

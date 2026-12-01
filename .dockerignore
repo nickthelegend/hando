@@ -4,6 +4,7 @@
 !scripts/*.mjs
 !scripts/kits/
 !scripts/kits/package*.json
+!scripts/kits/*.mjs
 !agent/
 !agent/*.mjs
 !web/

@@ -189,3 +189,6 @@ footer b { color: var(--ink); font-weight: 800; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; } }
 .verdict details a { display: flex; }
 .incident-art { width: 72px; height: 72px; margin: -6px 0 10px -6px; filter: drop-shadow(0 12px 24px rgba(120, 100, 255, .45)); }
+
+.checkout-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.owner-link { color: var(--night-ink); border-color: var(--night-muted); }

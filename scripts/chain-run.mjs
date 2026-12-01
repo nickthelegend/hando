@@ -33,6 +33,7 @@ import {
 } from "@fhish/node/src/client.mjs";
 import { checkoutJournal, persistentKey, sendEvm } from "./diana-session.mjs";
 import { openWindow } from "./window.mjs";
+import { verifyOwnerLimit, publicKeyHash } from "./kits/owner-limit.mjs";
 import { verifyMessages } from "./verify.mjs";
 import {
   ledger,
@@ -157,6 +158,19 @@ async function main() {
     ? undefined
     : checkoutJournal(path.join(checkoutDir, "checkout.json"));
   const once = (label, fn) => (checkpoint ? checkpoint.once(label, fn) : fn());
+  // Verify the portable wallet seal before opening a window or spending QOR.
+  const sealFile = diana?.owner.sealedLimitFile;
+  let ownerList;
+  if (sealFile) {
+    ownerList = await verifyOwnerLimit(json(sealFile), owner.account.address);
+    assert.equal(keccak256(await fetchPublicKey(relayer)), publicKeyHash, "Diana encryption key changed");
+  }
+  if (!local) {
+    const fingerprint = ownerList ? keccak256(ownerList) : null;
+    if (checkpoint.state.limitInput && !Object.hasOwn(checkpoint.state, "ownerSeal"))
+      assert(!fingerprint, "Use a fresh mandate for a new owner seal");
+    assert.equal(await once("ownerSeal", () => fingerprint), fingerprint, "The resumed owner seal changed");
+  }
   const sellerKeys = names.map((_, i) =>
     local
       ? keypair()
@@ -282,10 +296,10 @@ async function main() {
   log?.save();
   const base = { address, abi: contract.abi };
   const networkKey = await fetchPublicKey(relayer);
-  async function seal(label, ty, value) {
+  async function seal(label, ty, value, sealedList) {
     const input = {
       ty,
-      list: await encryptWasm(wasm, networkKey, ty, value),
+      list: sealedList ?? await encryptWasm(wasm, networkKey, ty, value),
       user: owner.account.address,
       app: address,
     };
@@ -310,14 +324,13 @@ async function main() {
         members: names.map((_, i) => Boolean(sampleMembership & (1 << i))),
       };
   assert(local || policyFile, "Diana requires an explicit owner policy");
-  const ceiling = BigInt(policy.ceiling);
+  const ceiling = ownerList ? undefined : BigInt(policy.ceiling);
   assert(
-    ceiling >= 0n &&
-      ceiling < 2n ** 64n &&
+    (ownerList || (ceiling >= 0n && ceiling < 2n ** 64n)) &&
       policy.members.length === names.length &&
       policy.members.every((x) => typeof x === "boolean"),
   );
-  const limit = await once("limitInput", () => seal("limit", 5, ceiling)),
+  const limit = await once("limitInput", () => seal("limit", 5, ceiling, ownerList)),
     candidates = [];
   for (let i = 0; i < names.length; i++) {
     const { handle, proof } = await once("membershipInput" + i, () =>

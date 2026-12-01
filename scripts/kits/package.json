@@ -2,6 +2,7 @@
   "name": "hando-agent-kits",
   "private": true,
   "dependencies": {
-    "@qorechain/evm": "0.14.0"
+    "@qorechain/evm": "0.14.0",
+    "@qorechain/qoresign": "0.2.0"
   }
 }

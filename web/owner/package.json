@@ -1,0 +1,14 @@
+{
+  "name": "hando-owner-browser",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@qorechain/qorex-types": "0.1.0",
+    "@qorechain/react": "0.14.0",
+    "react": "19.2.9",
+    "react-dom": "19.2.9"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12"
+  }
+}
