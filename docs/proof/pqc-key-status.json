@@ -1,0 +1,27 @@
+{
+  "chainId": 9800,
+  "block": 11055764,
+  "actors": {
+    "owner": {
+      "address": "0x9664E57cCe1e1990ec7aD611D388AE4906112014",
+      "registered": true,
+      "algorithmId": 1,
+      "possessionProven": true,
+      "keyHash": "0x7668c0317a6c994a6dbca8e6a800ac0d2deb176d7f274f934034e09b02df604a"
+    },
+    "agent": {
+      "address": "0x6e13487Ca35C657eb89a5Be5bf9E1117cece0422",
+      "registered": true,
+      "algorithmId": 1,
+      "possessionProven": true,
+      "keyHash": "0xa58c952a8c646266da913ed3e6b963c62079e76844db95138a097b451a85cd08"
+    },
+    "unregistered": {
+      "address": "0x0000000000000000000000000000000000000000",
+      "registered": false,
+      "algorithmId": 0,
+      "possessionProven": false,
+      "keyHash": null
+    }
+  }
+}
