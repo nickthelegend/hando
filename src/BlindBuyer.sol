@@ -68,7 +68,8 @@ contract BlindBuyer is TokenApp {
         bytes calldata buyerKey,
         bytes calldata buyerSig
     ) external {
-        require(msg.sender == agent && !consumed, "agent or consumed");
+        require(msg.sender == agent, "agent or consumed");
+        _consume(o.terms);
         require(o.price > 0 && o.expires >= block.timestamp, "invalid quote");
         bytes32 quote = offerDigest(o);
         require(
@@ -79,14 +80,21 @@ contract BlindBuyer is TokenApp {
             keccak256(buyerKey) == agentKeyHash && PQC.verifyDigest(buyerKey, buyerSig, orderDigest(quote)),
             "agent signature"
         );
-        consumed = true;
         euint64 amount = FHE.asEuint64(o.price);
         euint64 zero = _zero();
         euint64 withinLimit = FHE.select(FHE.le(amount, ceiling), amount, zero);
         euint64 moved = _send(token, o.payee, FHE.select(membership[o.payee], withinLimit, zero));
         FHE.allow(moved, owner);
         emit Processed(quote, FHE.toBytes32(moved));
+        _afterPayment(quote, moved, zero);
     }
+
+    function _consume(bytes32) internal virtual {
+        require(!consumed, "agent or consumed");
+        consumed = true;
+    }
+
+    function _afterPayment(bytes32, euint64, euint64) internal virtual {}
 
     function reclaim(Input calldata amount) external {
         require(msg.sender == owner, "owner");

@@ -1,0 +1,12 @@
+**
+!package.json
+!scripts/
+!scripts/*.mjs
+!agent/
+!agent/*.mjs
+!web/
+!web/*.mjs
+!live/
+!live/*.mjs
+!deploy/
+!deploy/Dockerfile

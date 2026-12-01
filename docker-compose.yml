@@ -1,0 +1,38 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: deploy/Dockerfile
+      pull: false
+    image: hk-blind-buyer:local
+    pull_policy: never
+    restart: unless-stopped
+    init: true
+    read_only: true
+    user: "1000:1000"
+    mem_limit: 256m
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    environment:
+      BB_STATE: /data
+      BB_ANTHROPIC_FILE: /run/secrets/anthropic.env
+      BB_RELAYER: https://fhish-api.201-18-198-162.sslip.io
+    volumes:
+      - ./state:/data
+      - ./.env:/run/secrets/anthropic.env:ro
+    networks: [coolify]
+    healthcheck:
+      test: ["CMD","node","-e","fetch('http://127.0.0.1:4180/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 40s
+      timeout: 6s
+      retries: 3
+    labels:
+      traefik.enable: "true"
+      traefik.docker.network: coolify
+      traefik.http.routers.hk-blind-buyer.rule: Host(`blind-buyer-api.201-18-198-162.sslip.io`)
+      traefik.http.routers.hk-blind-buyer.entrypoints: https
+      traefik.http.routers.hk-blind-buyer.tls: "true"
+      traefik.http.routers.hk-blind-buyer.tls.certresolver: letsencrypt
+      traefik.http.services.hk-blind-buyer.loadbalancer.server.port: "4180"
+networks:
+  coolify: {external: true}
