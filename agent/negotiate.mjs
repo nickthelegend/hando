@@ -75,7 +75,7 @@ export function ledger(mode, id = randomUUID(), dir = "docs/runs") {
   function add(event) {
     data.events.push(event);
     save();
-    console.log(event.kind, event.actor, event.text);
+    console.log("Hando", event.kind, event.actor, event.text);
   }
   save();
   return { data, add, save };
@@ -241,10 +241,23 @@ if (
   process.argv[1] &&
   import.meta.url === pathToFileURL(process.argv[1]).href
 ) {
+  await runCli(process.argv.slice(2));
+}
+
+export async function runCli(args) {
+  if (args.includes("--help") || args.includes("-h")) {
+    console.log("Usage: hando [--no-llm]\nNegotiate one order and save its signed transcript. --no-llm uses the local buyer.");
+    return;
+  }
+  if (args.some((arg) => arg !== "--no-llm")) {
+    console.error("Unknown option. Run hando --help for usage.");
+    process.exitCode = 2;
+    return;
+  }
   const log = ledger("Negotiation only");
   try {
     await negotiate(log, undefined, undefined, {
-      noLLM: process.argv.includes("--no-llm"),
+      noLLM: args.includes("--no-llm"),
     });
   } catch (e) {
     log.data.status = "Setup required";

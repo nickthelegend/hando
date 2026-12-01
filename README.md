@@ -1,10 +1,10 @@
 # Hando
 
-**Your agent never sees your limit.** Hando (한도, Korean for "limit") was called Blind Buyer until Dec 1 2026; the contracts and deployments below keep their original names.
+**Your agent never sees your limit.** Hando (한도, Korean for "limit") was called Blind Buyer until Dec 1 2026; the archived Diana deployments retain their original addresses and signing domains. New single-use deployments build HandoMandate.
 
 Let a purchasing agent bargain for you while your maximum price stays sealed. Three supplier bots quote for a ream of ivory paper. Claude Haiku selects a signed offer and QoreChain Diana settles it against the encrypted mandate.
 
-[Run a live negotiation](https://blind-buyer-qorechain.vercel.app) · [Watch the submission film](docs/film/blind-buyer.mp4)
+[Run a live negotiation](https://hando-qorechain.vercel.app) · [Watch the submission film](docs/film/blind-buyer.mp4)
 
 ![Hando purchasing desk](docs/shots/desk-1440.jpg)
 
@@ -12,7 +12,7 @@ Let a purchasing agent bargain for you while your maximum price stays sealed. Th
 
 Choose **Premium ivory stock**, keep **Claude Haiku** selected and click **Run a live negotiation**. Watch the offers, the agent’s one-call window, the submitted order and the finalized batch. A second receipt publishes the committee’s answer to “did zero move?” The finality and committee steps take several minutes. The session URL survives a refresh.
 
-In the first hosted run Folio Mill discounted its offer to **48 units**. Haiku ordered it. The order transaction succeeded, then the committee confirmed **nothing moved** at block **11,080,186**. The premium scenario uses an approved supplier with a final quote above the ceiling. The public receipt proves zero movement. The scenario setup supplies the reason. Choose **Testnet** in the explorer. [Open this run](https://blind-buyer-qorechain.vercel.app/?run=51af31c8-d146-4f6a-8c34-a0817b722348) · [Order](https://explore.qore.network/tx/5D975FD403E826D8D05CA542AEE1F77608331A3C47C8E5B9D56594B565260888) · [Committee receipt](https://explore.qore.network/tx/D958C7877606683F4A01A933D0637DE3017DFD17E9A5D3E83BB5F5CC016D043F)
+In the first hosted run Folio Mill discounted its offer to **48 units**. Haiku ordered it. The order transaction succeeded, then the committee confirmed **nothing moved** at block **11,080,186**. The premium scenario uses an approved supplier with a final quote above the ceiling. The public receipt proves zero movement. The scenario setup supplies the reason. Choose **Testnet** in the explorer. [Open this run](https://hando-qorechain.vercel.app/?run=51af31c8-d146-4f6a-8c34-a0817b722348) · [Order](https://explore.qore.network/tx/5D975FD403E826D8D05CA542AEE1F77608331A3C47C8E5B9D56594B565260888) · [Committee receipt](https://explore.qore.network/tx/D958C7877606683F4A01A933D0637DE3017DFD17E9A5D3E83BB5F5CC016D043F)
 
 **Standard ivory stock** offers an affordable quote from an approved mill. **Restricted supplier** offers a lower quote from an ineligible mill. Each click generates new supplier prices and signatures. A visitor can start two runs per hour. The desk reserves testnet fees and the maximum purchase against **1.4 QOR per UTC day**. Total funding from the Fhish deployer across both generations of the demo was **4.9 QOR**. [Funding record](docs/proof/hosted-mandate.json) · [API health](https://blind-buyer-api.201-18-198-162.sslip.io/health)
 
@@ -29,8 +29,8 @@ Choose **No LLM** to have a local price comparison request all quotes and discou
 Use Node 22+, pnpm 10 and Foundry with solc 0.8.28.
 
 ```sh
-git clone --recursive https://github.com/nickthelegend/blind-buyer.git
-cd blind-buyer
+git clone --recursive https://github.com/nickthelegend/hando.git
+cd hando
 pnpm --dir vendor/fhish install --frozen-lockfile
 npm run link
 npm run web
@@ -39,7 +39,7 @@ npm run web
 Open http://127.0.0.1:4178 for local negotiations and archived receipts. Haiku mode reads `~/.config/grokbot/anthropic.env`. The local desk verifies quotes on Diana. The public desk also submits an order.
 
 ```sh
-npm run agent -- --no-llm
+npm run hando -- --no-llm
 npm test
 node scripts/live-proof.mjs
 ```
@@ -51,7 +51,7 @@ The last command independently matches the hosted agent’s signed quote to its 
 | Post-Quantum AI Agents requirement | Implementation and evidence |
 |---|---|
 | Agent’s scoped EVM window | Diana runner opens a hybrid-signed window for the agent after deployment. It checks the native receipt and reads back **1 transaction, 1 QOR maximum including fees, 120 blocks, BlindBuyer as the sole target**. The devchain has no native window lane. [Window adapter](scripts/window.mjs) |
-| Smart-account spending rules | Owner supplies one sealed uint64 ceiling and a separate encrypted membership bit for every public candidate. The mandate selects the price or zero before transferring through FhishToken. The token also gates on available funds. [Contract](src/BlindBuyer.sol) |
+| Smart-account spending rules | Owner supplies one sealed uint64 ceiling and a separate encrypted membership bit for every public candidate. The mandate selects the price or zero before transferring through FhishToken. The token also gates on available funds. [HandoMandate](src/HandoMandate.sol) |
 | Authenticated messaging | Every dispatched tool call and seller reply carries an ML-DSA-87 signature. The Diana checkout has 13 messages verified by the native pqcVerify at block 11,055,764. Checkout verifies separate seller and agent signatures bound to chain, mandate, recipient, price, expiry and terms. [Signed Diana session](docs/runs/6b894462-852c-4c9d-8b62-6262aa76eef1.json) |
 
 ## Original single-use mandate

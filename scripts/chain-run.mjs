@@ -115,7 +115,7 @@ async function main() {
   execFileSync("forge", ["build", "--offline", "--skip", "test"], {
     stdio: "inherit",
   });
-  const name = stress ? "JudgeDesk" : "BlindBuyer";
+  const name = stress ? "JudgeDesk" : "HandoMandate";
   const contract = json(`out/${name}.sol/${name}.json`);
   const dep = await stack();
   const st = await (await fetch(relayer + "/status")).json();
@@ -140,9 +140,12 @@ async function main() {
   const operatorDir = local
     ? null
     : path.dirname(path.resolve(process.env.BB_DIANA_CONFIG));
+  const checkoutDir = local || !process.argv.includes("--hando")
+    ? operatorDir : path.join(operatorDir, "hando-mandate");
+  if (checkoutDir) fs.mkdirSync(checkoutDir, { recursive: true, mode: 0o700 });
   const checkpoint = local
     ? undefined
-    : checkoutJournal(path.join(operatorDir, "checkout.json"));
+    : checkoutJournal(path.join(checkoutDir, "checkout.json"));
   const once = (label, fn) => (checkpoint ? checkpoint.once(label, fn) : fn());
   const sellerKeys = names.map((_, i) =>
     local
@@ -279,7 +282,7 @@ async function main() {
     if (!local) {
       // Keep the randomized encrypted input for a gateway that rejoins after this checkout.
       fs.writeFileSync(
-        path.join(operatorDir, label + ".sealed.json"),
+        path.join(checkoutDir, label + ".sealed.json"),
         JSON.stringify(input),
         { mode: 0o600 },
       );

@@ -1,15 +1,16 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.28;
 
-import {JudgeDesk} from "../src/JudgeDesk.sol";
 import {BlindBuyer} from "../src/BlindBuyer.sol";
+import {JudgeDesk} from "../src/JudgeDesk.sol";
+import {HandoMandate} from "../src/HandoMandate.sol";
 import {TokenApp, FhishToken} from "fhish/src/usecases/TokenApp.sol";
 import {externalEuint64, externalEbool, euint64} from "fhish/src/FHE.sol";
 import {FhishBase, Vm, FhishExecutor} from "fhish/test/utils/FhishBase.sol";
 import {Pqc} from "fhish/test/utils/PqcHarness.sol";
 
-contract BlindBuyerTest is FhishBase {
-    BlindBuyer buyer;
+contract HandoMandateTest is FhishBase {
+    HandoMandate buyer;
     FhishToken cash;
     bytes sellerKey;
     bytes agentKey;
@@ -20,11 +21,11 @@ contract BlindBuyerTest is FhishBase {
         sellerKey = Pqc.pk(31);
         agentKey = Pqc.pk(32);
         cash = new FhishToken(executor, oracle, FhishToken.Mode.Native, address(0), 1, 0, "Unit", "U");
-        buyer = new BlindBuyer(cash, alice, keccak256(agentKey));
+        buyer = new HandoMandate(cash, alice, keccak256(agentKey));
         cash.wrap{value: 20}(address(buyer), 20);
     }
 
-    function candidate(address payee, bool allowed) private returns (BlindBuyer.Candidate memory) {
+    function candidate(address payee, bool allowed) private returns (HandoMandate.Candidate memory) {
         bytes32 id = keccak256(abi.encode(payee, allowed));
         values[id] = allowed ? 1 : 0;
         (bytes32 h, bytes memory p) = _input(address(buyer), address(this), id, 0);
@@ -36,7 +37,7 @@ contract BlindBuyerTest is FhishBase {
     }
 
     function configureRoster(bool allowed, uint64 limit, uint256 count) private {
-        BlindBuyer.Candidate[] memory roster = new BlindBuyer.Candidate[](count);
+        HandoMandate.Candidate[] memory roster = new HandoMandate.Candidate[](count);
         roster[0] = candidate(address(this), allowed);
         roster[1] = candidate(address(cash), !allowed);
         if (count == 3) roster[2] = candidate(address(token), false);
@@ -73,7 +74,7 @@ contract BlindBuyerTest is FhishBase {
     }
 
     function checkTransfer(address payee, uint64 price, uint64 paid) private {
-        BlindBuyer.Offer memory o = BlindBuyer.Offer(payee, price, uint64(block.timestamp), keccak256("paper"));
+        HandoMandate.Offer memory o = HandoMandate.Offer(payee, price, uint64(block.timestamp), keccak256("paper"));
         bytes32 quote = buyer.offerDigest(o);
         bytes memory sig = Pqc.sign(31, quote);
         bytes memory order = Pqc.sign(32, buyer.orderDigest(quote));
@@ -92,7 +93,7 @@ contract BlindBuyerTest is FhishBase {
         buyer = desk;
         cash.wrap{value: 20}(address(desk), 20);
         configure(true, 8);
-        BlindBuyer.Offer memory offer = BlindBuyer.Offer(address(this), 9, uint64(block.timestamp), keccak256("session"));
+        HandoMandate.Offer memory offer = HandoMandate.Offer(address(this), 9, uint64(block.timestamp), keccak256("session"));
         bytes32 quote = desk.offerDigest(offer);
         bytes memory supplier = Pqc.sign(31, quote);
         bytes memory order = Pqc.sign(32, desk.orderDigest(quote));
@@ -105,6 +106,20 @@ contract BlindBuyerTest is FhishBase {
         desk.accept(offer, sellerKey, supplier, agentKey, order);
         vm.expectRevert(bytes4(keccak256("OnlyOracle()")));
         desk.onCheck(0, 1);
+    }
+
+    function testExpiredSignedOfferLeavesMandateUsable() public {
+        configure(true, 8);
+        HandoMandate.Offer memory offer = HandoMandate.Offer(address(this), 8, uint64(block.timestamp), keccak256("expiry"));
+        bytes32 quote = buyer.offerDigest(offer);
+        bytes memory sellerSig = Pqc.sign(31, quote);
+        bytes memory buyerSig = Pqc.sign(32, buyer.orderDigest(quote));
+        vm.warp(block.timestamp + 1);
+        vm.expectRevert("invalid quote");
+        vm.prank(alice);
+        buyer.accept(offer, sellerKey, sellerSig, agentKey, buyerSig);
+        assertFalse(buyer.consumed());
+        checkTransfer(address(this), 8, 8);
     }
 
     function testInclusiveCeiling() public {
@@ -130,7 +145,7 @@ contract BlindBuyerTest is FhishBase {
 
     function testSupplierCannotAuthorizeBuyerOrder() public {
         configure(true, 9);
-        BlindBuyer.Offer memory o = BlindBuyer.Offer(address(this), 8, uint64(block.timestamp), bytes32(0));
+        HandoMandate.Offer memory o = HandoMandate.Offer(address(this), 8, uint64(block.timestamp), bytes32(0));
         bytes32 quote = buyer.offerDigest(o);
         bytes memory sellerSig = Pqc.sign(31, quote);
         bytes memory wrongOrder = Pqc.sign(31, buyer.orderDigest(quote));
@@ -142,7 +157,7 @@ contract BlindBuyerTest is FhishBase {
 
     function testChangedPriceInvalidatesSignature() public {
         configure(true, 9);
-        BlindBuyer.Offer memory o = BlindBuyer.Offer(address(this), 8, uint64(block.timestamp), bytes32(0));
+        HandoMandate.Offer memory o = HandoMandate.Offer(address(this), 8, uint64(block.timestamp), bytes32(0));
         bytes memory sig = Pqc.sign(31, buyer.offerDigest(o));
         ++o.price;
         vm.expectRevert("supplier signature");

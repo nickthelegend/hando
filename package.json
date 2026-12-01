@@ -1,5 +1,5 @@
 {
-  "name": "blind-buyer",
+  "name": "hando",
   "private": true,
   "type": "module",
   "dependencies": {
@@ -17,6 +17,10 @@
     "web": "node web/server.mjs",
     "e2e": "scripts/heavy.sh scripts/chain-lock.sh node scripts/chain-run.mjs",
     "stress": "node stress/run.mjs",
-    "stress:chain": "scripts/heavy.sh scripts/chain-lock.sh node scripts/chain-run.mjs local --isolated --stress"
+    "stress:chain": "scripts/heavy.sh scripts/chain-lock.sh node scripts/chain-run.mjs local --isolated --stress",
+    "hando": "node bin/hando.mjs"
+  },
+  "bin": {
+    "hando": "./bin/hando.mjs"
   }
 }

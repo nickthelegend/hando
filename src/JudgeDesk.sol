@@ -1,19 +1,19 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.28;
 
-import {BlindBuyer} from "./BlindBuyer.sol";
+import {HandoMandate} from "./HandoMandate.sol";
 import {FhishToken} from "fhish/src/usecases/TokenApp.sol";
 import {FHE, euint64, ebool} from "fhish/src/FHE.sol";
 
 /// Hosted mandate. Each session has independent signed terms and one checkout.
-contract JudgeDesk is BlindBuyer {
+contract JudgeDesk is HandoMandate {
     mapping(bytes32 => bool) public usedTerms;
     mapping(uint256 => bytes32) public requestedQuote;
     event CheckRequested(uint256 indexed id, bytes32 indexed quote, bytes32 zeroCheck);
     event OrderChecked(uint256 indexed id, bytes32 indexed quote, bool nothingMoved);
 
     constructor(FhishToken cash, address buyerAgent, bytes32 signingKeyHash)
-        BlindBuyer(cash, buyerAgent, signingKeyHash) {}
+        HandoMandate(cash, buyerAgent, signingKeyHash) {}
 
     function _consume(bytes32 terms) internal override {
         require(!usedTerms[terms], "session already consumed");

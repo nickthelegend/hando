@@ -1,17 +1,20 @@
 // Recheck both transaction indexes and the final encrypted movement on public Diana RPCs.
 import fs from "node:fs";
+import path from "node:path";
 import assert from "node:assert/strict";
 import { keccak256, parseAbi, parseEventLogs } from "viem";
 import { abi, clients, loadDeployment } from "@fhish/node/src/lib.mjs";
 import { verifyMessages } from "./verify.mjs";
 import { listingIncident } from "../web/listing.mjs";
-const file = "docs/proof/diana-checkout.json";
+const hando = process.argv.includes("--hando");
+const file = hando ? "docs/proof/hando-checkout.json" : "docs/proof/diana-checkout.json";
 const read = (p) => JSON.parse(fs.readFileSync(p, "utf8"));
 const write = (p, obj) =>
   fs.writeFileSync(p, JSON.stringify(obj, null, 2) + "\n");
 const capture = process.argv.includes("--record");
 const saved = capture ? null : read(file);
-const journal = capture ? read(".diana/checkout.json") : null;
+const operatorDir = path.dirname(path.resolve(process.env.BB_DIANA_CONFIG || ".diana/config.json"));
+const journal = capture ? read(path.join(operatorDir, hando ? "hando-mandate" : "", "checkout.json")) : null;
 const accounts = read("docs/proof/diana-accounts.json");
 const id = journal?.runId ?? saved.session;
 const runFile = "docs/runs/" + id + ".json",
