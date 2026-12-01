@@ -35,7 +35,7 @@ export async function relayCheck(log,dep,ctx,info) {
    const key=status?.mldsaPublicKey;
    if(!key || keccak256(key)!==await pub.readContract({address:dep.committee,abi:committeeAbi,functionName:"nodeKeyHash",args:[BigInt(node)]})) return null;
    const digest=await pub.readContract({...oracle,functionName:"decryptionDigest",args:[id,check.handle,sig.digest,BigInt(sig.plaintext)]});
-   return verifyDigest(key,sig.sig,digest) ? {...sig,key} : null;
+   return verifyDigest(key,digest,sig.sig) ? {...sig,key} : null;
  }).map(p=>p.catch(()=>null)));
  const quorum=signatures.filter(Boolean).slice(0,2);
  if(quorum.length!==2 || quorum[0].plaintext!==quorum[1].plaintext) return;
