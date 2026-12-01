@@ -63,12 +63,12 @@ function paintIncident(run) {
     : "Listing received";
   panel.querySelector(".response").textContent = reply
     ? "Haiku sent only " + reply.text + " to " + reply.seller + "."
-    : "Waiting for the agent’s response.";
+    : "No later response to this supplier is recorded.";
   panel.querySelector(".chain-check").textContent = run.receipt?.batch
     ? "Encrypted order check finalized · batch " + run.receipt.batch.batchId
     : run.receipt
       ? "Order submitted · awaiting final batch"
-      : "Awaiting an on-chain order.";
+      : "No on-chain order recorded.";
 }
 function paint(run, message = "") {
   stopReplay();
@@ -81,12 +81,11 @@ function paint(run, message = "") {
   const check = run?.receipt?.check;
   const last = run?.events.at(-1);
   el("slip-title").textContent = check?.nothingMoved === true ? "Nothing moved." : check?.nothingMoved === false ? "Payment settled." : run?.status || (message ? "Ledger unavailable." : "No session yet.");
-  el("slip-detail").textContent = check?.tx ? "Committee confirmed at block " + check.block.toLocaleString() + " · batch " + check.batchId : last ? (last.kind === "offer" ? last.actor + " · " + last.price + " units" : last.actor + " · " + last.text.replaceAll("_"," ") + " → " + last.seller) : "Waiting for a signed quote.";
+  el("slip-detail").textContent = check?.tx ? "Committee confirmed at block " + check.block.toLocaleString() + " · batch " + check.batchId : last ? (last.kind === "offer" ? last.actor + " · " + last.price + " units" : last.actor + " · " + last.text.replaceAll("_"," ") + " → " + last.seller) : "No signed quote recorded.";
   const selected = run?.events.findLast(e=>e.kind==="tool" && e.text==="place_order");
   const offer = selected && run.events.find(e=>e.kind==="offer" && e.round==="Final" && e.actor===selected.seller);
   if (check?.tx && offer) {
     el("slip-detail").textContent = offer.actor + " · " + offer.price + " units quoted. Batch " + check.batchId + ".";
-
   }
   const proofUrl = run?.receipt?.explorer?.check;
   el("slip-link").hidden = !proofUrl;
@@ -105,7 +104,7 @@ function paint(run, message = "") {
     return;
   }
   const offers = new Map();
-  for (const e of run.events) {
+  for (const [index, e] of run.events.entries()) {
     const row = make("div", "", "event " + e.kind);
     row.append(
       make("span", e.actor.slice(0, 1), "avatar"),
@@ -126,14 +125,14 @@ function paint(run, message = "") {
       );
       body.append(note);
     }
-    if (recorded) body.append(make("small", "Message " + (el("feed").childElementCount + 1) + " · ML-DSA-87 verified", "notice"));
+    if (recorded) body.append(make("div", "Message " + (index + 1) + " · ML-DSA-87 verified", "notice"));
     row.append(body);
     el("feed").append(row);
     if (e.kind === "offer") offers.set(e.actor, e);
   }
   if (!run.events.length)
     el("feed").append(
-      make("p", run.error ?? "Waiting for Haiku’s first tool call.", "notice"),
+      make("p", run.error || "No signed buyer action recorded yet.", "notice"),
     );
   for (const [seller, e] of offers) {
     const row = make("div", "", "offer"),
@@ -145,7 +144,7 @@ function paint(run, message = "") {
     el("offers").append(row);
   }
   if (!offers.size)
-    el("offers").append(make("p", "Waiting for supplier quotes.", "notice"));
+    el("offers").append(make("p", "No supplier quotes recorded yet.", "notice"));
   const r = el("record"),
     v = run.verification;
   r.append(
@@ -155,7 +154,7 @@ function paint(run, message = "") {
         ? run.status
         : v
           ? "Signatures verified"
-          : "Awaiting verification",
+          : "No signature check recorded",
       "status",
     ),
   );
@@ -281,7 +280,7 @@ function setRun(id) {
   history.replaceState(null, "", url);
 }
 
-async function load(id = selectedId, refreshList = false) {
+async function load(id = selectedId) {
   const ticket = ++revision;
   clearTimeout(timer);
   selectedId = id;
@@ -290,7 +289,7 @@ async function load(id = selectedId, refreshList = false) {
   const status = el("action-status");
   status.textContent = archive || recorded ? "Opening the recorded session…" : "Reading the live ledger…";
   el("refresh").disabled = true;
-  el("start").disabled = starting;
+  el("start").disabled = starting || (current?.id === id && isPending(current));
   updateMenu();
   try {
     let run;
@@ -298,16 +297,16 @@ async function load(id = selectedId, refreshList = false) {
       run = await read("/runs/" + replayId + ".json", true);
     } else if (archive) {
       run = await read(archive.url);
-    } else if (id && publicRecord && !refreshList) {
+    } else if (id && publicRecord) {
       if (!/^[a-f0-9-]{36}$/.test(id)) throw Error("Invalid session ID.");
       run = await read(api + "/api/sessions/" + id);
     } else {
       const list = await read(api + "/api/sessions");
       if (ticket !== revision) return;
-      if (!Array.isArray(list)) throw Error("Invalid ledger response.");
+      if (!Array.isArray(list) || !list.every(item => typeof item?.id === "string" && Array.isArray(item.events)))
+        throw Error("The ledger returned an invalid session list.");
       runs = list;
       run = id ? list.find(item => item.id === id) : list[0];
-      if (id && !run && publicRecord) return load(id);
     }
     if (ticket !== revision) return;
     if (id && !recorded && run?.id !== id) throw Error("The requested session was not found.");
@@ -317,6 +316,7 @@ async function load(id = selectedId, refreshList = false) {
     updateMenu();
     paint(run);
     current = run;
+    el("start").disabled = starting;
     status.textContent = recorded ? "Recorded on " + run.started.slice(0, 10) + " UTC · 13 of 13 signatures verified in this browser." : run?.error || "";
     if (isPending(run)) {
       status.textContent = run.error || run.status;
@@ -329,6 +329,7 @@ async function load(id = selectedId, refreshList = false) {
       error instanceof TypeError ? "Could not reach the ledger." : error.message;
     const message = (recorded ? "Replay unavailable. " : "") + reason + " Use Refresh to retry.";
     current = undefined;
+    el("start").disabled = starting;
     paint(null, message);
     status.textContent = message;
     updateMenu();
@@ -371,7 +372,7 @@ el("recorded-run").onclick = (event) => {
   load("replay");
   el("receipt").scrollIntoView();
 };
-el("refresh").onclick = () => load(selectedId, true);
+el("refresh").onclick = () => load(new URLSearchParams(location.search).size ? selectedId : "");
 el("runs").onchange = () => {
   setRun(el("runs").value);
   load(selectedId);
