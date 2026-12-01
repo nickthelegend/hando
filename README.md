@@ -6,6 +6,8 @@ A buying agent can ask for a better price without knowing how high its owner wil
 
 ## Open the desk
 
+[Open the public purchasing desk](https://blind-buyer-qorechain.vercel.app). This read-only view replays the 13 signed messages from the Diana checkout. Open **Inspect evidence** to follow the order and settlement receipts. Choose **Testnet** in the QoreChain explorer.
+
 Use Node 22+, Foundry with solc 0.8.28, and the existing sibling checkout of **Fhish on QoreChain** with its dependencies and compiled contract artifacts. This app imports the published Fhish library through relative pnpm links and Foundry remappings. The stack, ceremony, token and encrypted arithmetic belong to Fhish. Blind Buyer contributes the mandate, signed negotiation protocol and purchasing desk.
 
 ```sh
