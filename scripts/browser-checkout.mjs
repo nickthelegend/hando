@@ -49,12 +49,14 @@ try {
     const response = await fetch(api + "/api/sessions/" + state.id, { signal: AbortSignal.timeout(15000) });
     assert.equal(response.status, 200);
     run = await response.json();
-    if (run.receipt?.check?.tx || (run.done && run.status !== "Receipt pending")) break;
+    if (run.receipt?.check?.tx || (run.done && !run.submission)) break;
     await wait(5000);
   }
   assert.equal(run.id, state.id);
   assert.equal(run.market, market);
   assert.equal(run.noLLM, false);
+  if (run.submission && !run.receipt?.check?.tx)
+    throw Error("Diana receipt pending for " + runURL + ". Run the same command to follow this order.");
   assert.equal(run.done, true);
   assert.equal(run.receipt?.check?.nothingMoved, market === "premium", run.error || run.status);
   // A recovered committee callback may arrive after the original UI polling stopped.

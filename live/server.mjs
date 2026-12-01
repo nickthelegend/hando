@@ -37,7 +37,7 @@ async function work(log, recover = false) {
   } catch (error) {
     console.error(run.id, error.shortMessage || error.message.slice(0, 200));
     run.status = run.submission ? "Receipt pending" : "Run stopped";
-    run.done = true;
+    run.done = !run.submission;
     run.error = run.submission
       ? "Settlement could not be confirmed yet. The signed order can be checked on Diana."
       : /^Anthropic Messages API returned HTTP \d+$/.test(error.message)
@@ -51,9 +51,11 @@ async function work(log, recover = false) {
 }
 async function recoverRuns() {
   for (const record of records()) {
-    if (record.done && record.status !== "Receipt pending") continue;
+    if (record.done && (!record.submission || record.receipt?.check?.tx)) continue;
     const log = ledger(record.mode, record.id, dir);
     if (record.submission) {
+      log.data.done = false;
+      delete log.data.error;
       active = record.id;
       await work(log, true);
     } else {
