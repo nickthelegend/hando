@@ -10,6 +10,8 @@
 
 The standard public checkout settled after the Fhish operator posted batch 79. Haiku chose Ochre Press at 16 units. Check 22 recorded a nonzero payment. The original order recovered without a second submission. [Session](https://hando-qorechain.vercel.app/?run=bf1cbfcf-b1d3-4c11-9af8-b580fc8b7150) · [Order](https://explore.qore.network/tx/819B5F5298322063A88CAFA9D88F0B1196278D5D90B1CB791CD09198F116AD8E) · [Committee receipt](https://explore.qore.network/tx/0D0EBFA360D58C2C87AB45F9A09191E88AD66A1DE2E530E8642AB330F3B086AB)
 
+Signed-out Chromium verified the live owner page at 375 and 1440 px, real browser encryption, and the signature checks for the signed limit used by the named HandoMandate. Testing a signing prompt inside an unlocked QoreX extension remains a manual check. [Release checks](../TESTING.md)
+
 ## Hosted judge service
 
 Production uses Vercel for the desk and Traefik on the VPS for the API. The service root is `/opt/hk/blind-buyer`. The single Docker Compose replica runs as uid 1000 with a read-only root filesystem, a private persistent `state/` directory and a mode-600 `.env` mounted read-only. Only the Anthropic credential line from the approved local file belongs there. The owner and deployer credentials stay on the operator machine.
