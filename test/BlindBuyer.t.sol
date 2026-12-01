@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
 pragma solidity ^0.8.28;
 
+import {JudgeDesk} from "../src/JudgeDesk.sol";
 import {BlindBuyer} from "../src/BlindBuyer.sol";
 import {TokenApp, FhishToken} from "fhish/src/usecases/TokenApp.sol";
 import {externalEuint64, externalEbool, euint64} from "fhish/src/FHE.sol";
@@ -84,6 +85,26 @@ contract BlindBuyerTest is FhishBase {
         vm.expectRevert("agent or consumed");
         vm.prank(alice);
         buyer.accept(o, sellerKey, sig, agentKey, order);
+    }
+
+    function testHostedSessionReplayAndCallbackAuthority() public {
+        JudgeDesk desk = new JudgeDesk(cash, alice, keccak256(agentKey));
+        buyer = desk;
+        cash.wrap{value: 20}(address(desk), 20);
+        configure(true, 8);
+        BlindBuyer.Offer memory offer = BlindBuyer.Offer(address(this), 9, uint64(block.timestamp), keccak256("session"));
+        bytes32 quote = desk.offerDigest(offer);
+        bytes memory supplier = Pqc.sign(31, quote);
+        bytes memory order = Pqc.sign(32, desk.orderDigest(quote));
+        vm.prank(alice);
+        desk.accept(offer, sellerKey, supplier, agentKey, order);
+        assertTrue(desk.usedTerms(offer.terms));
+        assertEq(desk.requestedQuote(0), quote);
+        vm.expectRevert("session already consumed");
+        vm.prank(alice);
+        desk.accept(offer, sellerKey, supplier, agentKey, order);
+        vm.expectRevert(bytes4(keccak256("OnlyOracle()")));
+        desk.onCheck(0, 1);
     }
 
     function testInclusiveCeiling() public {

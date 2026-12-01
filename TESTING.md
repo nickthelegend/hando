@@ -16,7 +16,7 @@ The ceiling is excluded by construction. The hosted model client receives seller
 
 ## Clone, limits and local buyer
 
-A clean recursive clone resolved Fhish at `6f01d0d8` and the nested submodules from their public remotes. It installed the frozen pnpm workspace, linked the declared dependencies, built the static desk and independently verified the hosted receipt. Foundry reported **7 passed**. Node reported **7 passed**, including persisted per-visitor and global limits, reservations over midnight, and a complete no-LLM negotiation with **zero fetch calls**. The production API returned 403 for a foreign origin and 204 with the exact Vercel origin for the allowed preflight.
+A clean recursive clone resolved Fhish at `6f01d0d8` and the nested submodules from their public remotes. It installed the frozen pnpm workspace, linked the declared dependencies, built the static desk and independently verified the hosted receipt. Foundry reported **8 passed**, including hosted-session replay rejection and oracle-only callbacks. Node reported **7 passed**, including persisted per-visitor and global limits, reservations over midnight, and a complete no-LLM negotiation with **zero fetch calls**. The production API returned 403 for a foreign origin and 204 with the exact Vercel origin for the allowed preflight.
 
 The original deployer funded 3 QOR plus a 0.026537 QOR transfer fee, then 1.9 QOR plus a 0.022634 QOR fee. Its aggregate debit for both funding transactions was **4.949171 QOR**. The receipt signer draws from the original balance. [Original funding](docs/proof/diana-accounts.json) · [Hosted funding](docs/proof/hosted-mandate.json)
 
