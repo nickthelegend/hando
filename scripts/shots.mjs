@@ -69,7 +69,7 @@ try {
     assert.equal(await page.locator("#slip-link").getAttribute("href"), rejected.receipt.explorer.check);
     for (const key of ["og:image", "twitter:image"])
       assert.equal(await page.locator('meta[property="' + key + '"],meta[name="' + key + '"]').getAttribute("content"), home + "og.jpg");
-    assert.match(await page.locator('section[aria-labelledby="trust-heading"]').innerText(), /classical security/);
+    assert((await page.locator('section[aria-labelledby="trust-heading"] p').innerText()).startsWith("Input proofs are pairing-based (classical); one testnet operator could decrypt."));
     await capture(page, "desk", width);
 
     await page.getByRole("link", {name: "Replay a recorded run"}).click();

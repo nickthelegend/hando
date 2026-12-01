@@ -55,7 +55,7 @@ Choose **No LLM** to have a local price comparison request all quotes and discou
 
 > **Trust assumptions**
 >
-> The ceiling is hidden from the agent, the model and the EVM contract. On this testnet one operator runs the Fhish coprocessor and all three committee nodes. Two nodes can decrypt, so that operator could recover the ceiling. For new inputs, the Diana gateway checks a pairing-based proof of plaintext knowledge with classical security. The executor checks the gateway’s ML-DSA-87 signature. Earlier attestations remain valid for their original owner and mandate. [Fhish threat model](https://github.com/nickthelegend/fhish-qorechain/blob/7515f6775031c5f316d30891b58c172dd6ccd3ba/docs/THREAT_MODEL.md) · [Fhish compatibility notes](https://github.com/nickthelegend/fhish-qorechain/blob/7515f6775031c5f316d30891b58c172dd6ccd3ba/docs/COMPAT.md#hosted-diana-input-verification)
+> Input proofs are pairing-based (classical); one testnet operator could decrypt. The buyer and the EVM contract work with the sealed policy. On public Diana the same operator controls all three committee nodes, and any two can recover the ceiling and supplier permissions. The gateway checks each new input proof off chain. The executor verifies the gateway’s ML-DSA-87 signature. Earlier attestations retain their original scope. [Hando operator view](docs/OPERATOR-VIEW.md) · [Fhish threat model](https://github.com/nickthelegend/fhish-qorechain/blob/7515f6775031c5f316d30891b58c172dd6ccd3ba/docs/THREAT_MODEL.md) · [Fhish compatibility notes](https://github.com/nickthelegend/fhish-qorechain/blob/7515f6775031c5f316d30891b58c172dd6ccd3ba/docs/COMPAT.md#hosted-diana-input-verification)
 
 ## Run from a source checkout
 
