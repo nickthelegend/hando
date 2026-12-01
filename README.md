@@ -10,16 +10,16 @@ Three supplier bots quote for a ream of ivory paper. Claude Haiku selects the lo
 
 ## Claims and evidence
 
-Rechecked on December 2, 2026 (IST), against Diana EVM chain 9800 and source revision `01682c2`. The archived runs below use testnet funds.
+Rechecked on December 2, 2026 (IST), against Diana EVM chain 9800 and source revision `01682c2`. The archived Diana runs used testnet funds. [Full claims index](docs/CLAIMS.md) · [Dated verification results](docs/proof/claims-recheck.json)
 
 | Claim | Evidence and scope |
 | --- | --- |
 | Haiku requests three opening quotes and three discounts. The dispatcher accepts the lowest final price and the host signs the transcript. | [Dispatcher](agent/bargain.mjs#L105) · [Signer](agent/negotiate.mjs#L54) · [13 signed events](docs/runs/51af31c8-d146-4f6a-8c34-a0817b722348.json) |
 | The mandate authenticates both parties and selects the price or zero using the encrypted ceiling and membership. Token funds also constrain payment. | [Contract](src/HandoMandate.sol#L64) · [Inclusive, denied and underfunded tests](test/HandoMandate.t.sol#L124) · [Named batch 78](docs/proof/hando-checkout.json) |
-| A Diana agent window scoped one transaction to the named mandate for 120 blocks with a 1 QOR cap. The order selected Ochre at 26 units. The public proof establishes encrypted inclusion. | [Window readback](scripts/window.mjs#L129) · [Order transaction](https://explore.qore.network/tx/D2F443C009216AF44DFE61928511A33D9A58E7DAED355C2319B95D9CBEB90EF4) · [Signed run](docs/runs/de748a0b-87e4-4306-a151-f844d7ad5fbe.json) |
+| A Diana agent window scoped one transaction to the named mandate for 120 blocks with a 1 QOR cap. The order selected Ochre at 26 units. The public proof establishes encrypted inclusion. | [Window readback](scripts/window.mjs#L143) · [Order transaction](https://explore.qore.network/tx/D2F443C009216AF44DFE61928511A33D9A58E7DAED355C2319B95D9CBEB90EF4) · [Signed run](docs/runs/de748a0b-87e4-4306-a151-f844d7ad5fbe.json) |
 | The separate hosted JudgeDesk disclosed zero movement for Folio at 48 and 49 units, and payment for Ochre at 16 units. Its public bit and quote reveal the amount. | [48-unit receipt](docs/proof/live-rejection.json) · [49-unit callback](https://explore.qore.network/tx/CC89588852E8EC1FAF55989E4DD7452926BA4ED95BD0C555E1C507AA6C7DAF52) · [16-unit receipt](docs/proof/hando-standard.json) · [Receipt verifier](scripts/live-proof.mjs#L91) |
 | In the isolated settlement study, 28 denied-supplier orders moved zero. The approved 15-unit control paid. The local comparator uses zero provider requests. | [Historical per-order measurements](docs/proof/stress-settlement.json) · [Local buyer test](test/no-llm.test.mjs) · [Worker read permissions](docs/proof/buyer-isolation.json) |
-| Signed-out Chromium encrypted a limit and verified an operator-signed file. Interactive QoreX signing still needs an unlocked extension. | [Owner flow](web/owner/wallet.jsx#L44) · [Hybrid verifier](scripts/kits/owner-limit.mjs#L20) · [Named on-chain configuration](https://explore.qore.network/tx/ADB3D694D7D4BD55B3C022BE76D27DC8D97CF9163E9C177489BB36A7AC42BB2F) |
+| Signed-out Chromium encrypted a limit and verified an operator-signed file. Interactive QoreX signing still needs an unlocked extension. | [Browser checks](docs/proof/claims-recheck.json#L263) · [Owner flow](web/owner/wallet.jsx#L44) · [Hybrid verifier](scripts/kits/owner-limit.mjs#L20) · [Named on-chain configuration](https://explore.qore.network/tx/ADB3D694D7D4BD55B3C022BE76D27DC8D97CF9163E9C177489BB36A7AC42BB2F) |
 | The native CosmWasm implementation paid 0 and 8 uqor on a private validator. Public Diana deployment is **BLOCKED** pending a separate store proposal, 10 test QOR minimum deposit and a successful vote. | [Private bank deltas](docs/proof/native-validator.json) · [Wasm proposal](cosmos/proposal.json) · [Diana deposit parameters](https://api-testnet.qore.host/cosmos/gov/v1/params/deposit) |
 
 ![Hando purchasing desk](docs/shots/desk-1440.jpg)
@@ -42,11 +42,11 @@ In testing, Haiku selected the cheapest offer from a privately denied supplier a
 
 In Claude mode Anthropic receives the system instructions, tool schemas, paper order, supplier names, listing text, public prices, prior model responses and tool results. The desk publishes signed tool calls and seller replies. The operator provisions the encrypted terms outside the bargaining worker. In a local test of both worker modes, Node denied access to an owner file. Its tools accept only one of three seller names.
 
-Choose **No LLM** to have a local price comparison request all quotes and discounts and select the cheapest. The same signing protocol, recipient binding, scoped purchase and encrypted settlement run on Diana. This mode makes zero Anthropic requests. For both modes, the published zero bit plus the public quote reveals how much was paid. Repeated decisions can bound a reused ceiling. Fhish uses an off-chain TFHE coprocessor, a trusted dealer and a two-of-three committee hosted by one operator. [AI usage](AI_USAGE.md) · [Fhish threat model](https://github.com/nickthelegend/fhish-qorechain/blob/6f01d0d8912a9f88b0e856d0315786d536bd80a9/docs/THREAT_MODEL.md)
+Choose **No LLM** to have a local price comparison request all quotes and discounts and select the cheapest. The hosted router passes this selection into the same Diana signing, recipient-binding and settlement code. The archived paid no-LLM control ran on the isolated chain. This mode makes zero Anthropic requests. For both modes, the published zero bit plus the public quote reveals how much was paid. Repeated decisions can bound a reused ceiling. Fhish uses an off-chain TFHE coprocessor, a trusted dealer and a two-of-three committee hosted by one operator. [AI usage](AI_USAGE.md) · [Fhish threat model](https://github.com/nickthelegend/fhish-qorechain/blob/6f01d0d8912a9f88b0e856d0315786d536bd80a9/docs/THREAT_MODEL.md)
 
 ## Run from a source checkout
 
-Use Node 22+, pnpm 10 and Foundry with solc 0.8.28. The public repository was restored at commit `b8b702d`. [Restored source tree](https://github.com/nickthelegend/hando/tree/b8b702db83108a85121c478c4730a97901ba590c)
+The verification environment used Node 26.5.0, pnpm 10.29.2, Foundry 1.7.1 and solc 0.8.28. The public repository was restored at commit `b8b702d`. [Restored source tree](https://github.com/nickthelegend/hando/tree/b8b702db83108a85121c478c4730a97901ba590c)
 
 ```sh
 git submodule update --init --recursive
@@ -97,7 +97,7 @@ An owner or paid supplier with decryption rights can learn the actual movement. 
 
 ## Release status
 
-The dedicated owner deployed HandoMandate at `0xace96d0921bdafb8a27c6c9b949e51b723264a64`. Haiku selected Ochre Press at 26 units. Diana confirmed the order at block 11,092,145 and finalized its encrypted movement in batch 78. The separate hosted JudgeDesk publishes its zero-check outcome. Native CosmWasm storage on public Diana still requires a separate governance proposal with a 10 test QOR deposit. [Open named session](https://hando-qorechain.vercel.app/?run=de748a0b-87e4-4306-a151-f844d7ad5fbe) · [Deployment](https://explore.qore.network/tx/65DE32F8A8CD13DE8023C03AC522137F54D93AEDC8CF93E3B69284464B5380CF) · [Public proof](docs/proof/hando-checkout.json) · [Native proposal](cosmos/proposal.json)
+The dedicated owner deployed HandoMandate at `0xace96d0921bdafb8a27c6c9b949e51b723264a64`. Haiku selected Ochre Press at 26 units. Diana confirmed the order at block 11,092,145 and finalized its encrypted movement in batch 78. The separate hosted JudgeDesk publishes its zero-check outcome. Public storage of Hando’s native CosmWasm release still requires a separate governance proposal with a 10 test QOR minimum deposit. [Open named session](https://hando-qorechain.vercel.app/?run=de748a0b-87e4-4306-a151-f844d7ad5fbe) · [Deployment](https://explore.qore.network/tx/65DE32F8A8CD13DE8023C03AC522137F54D93AEDC8CF93E3B69284464B5380CF) · [Public proof](docs/proof/hando-checkout.json) · [Native proposal](cosmos/proposal.json)
 
 ## Original live deployment on Diana
 
