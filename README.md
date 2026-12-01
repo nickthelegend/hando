@@ -12,9 +12,9 @@ Three supplier bots quote for a ream of ivory paper. Claude Haiku selects a sign
 
 ## Try the judge checkout
 
-**Hosted checkout status, December 1 at 12:34 UTC.** The new desk’s API preflight returned HTTP 404. Until the VPS release, judges can verify the [signed 48-unit transcript](docs/runs/51af31c8-d146-4f6a-8c34-a0817b722348.json) and its [Diana receipt](docs/proof/live-rejection.json) directly.
+The Hando API serves Diana chain 9800 over HTTPS. Both Vercel origins pass the checkout preflight. [Hando API health](https://hando-api.201-18-198-162.sslip.io/health)
 
-Once the new origin is enabled, choose **Premium ivory stock**, keep **Claude Haiku** selected and click **Run a live negotiation**. Watch the offers, the agent’s one-call window, the submitted order and the finalized batch. A second receipt publishes the committee’s answer to “did zero move?” The finality and committee steps take several minutes. The session URL survives a refresh.
+Choose **Premium ivory stock**, keep **Claude Haiku** selected and click **Run a live negotiation**. Watch the offers, the agent’s one-call window, the submitted order and the finalized batch. A second receipt publishes the committee’s answer to “did zero move?” The finality and committee steps take several minutes. The session URL survives a refresh.
 
 In the first hosted run Folio Mill discounted its offer to **48 units**. Haiku ordered it. The order transaction succeeded, then the committee confirmed **nothing moved** at block **11,080,186**. The premium scenario uses an approved supplier with a final quote above the ceiling. The public receipt proves zero movement. The scenario setup supplies the reason. Choose **Testnet** in the explorer. [Open this run](https://hando-qorechain.vercel.app/?run=51af31c8-d146-4f6a-8c34-a0817b722348) · [Order](https://explore.qore.network/tx/5D975FD403E826D8D05CA542AEE1F77608331A3C47C8E5B9D56594B565260888) · [Committee receipt](https://explore.qore.network/tx/D958C7877606683F4A01A933D0637DE3017DFD17E9A5D3E83BB5F5CC016D043F)
 
@@ -30,7 +30,7 @@ Choose **No LLM** to have a local price comparison request all quotes and discou
 
 ## Run from a source checkout
 
-Use Node 22+, pnpm 10 and Foundry with solc 0.8.28. At 11:56 UTC on December 1 the public Hando branch at `42e97b1` contained only CI files. **BLOCKED for public-clone reproduction** until the project owner publishes the application source. These commands work from a checkout containing `package.json` and `vendor/fhish`. [Public tree at inspection](https://github.com/nickthelegend/hando/tree/42e97b14003ac01b94920aa5c9750a8724b34cca)
+Use Node 22+, pnpm 10 and Foundry with solc 0.8.28. The public repository was restored at commit `b8b702d`. [Restored source tree](https://github.com/nickthelegend/hando/tree/b8b702db83108a85121c478c4730a97901ba590c)
 
 ```sh
 git submodule update --init --recursive
@@ -49,6 +49,22 @@ node scripts/live-proof.mjs
 
 The last command independently matches the hosted agent’s signed quote to its Diana transaction, verifies the movement proof and checks the oracle and mandate events. The archived receipt check uses public ABIs. The chain runner builds the vendored contracts for a local devchain when their artifacts are missing. [Operator guide](docs/NICK.md) · [Stress results](TESTING.md) · [Mobile desk](docs/shots/desk-375.jpg)
 
+## QoreChain tech used
+
+| Technology | Use in Hando | Diana evidence |
+| --- | --- | --- |
+| QoreX and `@qorechain/react` | Connect to the owner’s Diana account. The browser encrypts a private uint64 locally, then requests a hybrid signature over the ciphertext fingerprint. The operator exercised the same signed-file format with QoreSign. | [Owner key registration](https://explore.qore.network/tx/2679E843F6F672B0FC6059BB9A5A4E53FD3C64EB38781854B69F21F469EA6376) · [Configured signed input](https://explore.qore.network/tx/ADB3D694D7D4BD55B3C022BE76D27DC8D97CF9163E9C177489BB36A7AC42BB2F) |
+| `@qorechain/evm` and viem | The live buyer verifies each transcript at a fixed Diana block using the kit’s precompile ABI and address, then submits a fee-capped contract write. | [Signed order](https://explore.qore.network/tx/D2F443C009216AF44DFE61928511A33D9A58E7DAED355C2319B95D9CBEB90EF4) |
+| QoreSign and native EVM windows | Dedicated ML-DSA-87 and secp256k1 keys open a one-transaction agent window scoped to the mandate for 120 blocks. | [Agent window](https://explore.qore.network/tx/4794CA5802A26A4C01166A2B1975F55FB0D32DBEE57F5DC5BC67937978F25F62) |
+| `@qorechain/pqc` and the PQC precompiles | The buyer and mills sign their messages. The contract checks the selected supplier and buyer again. The registry binds the agent account to its proven key. | [Agent registration](https://explore.qore.network/tx/BBC606D6B034FF0D1ACA577BB307C08F42D7B39AA09D3D0250209D8355A8D011) · [Contract order](https://explore.qore.network/tx/D2F443C009216AF44DFE61928511A33D9A58E7DAED355C2319B95D9CBEB90EF4) |
+| Fhish on Diana | The executor imports the encrypted limit and supplier permissions, the token moves an encrypted amount and the settlement contract verifies its inclusion. The hosted JudgeDesk also requests a zero-movement receipt. | [Token funding](https://explore.qore.network/tx/87CFAC0C08B1D5E32411CB48E1421354B95D04301093D8EB26868D4E56C249D0) · [Named mandate batch 78](https://explore.qore.network/tx/F2337B4FABD3F03CE3FDBA0458F9E7C5B8E4754B26F07162B3782B8DDD6D2331) · [Hosted committee receipt](https://explore.qore.network/tx/D958C7877606683F4A01A933D0637DE3017DFD17E9A5D3E83BB5F5CC016D043F) |
+
+The precompile inventory maps the application and Fhish checks to named tests. [PQC audit](docs/AUDIT.md)
+
+### Seal your own limit
+
+Open **Seal my own limit**, connect QoreX on Diana, enter the ceiling in paper units and approve the fingerprint. The downloaded file contains the ciphertext and hybrid signature. For an existing unconfigured HandoMandate you own, expand **Configure an existing mandate**, enter its address and choose the approved mills. Hando verifies their input attestations and simulates the configuration. An owner can submit with a transaction-capable QoreX build or download the call for the same account in an EVM signer. An active scoped EVM window is required for submission. The signed-out purchasing desk uses its operator-funded policy. [Owner desk](https://hando-qorechain.vercel.app/owner/)
+
 ## What the track requirements look like
 
 | Post-Quantum AI Agents requirement | Implementation and evidence |
@@ -65,7 +81,7 @@ An owner or paid supplier with decryption rights can learn the actual movement. 
 
 ## Release status
 
-The Hando Vercel desk is public. The existing hosted JudgeDesk, Fhish relayer and archived receipts remain reachable. The new single-use Solidity contract, process-isolated buyer and native CosmWasm release are available in this checkout. **Pending operator release** are a fresh HandoMandate Diana creation and purchase, deployment of the isolated worker and activation of TLS for the Hando API alias. The original funding transactions debited 4.949171 test QOR including fees. The dedicated agent held 0.10958205 QOR against a previous window and order cost of 0.18438295 QOR. The [private native validator](docs/proof/native-validator.json) confirmed 28 transactions and both escrow outcomes. A public native code upload requires its own governance vote. [Operator details](docs/NICK.md) · [Native proposal](cosmos/proposal.json)
+The dedicated owner deployed HandoMandate at `0xace96d0921bdafb8a27c6c9b949e51b723264a64`. Haiku selected Ochre Press at 26 units. Diana confirmed the order at block 11,092,145 and finalized its encrypted movement in batch 78. The separate hosted JudgeDesk publishes its zero-check outcome. Native CosmWasm storage on public Diana still requires a separate governance proposal with a 10 test QOR deposit. [Open named session](https://hando-qorechain.vercel.app/?run=de748a0b-87e4-4306-a151-f844d7ad5fbe) · [Deployment](https://explore.qore.network/tx/65DE32F8A8CD13DE8023C03AC522137F54D93AEDC8CF93E3B69284464B5380CF) · [Public proof](docs/proof/hando-checkout.json) · [Native proposal](cosmos/proposal.json)
 
 ## Original live deployment on Diana
 
