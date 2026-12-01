@@ -1,0 +1,7 @@
+{
+  "name": "hando-agent-kits",
+  "private": true,
+  "dependencies": {
+    "@qorechain/evm": "0.14.0"
+  }
+}

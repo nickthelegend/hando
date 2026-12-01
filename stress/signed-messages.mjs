@@ -1,7 +1,8 @@
 // Check the signed hosted transcript against Diana's precompile at its original verification block.
 import assert from "node:assert/strict";
 import fs from "node:fs";
-import { keccak256, parseAbi, stringToHex } from "viem";
+import { keccak256, stringToHex } from "viem";
+import { IQORE_PQC_ABI, PRECOMPILE_ADDRESSES } from "@qorechain/evm";
 import { clients } from "@fhish/node/src/lib.mjs";
 
 const receipt = JSON.parse(fs.readFileSync("docs/proof/live-rejection.json"));
@@ -20,11 +21,10 @@ function digest(session, index) {
 }
 assert.equal(digest(run.id, 0), auth.digest);
 assert.notEqual(other.session, run.id);
-const abi = parseAbi(["function pqcVerify(bytes,bytes,bytes) view returns (bool)"]);
 async function verify(signature, message) {
   return pub.readContract({
-    address: "0x0000000000000000000000000000000000000a01",
-    blockNumber, abi, functionName: "pqcVerify",
+    address: PRECOMPILE_ADDRESSES.pqcVerify.toLowerCase(),
+    blockNumber, abi: IQORE_PQC_ABI, functionName: "pqcVerify",
     args: [auth.publicKey, signature, message],
   });
 }

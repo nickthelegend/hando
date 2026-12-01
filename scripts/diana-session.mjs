@@ -2,6 +2,7 @@ import fs from "node:fs";
 import { randomBytes } from "node:crypto";
 import { encodeDeployData, encodeFunctionData } from "viem";
 import { mldsa87 } from "@qorechain/pqc";
+import { writeContract } from "@qorechain/evm";
 
 export function persistentKey(file) {
   if (!fs.existsSync(file))
@@ -51,5 +52,5 @@ export async function sendEvm(client, call, maxFeeWei) {
     type: "legacy",
   };
   if (maxFeeWei != null && tx.gas * gasPrice > maxFeeWei) throw Error("EVM fee exceeds reservation");
-  return creation ? wallet.deployContract(tx) : wallet.writeContract(tx);
+  return creation ? wallet.deployContract(tx) : writeContract(wallet, tx);
 }

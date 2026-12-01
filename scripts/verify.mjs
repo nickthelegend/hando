@@ -4,13 +4,16 @@ import {
   createPublicClient,
   http,
   keccak256,
-  parseAbi,
   stringToHex,
 } from "viem";
 import { NETWORKS } from "@fhish/node/src/lib.mjs";
+import { IQORE_PQC_ABI, PRECOMPILE_ADDRESSES, qorechainTestnet } from "@qorechain/evm";
 
 export async function verifyMessages(run, network = "diana") {
-  const pub = createPublicClient({ transport: http(NETWORKS[network].rpc) });
+  const pub = createPublicClient({
+    chain: network === "diana" ? qorechainTestnet : undefined,
+    transport: http(NETWORKS[network].rpc),
+  });
   if ((await pub.getChainId()) !== NETWORKS[network].chainId)
     throw Error("RPC chain mismatch");
   const blockNumber = await pub.getBlockNumber();
@@ -28,11 +31,9 @@ export async function verifyMessages(run, network = "diana") {
       digest !== auth.digest ||
       pinned !== auth.publicKey ||
       !(await pub.readContract({
-        address: "0x0000000000000000000000000000000000000a01",
+        address: PRECOMPILE_ADDRESSES.pqcVerify.toLowerCase(),
         blockNumber,
-        abi: parseAbi([
-          "function pqcVerify(bytes,bytes,bytes) view returns (bool)",
-        ]),
+        abi: IQORE_PQC_ABI,
         functionName: "pqcVerify",
         args: [pinned, auth.signature, digest],
       }))

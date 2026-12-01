@@ -3,6 +3,7 @@
   "private": true,
   "type": "module",
   "dependencies": {
+    "@qorechain/evm": "link:scripts/kits/node_modules/@qorechain/evm",
     "@fhish/node": "link:vendor/fhish/packages/node",
     "viem": "link:vendor/fhish/packages/node/node_modules/viem",
     "@qorechain/pqc": "link:vendor/fhish/packages/node/node_modules/@qorechain/pqc",
@@ -11,7 +12,7 @@
     "@qorechain/qoresign": "link:vendor/fhish/node_modules/.pnpm/@qorechain+qoresign@0.1.0/node_modules/@qorechain/qoresign"
   },
   "scripts": {
-    "link": "node scripts/link.mjs",
+    "link": "npm ci --prefix scripts/kits --legacy-peer-deps --ignore-scripts --no-audit --no-fund && node scripts/link.mjs",
     "test": "node --test test/*.test.mjs && scripts/heavy.sh forge test --offline",
     "agent": "node agent/negotiate.mjs",
     "web": "node web/server.mjs",
