@@ -101,6 +101,10 @@ function paint(run, message = "", verified = false) {
   slipLink.textContent = message ? "Retry ledger" : "View committee receipt ↗";
   slipLink.href = message ? location.href : proofUrl || "";
   slipLink.target = message ? "_self" : "_blank";
+  slipLink.onclick = message ? event => {
+    event.preventDefault();
+    refreshSelection(selectedId === "replay");
+  } : null;
   paintIncident(run);
   for (const id of ["feed", "offers", "record"]) el(id).replaceChildren();
   if (selectedId === "home") el("record").append(...homeReceipts);
@@ -405,7 +409,10 @@ el("recorded-run").onclick = (event) => {
   setRun("replay");
   load("replay", true);
 };
-el("refresh").onclick = () => load(new URLSearchParams(location.search).has("recent") ? "" : selectedId);
+function refreshSelection(revealReplay = false) {
+  return load(new URLSearchParams(location.search).has("recent") ? "" : selectedId, revealReplay);
+}
+el("refresh").onclick = () => refreshSelection();
 el("runs").onchange = () => {
   setRun(el("runs").value);
   load(selectedId, selectedId === "replay");
