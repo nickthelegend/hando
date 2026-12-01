@@ -88,8 +88,11 @@ function paint(run, message = "") {
     el("slip-detail").textContent = offer.actor + " · " + offer.price + " units quoted. Batch " + check.batchId + ".";
   }
   const proofUrl = run?.receipt?.explorer?.check;
-  el("slip-link").hidden = !proofUrl;
-  if(proofUrl) el("slip-link").href = proofUrl;
+  const slipLink = el("slip-link");
+  slipLink.hidden = !proofUrl && !message;
+  slipLink.textContent = message ? "Retry ledger" : "View committee receipt ↗";
+  slipLink.href = message ? location.href : proofUrl || "";
+  slipLink.target = message ? "_self" : "_blank";
   paintIncident(run);
   for (const id of ["feed", "offers", "record"]) el(id).replaceChildren();
   if (!run) {
@@ -185,7 +188,10 @@ function paint(run, message = "") {
           : "Order recorded at block " + receipt.block + ".",
       ),
     );
-    r.append(make("p", receipt.check ? "Only the zero-movement check is opened by the committee." : "Payment amount and eligibility remain sealed."));
+    const disclosure = receipt.check?.tx ? "The committee opened the zero-movement check."
+      : receipt.check ? "A zero-movement check was requested. Its committee receipt is pending."
+      : "Payment amount and eligibility remain sealed.";
+    r.append(make("p", disclosure));
   }
   const details = make("details", "");
   details.append(make("summary", "Inspect evidence"));
@@ -357,9 +363,16 @@ el("start").onclick = async () => {
     starting = false;
     await load(data.id);
   } catch (error) {
-    if (ticket === revision) status.textContent = error.name === "TimeoutError" || error instanceof TypeError
-      ? "No response from the buyer. Refresh the ledger to check whether a run started."
-      : error.message;
+    if (ticket === revision) {
+      if (error.name === "TimeoutError" || error instanceof TypeError) {
+        status.textContent = "The buyer did not respond. ";
+        const recent = make("a", "Check recent sessions before starting another run.");
+        recent.href = "/#desk";
+        status.append(recent);
+      } else {
+        status.textContent = error.message;
+      }
+    }
   } finally {
     starting = false;
     el("start").disabled = Boolean(isPending(current));
