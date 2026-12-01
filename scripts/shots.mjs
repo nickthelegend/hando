@@ -5,7 +5,7 @@ const { chromium } = createRequire(
   new URL("../vendor/fhish/packages/dashboard/package.json", import.meta.url),
 )("playwright");
 const proof = JSON.parse(fs.readFileSync("docs/proof/live-rejection.json"));
-const home = "https://blind-buyer-qorechain.vercel.app/";
+const home = "https://hando-qorechain.vercel.app/";
 const browser = await chromium.launch({ channel: "chrome", headless: true });
 try {
   for (const width of [375, 1440]) {
