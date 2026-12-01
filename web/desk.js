@@ -8,10 +8,19 @@ const make = (tag, text, css) =>
 let runs = [];
 const publicRecord = document.body.dataset.record;
 const api = publicRecord ? "https://blind-buyer-api.201-18-198-162.sslip.io" : "";
-const archiveId = publicRecord?.split("/").pop()?.replace(".json","");
-let selectedId = new URLSearchParams(location.search).get("run") || "";
-let followed, timer, archive;
-let namedArchive;
+const archives = new Map();
+for (const [url, label, proof] of [
+  [publicRecord, "Original Diana mandate", "/diana-checkout.json"],
+  [document.body.dataset.hando, "Named Diana mandate", "/hando-checkout.json"],
+]) {
+  if (url) archives.set(url.split("/").pop().replace(".json", ""), {url, label, proof});
+}
+const params = new URLSearchParams(location.search);
+let selectedId = params.get("run") || "";
+let current;
+let revision = 0;
+let timer;
+let starting = false;
 let replayTimer;
 function stopReplay() {
   clearTimeout(replayTimer);
@@ -60,22 +69,20 @@ function paintIncident(run) {
       ? "Order submitted · awaiting final batch"
       : "Awaiting an on-chain order.";
 }
-function paint() {
+function paint(run, message = "") {
   stopReplay();
-  const run = runs.find((r) => r.id === el("runs").value);
   const live = run?.mode === "Live Diana";
-  el("replay-controls").hidden = !(run?.id === archiveId && run?.events.length);
-  el("slip-kind").textContent = live ? (run.done ? "Diana receipt" : "Live checkout") : "Archived session";
+  el("replay-controls").hidden = !(archives.has(run?.id) && run?.events.length);
+  el("slip-kind").textContent = live ? (run.done ? "Diana receipt" : "Live checkout") : run ? "Archived session" : "Settlement slip";
   const check = run?.receipt?.check;
   const last = run?.events.at(-1);
-  el("slip-title").textContent = check?.nothingMoved === true ? "Nothing moved." : check?.nothingMoved === false ? "Payment settled." : run?.status || "Ready for an order.";
+  el("slip-title").textContent = check?.nothingMoved === true ? "Nothing moved." : check?.nothingMoved === false ? "Payment settled." : run?.status || (message ? "Ledger unavailable." : "No session yet.");
   el("slip-detail").textContent = check?.tx ? "Committee confirmed at block " + check.block.toLocaleString() + " · batch " + check.batchId : last ? (last.kind === "offer" ? last.actor + " · " + last.price + " units" : last.actor + " · " + last.text.replaceAll("_"," ") + " → " + last.seller) : "Waiting for a signed quote.";
   const selected = run?.events.findLast(e=>e.kind==="tool" && e.text==="place_order");
   const offer = selected && run.events.find(e=>e.kind==="offer" && e.round==="Final" && e.actor===selected.seller);
   if (check?.tx && offer) {
-    const reason = check.nothingMoved && run.market==="premium" ? "The premium quote exceeded the sealed ceiling." :
-      check.nothingMoved && run.market==="restricted" ? "This supplier was outside the owner's approved list." : "Diana confirmed the payment outcome.";
-    el("slip-detail").textContent = offer.actor + " · " + offer.price + " units. " + reason + " Batch " + check.batchId + ".";
+    el("slip-detail").textContent = offer.actor + " · " + offer.price + " units quoted. Batch " + check.batchId + ".";
+
   }
   const proofUrl = run?.receipt?.explorer?.check;
   el("slip-link").hidden = !proofUrl;
@@ -83,14 +90,13 @@ function paint() {
   paintIncident(run);
   for (const id of ["feed", "offers", "record"]) el(id).replaceChildren();
   if (!run) {
-    el("feed").append(
-      make("p", publicRecord ? "No signed Diana session available." : "No negotiation yet. Start one with npm run agent.", "notice"),
-    );
+    el("slip-detail").textContent = message || "Start a negotiation or select a recorded session.";
+    el("feed").append(make("p", message || "No signed conversation yet.", "notice"));
     el("offers").append(
-      make("p", "Waiting for the first supplier quote.", "notice"),
+      make("p", message || "No supplier quotes yet.", "notice"),
     );
     el("record").append(
-      make("p", "Setup required · Connect a Fhish buying mandate."),
+      make("p", message || "No order receipt yet."),
     );
     return;
   }
@@ -212,90 +218,132 @@ function paint() {
   a.target = "_blank";
   a.rel = "noopener";
   details.append(a);
-  if (run.id === archiveId || run.id === namedArchive?.id) {
+  if (archives.get(run.id)?.proof) {
     const proof = make("a", "Open settlement proof ↗");
-    Object.assign(proof, { href: run.id === archiveId ? "/diana-checkout.json" : "/hando-checkout.json", target: "_blank", rel: "noopener" });
+    Object.assign(proof, { href: archives.get(run.id).proof, target: "_blank", rel: "noopener" });
     details.append(proof);
   }
   r.append(details);
 }
-function show(list, id) {
-  runs = list;
+function updateMenu() {
   const menu = el("runs");
-  menu.replaceChildren();
-  for(const r of runs) {
-    const time = new Date(r.started).toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"});
-    const opt = make("option", (r.mode === "Live Diana" ? (r.noLLM ? "Local buyer" : "Haiku") + " · " + r.market : r.mode + " archive") + " · " + time);
-    opt.value=r.id;menu.append(opt);
+  const options = new Map();
+  for (const run of runs) {
+    const time = new Date(run.started).toLocaleTimeString([], {hour:"2-digit", minute:"2-digit"});
+    const label = run.mode === "Live Diana" ? (run.noLLM ? "Local buyer" : "Haiku") + " · " + run.market : run.mode;
+    options.set(run.id, label + " · " + time);
   }
-  if(runs.some(r=>r.id===id)) menu.value=id;
-  selectedId=menu.value;
-  paint();
+  for (const [id, archive] of archives) options.set(id, archive.label + " · archive");
+  if (selectedId && !options.has(selectedId)) options.set(selectedId, "Requested session");
+  menu.replaceChildren();
+  if (!selectedId) menu.append(new Option("Choose a session", ""));
+  for (const [id, label] of options) menu.append(new Option(label, id));
+  menu.value = selectedId;
 }
+
 async function read(url) {
-  const r=await fetch(url,{cache:"no-store",signal:AbortSignal.timeout(15000)});
-  if(!r.ok) throw Error("Ledger unavailable");
-  return r.json();
+  const response = await fetch(url, {cache:"no-store", signal:AbortSignal.timeout(4000)});
+  if (!response.ok) throw Error("The ledger returned HTTP " + response.status + ".");
+  return response.json();
 }
-async function load() {
-  el("refresh").disabled=true;
-  try {
-    if(publicRecord && !archive) archive=await read(publicRecord);
-    if(document.body.dataset.hando && !namedArchive) namedArchive=await read(document.body.dataset.hando);
-    const list=await read(api+"/api/sessions");
-    if(namedArchive) list.push(namedArchive);
-    if(archive) list.push(archive);
-    show(list,selectedId);
-    const current=runs.find(r=>r.id===selectedId);
-    if(current?.mode==="Live Diana" && !current.done && !followed) follow(current.id);
-  } catch {
-    if(archive && !runs.length) show([namedArchive,archive].filter(Boolean),selectedId || namedArchive?.id || archive.id);
-    el("action-status").textContent="Live ledger unavailable. Refresh to reconnect.";
-  } finally {el("refresh").disabled=false;}
+
+function isPending(run) {
+  if (run?.mode === "Live Diana") return !run.done;
+  return run?.mode === "Negotiation only" && !run.verification && !run.error;
 }
-async function follow(id) {
-  const token={id};followed=token;
+
+function setRun(id) {
+  selectedId = id;
+  const url = new URL(location.href);
+  if (id) url.searchParams.set("run", id);
+  else url.searchParams.delete("run");
+  history.replaceState(null, "", url);
+}
+
+async function load(id = selectedId, refreshList = false) {
+  const ticket = ++revision;
   clearTimeout(timer);
-  el("start").disabled=true;
-  const tick=async()=>{
-    if(followed!==token)return;
-    try {
-      let run;
-      if(publicRecord) run=await read(api+"/api/sessions/"+id);
-      else run=(await read("/api/sessions")).find(r=>r.id===id);
-      if(followed!==token || !run)return;
-      show([run,...runs.filter(r=>r.id!==id)],id);
-      if(run.events.length) el("feed").scrollTop=el("feed").scrollHeight;
-      el("action-status").textContent=run.error || run.status;
-      const done=publicRecord ? run.done : ["Quote selected","Setup required"].includes(run.status) && (run.verification || run.error);
-      if(done) {followed=null;el("start").disabled=false;return;}
-    } catch {el("action-status").textContent="Connection interrupted. Reconnecting to the same order…";}
-    timer=setTimeout(tick,1800);
-  };
-  await tick();
-}
-el("start").onclick=async()=>{
-  const status=el("action-status");
-  el("start").disabled=true;status.textContent="Opening the purchasing desk…";
+  selectedId = id;
+  const archive = archives.get(id);
+  const status = el("action-status");
+  status.textContent = archive ? "Opening the recorded session…" : "Reading the live ledger…";
+  el("refresh").disabled = true;
+  el("start").disabled = starting;
+  updateMenu();
   try {
-    const params=new URLSearchParams({market:el("market").value,mode:el("engine").value});
-    const r=await fetch(api+"/api/negotiate?"+params,{method:"POST",signal:AbortSignal.timeout(20000)});
-    const data=await r.json().catch(()=>({}));
-    if(r.status===409 && data.id) {status.textContent="Following the checkout already in progress.";return follow(data.id);}
-    if(!r.ok) throw Error(data.error || "Could not start the buyer.");
-    const url=new URL(location.href);url.searchParams.set("run",data.id);history.replaceState(null,"",url);
-    await follow(data.id);
-  }catch(e){status.textContent=e.message;el("start").disabled=false;}
-};
-el("refresh").onclick=load;
-el("runs").onchange=()=>{
-  selectedId=el("runs").value;followed=null;clearTimeout(timer);el("start").disabled=false;
-  el("action-status").textContent="";paint();
-  const r=runs.find(r=>r.id===selectedId);
-  if(r?.mode==="Live Diana" && !r.done)follow(r.id);
-};
-if(!publicRecord) {
-  el("start").textContent="Run a local negotiation";
-  el("action-status").textContent="Local desk · quote negotiation and signature verification.";
+    let run;
+    if (archive) {
+      run = await read(archive.url);
+    } else if (id && publicRecord && !refreshList) {
+      if (!/^[a-f0-9-]{36}$/.test(id)) throw Error("Invalid session ID.");
+      run = await read(api + "/api/sessions/" + id);
+    } else {
+      const list = await read(api + "/api/sessions");
+      if (ticket !== revision) return;
+      if (!Array.isArray(list)) throw Error("Invalid ledger response.");
+      runs = list;
+      run = id ? list.find(item => item.id === id) : list[0];
+      if (id && !run && publicRecord) return load(id);
+    }
+    if (ticket !== revision) return;
+    if (id && run?.id !== id) throw Error("The requested session was not found.");
+    if (run && !Array.isArray(run.events)) throw Error("The ledger omitted the conversation.");
+    if (run && !archive && !runs.some(item => item.id === run.id)) runs.unshift(run);
+    selectedId = run?.id || "";
+    updateMenu();
+    paint(run);
+    current = run;
+    status.textContent = run?.error || "";
+    if (isPending(run)) {
+      status.textContent = run.error || run.status;
+      el("start").disabled = true;
+      timer = setTimeout(() => load(run.id), 2000);
+    }
+  } catch (error) {
+    if (ticket !== revision) return;
+    const reason = error.name === "TimeoutError" ? "The request timed out." :
+      error instanceof TypeError ? "Could not reach the ledger." : error.message;
+    const message = reason + " Use Refresh to retry.";
+    current = undefined;
+    paint(null, message);
+    status.textContent = message;
+    updateMenu();
+  } finally {
+    if (ticket === revision) el("refresh").disabled = false;
+  }
 }
+
+el("start").onclick = async () => {
+  const ticket = ++revision;
+  clearTimeout(timer);
+  starting = true;
+  el("start").disabled = true;
+  el("refresh").disabled = false;
+  const status = el("action-status");
+  status.textContent = "Opening the purchasing desk…";
+  try {
+    const params = new URLSearchParams({market:el("market").value, mode:el("engine").value});
+    const response = await fetch(api + "/api/negotiate?" + params, {method:"POST", signal:AbortSignal.timeout(5000)});
+    const data = await response.json();
+    if (ticket !== revision) return;
+    if (!(response.ok || response.status === 409) || !data.id)
+      throw Error(data.error || "Could not start the buyer. Refresh the ledger to check its status.");
+    setRun(data.id);
+    starting = false;
+    await load(data.id);
+  } catch (error) {
+    if (ticket === revision) status.textContent = error.name === "TimeoutError" || error instanceof TypeError
+      ? "No response from the buyer. Refresh the ledger to check whether a run started."
+      : error.message;
+  } finally {
+    starting = false;
+    el("start").disabled = Boolean(isPending(current));
+  }
+};
+el("refresh").onclick = () => load(selectedId, true);
+el("runs").onchange = () => {
+  setRun(el("runs").value);
+  load(selectedId);
+};
+if (!publicRecord) el("start").textContent = "Run a local negotiation";
 load();
