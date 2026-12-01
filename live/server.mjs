@@ -1,6 +1,7 @@
 import { createServer } from "node:http";
 import fs from "node:fs";
 import path from "node:path";
+import { pathToFileURL } from "node:url";
 import { randomUUID } from "node:crypto";
 import { ledger } from "../agent/negotiate.mjs";
 import { stateDir } from "./identity.mjs";
@@ -77,7 +78,7 @@ async function recover() {
 }
 void recover();
 setInterval(recover, 60000).unref();
-const api = createServer(async (req, res) => {
+export const api = createServer(async (req, res) => {
   const url = new URL(req.url, "http://localhost");
   res.setHeader("cache-control", "no-store");
   res.setHeader("x-content-type-options", "nosniff");
@@ -178,4 +179,5 @@ const api = createServer(async (req, res) => {
       );
   }
 });
-api.listen(Number(process.env.BB_PORT || 4180), "0.0.0.0");
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href)
+  api.listen(Number(process.env.BB_PORT || 4180), "0.0.0.0");
