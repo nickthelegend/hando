@@ -54,11 +54,11 @@
         <div class="slip">
           <img src="/seal.webp" alt="" width="84" height="84" />
           <div>
-            <p class="eyebrow" id="slip-kind">Settlement slip</p>
-            <h2 id="slip-title">No session loaded.</h2>
-            <p id="slip-detail">Select a session or refresh the desk.</p>
+            <p class="eyebrow" id="slip-kind">Recorded run, {{receipt-date}} UTC</p>
+            <h2 id="slip-title">{{receipt-outcome}}</h2>
+            <p id="slip-detail">{{receipt-detail}}</p>
           </div>
-          <a id="slip-link" hidden target="_blank" rel="noopener">View committee receipt ↗</a>
+          <a id="slip-link" href="{{receipt-check}}" target="_blank" rel="noopener">View committee receipt ↗</a>
         </div>
       </section>
     </div>

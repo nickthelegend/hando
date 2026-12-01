@@ -16,7 +16,7 @@ export async function readRecordedReceipts() {
     assert.equal(typeof check.nothingMoved, "boolean");
     for (const key of ["order", "batch", "check"])
       assert.match(explorer[key], /^https:\/\/explore\.qore\.network\/tx\/[0-9a-f]{64}$/i);
-    return { id: run.id, date: run.started.slice(0, 10), seller: offer.actor, units: offer.price,
+    return { id: run.id, batchId: check.batchId, date: run.started.slice(0, 10), seller: offer.actor, units: offer.price,
       nothingMoved: check.nothingMoved, explorer };
   }));
 }
@@ -29,5 +29,11 @@ export function renderRecordedReceipts(html, receipts) {
     return '<section aria-label="' + seller + ' receipt"><p class="eyebrow">Recorded run, ' + date +
       ' UTC</p><p class="status">' + outcome + '</p><p>' + seller + '</p>' + links.join(' · ') + '</section>';
   }).join("\n");
-  return html.replace("<!-- recorded receipts -->", markup);
+  const first = receipts[0];
+  return html
+    .replace("{{receipt-date}}", first.date)
+    .replace("{{receipt-outcome}}", first.nothingMoved ? "Nothing moved." : "Payment settled.")
+    .replace("{{receipt-detail}}", first.seller + " · " + first.units + " units quoted. Batch " + first.batchId + ".")
+    .replace("{{receipt-check}}", first.explorer.check)
+    .replace("<!-- recorded receipts -->", markup);
 }
