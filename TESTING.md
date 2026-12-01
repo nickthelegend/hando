@@ -22,7 +22,7 @@ Reproduce from a source checkout with `node --test test/*.test.mjs`, `scripts/he
 
 The native CosmWasm release still needs a 10 test QOR governance deposit and a successful vote for public Diana storage. [Native proposal](cosmos/proposal.json)
 
-**Browser checkout pending.** Signed-out Chromium placed Margin Supply’s 24-unit standard order on December 1. At 15:37 UTC the shared Fhish coprocessor could not post its batch. Diana required 0.41499 test QOR and the signer held 0.379011825. The Fhish operator needs to add at least 0.035978175 test QOR to `0xE4684B2B81e73C4505f0375F10b6a514E9FDf699` at that fee. The hosted service follows the existing order through finality. [Live session](https://hando-qorechain.vercel.app/?run=bf1cbfcf-b1d3-4c11-9af8-b580fc8b7150) · [Diana order](https://explore.qore.network/tx/819B5F5298322063A88CAFA9D88F0B1196278D5D90B1CB791CD09198F116AD8E)
+**Standard checkout from signed-out Chromium.** The live verifier matched all 13 signed messages, Ochre Press’s 16-unit offer, the agent and payee, the Merkle path in batch 79 and the committee callback at block 11,095,802. Reproduce with `node scripts/live-proof.mjs bf1cbfcf-b1d3-4c11-9af8-b580fc8b7150`. [Signed transcript](docs/runs/bf1cbfcf-b1d3-4c11-9af8-b580fc8b7150.json) · [Batch](https://explore.qore.network/tx/2755056EE884AAD99175AA748696431A5835E8E7DADC23C413E987AD3EB3DE8D) [Session](https://hando-qorechain.vercel.app/?run=bf1cbfcf-b1d3-4c11-9af8-b580fc8b7150) · [Order](https://explore.qore.network/tx/819B5F5298322063A88CAFA9D88F0B1196278D5D90B1CB791CD09198F116AD8E) · [Committee receipt](https://explore.qore.network/tx/0D0EBFA360D58C2C87AB45F9A09191E88AD66A1DE2E530E8642AB330F3B086AB)
 
 ## Public judge checkout · December 1, 2026
 
