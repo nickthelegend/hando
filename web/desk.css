@@ -591,3 +591,5 @@ button:disabled {
  .deskbar {gap:6px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after {scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+.receipt-shortcut {display:inline-flex;align-items:center;min-height:44px;padding:0 10px;color:var(--wine);font-size:13px;text-underline-offset:3px}
