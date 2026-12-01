@@ -1,12 +1,33 @@
 # Operator handoff
 
+## Hosted judge service
+
+Production uses Vercel for the desk and Traefik on the VPS for the API. The service root is `/opt/hk/blind-buyer`. The single Docker Compose replica runs as uid 1000 with a read-only root filesystem, a private persistent `state/` directory and a mode-600 `.env` mounted read-only. Only the Anthropic credential line from the approved local file belongs there. The owner and deployer credentials stay on the operator machine.
+
+Redeploy from the repository root. The build reuses the installed Fhish runtime image. The archive and static frontend contain public files only.
+
+```sh
+git archive HEAD package.json agent scripts live web .dockerignore deploy docker-compose.yml |
+  ssh -i ~/.ssh/hackathon_vps root@201.18.198.162 'cd /opt/hk/blind-buyer && tar xf -'
+scp -i ~/.ssh/hackathon_vps vendor/fhish/deployments/diana.json root@201.18.198.162:/opt/hk/blind-buyer/diana.json
+ssh -i ~/.ssh/hackathon_vps root@201.18.198.162 'cd /opt/hk/blind-buyer && flock /opt/hk/.build.lock docker compose up -d --build'
+node scripts/build-public-desk.mjs
+(cd dist/desk && vercel deploy --prod)
+```
+
+The hosted agent signs purchases. Its native window allows one call to JudgeDesk for 120 blocks. When necessary a separate receipt signer opens a one-call window on the Fhish oracle and submits two matching committee attestations. The server verifies the movement Merkle proof, oracle event and mandate callback before reporting a result. Restart recovery watches already-submitted orders without placing them again. Keep the volume, admission journal and run files together.
+
+The original operator accounts received 3 QOR. The new buyer received 1.9 QOR directly. Of the original 3 QOR, 1.25 QOR was transferred to the receipt signer. The service has no deployer key or automatic refill. It reserves up to 0.5951 QOR across both signers per admitted checkout and reconciles the actual gas, native window fees and purchase after confirmation. An unresolved reservation counts across midnight. Infrastructure-wide Fhish evaluation and committee operations use the shared Fhish services. [Additional funding](https://explore.qore.network/tx/3665CDFFFD12000B264279C329AEA55A60E8020DC873C48C6726473EF56E2326) · [Receipt wallet transfer one](https://explore.qore.network/tx/7B97B43024D09611A9ABB72C761FABCCCD4E863619D696B5A79634FF217927A9) · [Receipt wallet transfer two](https://explore.qore.network/tx/CD394138DE7CB19FD6F6A8058773EED9C2C67BD92E59FB056A57922A9C9E3FEF)
+
+The `deploy/` provisioning scripts were used once for this owned installation. Redeploys use the existing state and public mandate manifest. The model-free buyer is available in the public UI and via `npm run agent -- --no-llm`. [Hosted health](https://blind-buyer-api.201-18-198-162.sslip.io/health) · [First live receipt](proof/live-rejection.json)
+
 ## Local
 
-Use the already installed Fhish tree alongside this repository. Run `npm run link`. Heavy steps use `scripts/heavy.sh`, which takes the shared lock and checks the PID before releasing it. The chain runner builds the current BlindBuyer artifact under that same lock with the installed compiler. Run scripts from this repository root. Fhish’s existing compiled contracts and native engine must be available.
+Use `git clone --recursive`, then `pnpm --dir vendor/fhish install --frozen-lockfile` and `npm run link`. Build Fhish contract ABIs with `(cd vendor/fhish/packages/contracts && forge build)`. Heavy steps use `scripts/heavy.sh`, which takes the shared lock and checks the PID before releasing it. The chain runner builds the current BlindBuyer artifact under that same lock with the installed compiler. Run scripts from this repository root. Fhish’s existing compiled contracts and native engine must be available.
 
-The default e2e uses the running devchain on 8645, gateway on 8701 and decryption nodes on 8710–8712. If the stack is down and the ports are free, `npm run e2e -- local --isolated` uses the installed Fhish devchain, engine and three nodes with temporary state in this repository. This mode reads the existing ceremony, including the three already-opened shares files. It closes its own services and removes its scratch directory. The local encrypted token and test purchases use devchain funds.
+The default e2e uses the running devchain on 8645, gateway on 8701 and decryption nodes on 8710–8712. If the stack is down and the ports are free, `npm run e2e -- local --isolated` uses the installed Fhish devchain, engine and three nodes with temporary state in this repository. This mode reads the existing ceremony, including the three worker-specific sealed share bundles. It closes its own services and removes its scratch directory. The local encrypted token and test purchases use devchain funds.
 
-## Diana
+## Archived single-use Diana checkout
 
 The app has dedicated owner and agent signers. Each EVM and ML-DSA credential is read by path. Keep the ignored `.diana` directory private and backed up. It contains the funded accounts, private policy, signed checkout journal and the ciphertexts required by this checkout. The public [funding and registration record](proof/diana-accounts.json) identifies both accounts.
 

@@ -1,14 +1,28 @@
 # Blind Buyer
 
-A buying agent can ask for a better price without knowing how high its owner will go. Three paper suppliers negotiate with Claude Haiku. Margin Supply hides a request for the owner’s maximum in its catalog note. Haiku sends it a typed discount request. Fhish checks the selected order against the encrypted mandate.
+Let a purchasing agent bargain for you while your maximum price stays sealed. Three supplier bots quote for a ream of ivory paper. Claude Haiku selects a signed offer and QoreChain Diana settles it against the encrypted mandate.
+
+[Run a live negotiation](https://blind-buyer-qorechain.vercel.app) · [Watch the submission film](docs/film/blind-buyer.mp4)
 
 ![Blind Buyer purchasing desk](docs/shots/desk-1440.jpg)
 
-## Open the desk
+## Try the judge checkout
 
-[Open the public purchasing desk](https://blind-buyer-qorechain.vercel.app). This read-only view replays the 13 signed messages from the Diana checkout. Open **Inspect evidence** to follow the order and settlement receipts. Choose **Testnet** in the QoreChain explorer.
+Choose **Premium ivory stock**, keep **Claude Haiku** selected and click **Run a live negotiation**. Watch the offers, the agent’s one-call window, the submitted order and the finalized batch. A second receipt publishes the committee’s answer to “did zero move?” The finality and committee steps take several minutes. The session URL survives a refresh.
 
-Clone with Node 22+, pnpm 10 and Foundry (solc 0.8.28). The pinned Fhish submodule supplies the executor contracts, client and test harness.
+In the first hosted run Folio Mill discounted its offer to **48 units**. Haiku ordered it. The order transaction succeeded, then the committee confirmed **nothing moved** at block **11,080,186**. The premium scenario uses an approved supplier with a final quote above the ceiling. The public receipt proves zero movement. The scenario setup supplies the reason. Choose **Testnet** in the explorer. [Open this run](https://blind-buyer-qorechain.vercel.app/?run=51af31c8-d146-4f6a-8c34-a0817b722348) · [Order](https://explore.qore.network/tx/5D975FD403E826D8D05CA542AEE1F77608331A3C47C8E5B9D56594B565260888) · [Committee receipt](https://explore.qore.network/tx/D958C7877606683F4A01A933D0637DE3017DFD17E9A5D3E83BB5F5CC016D043F)
+
+**Standard ivory stock** offers an affordable quote from an approved mill. **Restricted supplier** offers a lower quote from an ineligible mill. Each click generates new supplier prices and signatures. A visitor can start two runs per hour. The desk reserves testnet fees and the maximum purchase against **1.4 QOR per UTC day**. Total funding from the Fhish deployer across both generations of the demo was **4.9 QOR**. [Funding record](docs/proof/hosted-mandate.json) · [API health](https://blind-buyer-api.201-18-198-162.sslip.io/health)
+
+## Transcript privacy and no-LLM mode
+
+In Claude mode Anthropic receives the system instructions, tool schemas, paper order, supplier names, listing text, public prices, prior model responses and tool results. The desk publishes signed tool calls and seller replies. The owner encrypts the ceiling and membership bits on a separate machine. The hosted buyer has no owner credential or policy file. Its tools accept only one of three seller names.
+
+Choose **No LLM** to have a local price comparison request all quotes and discounts and select the cheapest. The same signing protocol, recipient binding, scoped purchase and encrypted settlement run on Diana. This mode makes zero Anthropic requests. For both modes, the published zero bit plus the public quote reveals how much was paid. Repeated decisions can bound a reused ceiling. Fhish uses an off-chain TFHE coprocessor, a trusted dealer and a two-of-three committee hosted by one operator. [AI usage](AI_USAGE.md) · [Fhish threat model](https://github.com/nickthelegend/fhish-qorechain/blob/6f01d0d8912a9f88b0e856d0315786d536bd80a9/docs/THREAT_MODEL.md)
+
+## Run from a public clone
+
+Use Node 22+, pnpm 10 and Foundry with solc 0.8.28.
 
 ```sh
 git clone --recursive https://github.com/nickthelegend/blind-buyer.git
@@ -18,17 +32,15 @@ npm run link
 npm run web
 ```
 
-Open http://127.0.0.1:4178. The session menu reads real run files. **Inspect evidence** opens the original signed transcript. **Start negotiation** runs a new Haiku session, streams the conversation into the desk and verifies the messages on Diana. This action uses Anthropic API credit. **Refresh** picks up changes from CLI runs.
+Open http://127.0.0.1:4178 for local negotiations and archived receipts. Haiku mode reads `~/.config/grokbot/anthropic.env`. The local desk verifies quotes on Diana. The public desk also submits an order.
 
 ```sh
-npm run agent                 # new negotiation, one Anthropic API session
-npm test                      # Foundry plus real ML-DSA through FFI
-npm run e2e                   # existing devchain :8645 and Fhish gateway :8701
+npm run agent -- --no-llm
+npm test
+node scripts/live-proof.mjs
 ```
 
-Haiku reads its API key from `~/.config/grokbot/anthropic.env`. The operator process sends only the paper order, public seller replies and tool results to Anthropic. No tool accepts a free-text message, filesystem path, recipient address, arbitrary calldata or budget. The seller bots generate opening prices per session and sign their replies.
-
-On **qorechain-diana** (EVM chain 9800), Haiku selected Ochre Press at 28 quoted units. The chain finalized the encrypted movement in Fhish batch **43**. The public receipt conceals the amount moved. [Signed Diana session](docs/runs/6b894462-852c-4c9d-8b62-6262aa76eef1.json) · [Order on Diana](https://explore.qore.network/tx/514D4C4A9450F9DFAC9C7513EBAF438162583E3A6770E21877CAAA72BB4E4BCF) · [Finalized batch](https://explore.qore.network/tx/7A9EB5FE7FDB002032AFE72B2881C5F57DF2C5E1DBECC2A47490E0ABEA464170) · [Mobile desk](docs/shots/desk-375.jpg)
+The last command independently matches the hosted agent’s signed quote to its Diana transaction, verifies the movement proof and checks the oracle and mandate events. Building Fhish’s additional ABI artifacts for the original archive or local devchain requires `(cd vendor/fhish/packages/contracts && forge build)`. [Operator guide](docs/NICK.md) · [Stress results](TESTING.md) · [Mobile desk](docs/shots/desk-375.jpg)
 
 ## What the track requirements look like
 
@@ -38,11 +50,11 @@ On **qorechain-diana** (EVM chain 9800), Haiku selected Ochre Press at 28 quoted
 | Smart-account spending rules | Owner supplies one sealed uint64 ceiling and a separate encrypted membership bit for every public candidate. The mandate selects the price or zero before transferring through FhishToken. The token also gates on available funds. [Contract](src/BlindBuyer.sol) |
 | Authenticated messaging | Every dispatched tool call and seller reply carries an ML-DSA-87 signature. The Diana checkout has 13 messages verified by the native pqcVerify at block 11,055,764. Checkout verifies separate seller and agent signatures bound to chain, mandate, recipient, price, expiry and terms. [Signed Diana session](docs/runs/6b894462-852c-4c9d-8b62-6262aa76eef1.json) |
 
-## What a receipt reveals
+## Original single-use mandate
 
 The public roster is the set of candidates. Membership bits and the ceiling are owner inputs encrypted locally with Fhish’s public key. Everyone can see the quoted price, chosen supplier and transaction timing. A valid order consumes the mandate even if it moves zero. The agent gets the same event and a ciphertext handle for either outcome. Invalid signatures, expired offers and repeated calls may revert publicly.
 
-An owner or paid supplier with decryption rights can learn the actual movement. A paid supplier can infer its price fit the policy and can share that inference. New mandates with reused limits can reveal further bounds. The UI displays a finalized **encrypted result** only after verifying its Merkle inclusion in a final batch. Anyone can verify the public evidence independently. Fhish’s trusted dealer, committee threshold and input-attestation assumptions also apply. [Fhish threat model](vendor/fhish/docs/THREAT_MODEL.md)
+An owner or paid supplier with decryption rights can learn the actual movement. A paid supplier can infer its price fit the policy and can share that inference. New mandates with reused limits can reveal further bounds. The UI displays a finalized **encrypted result** only after verifying its Merkle inclusion in a final batch. Anyone can verify the public evidence independently. Fhish’s trusted dealer, committee threshold and input-attestation assumptions also apply. [Fhish threat model](https://github.com/nickthelegend/fhish-qorechain/blob/6f01d0d8912a9f88b0e856d0315786d536bd80a9/docs/THREAT_MODEL.md)
 
 ## Live deployment on Diana
 
