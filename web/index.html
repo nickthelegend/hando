@@ -36,12 +36,13 @@
             <label>Buyer<select id="engine"><option value="haiku">Claude Haiku</option><option value="local">No LLM</option></select></label>
           </div>
           <div class="checkout-actions"><button class="start" id="start" type="button">Run a live negotiation</button>
+            <a class="btn owner-link" id="recorded-run" href="?replay=1#receipt">Replay a recorded run</a>
             <a class="btn owner-link" href="/owner/">Seal my own limit</a></div>
           <p id="action-status" role="status">If the desk does not open, <a href="">reload this page</a>.</p>
         </div>
         <div class="hero-art"><img src="/hero.webp" alt="A price tag sealed inside a frosted violet glass envelope" width="1024" height="1024" fetchpriority="high" /></div>
       </section>
-      <section class="wrap dispatch" aria-label="Settlement slip">
+      <section class="wrap dispatch" id="receipt" aria-label="Settlement slip">
         <div class="slip">
           <img src="/seal.webp" alt="" width="84" height="84" />
           <div>

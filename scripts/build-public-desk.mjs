@@ -22,20 +22,20 @@ async function stageCheckout(name) {
 }
 const record = await stageCheckout("diana-checkout.json");
 const namedRecord = await stageCheckout("hando-checkout.json");
-// The published desk calls the Hando alias. The local desk keeps its relative API.
-const legacyApi = "https://blind-buyer-api.201-18-198-162.sslip.io";
-const handoApi = "https://hando-api.201-18-198-162.sslip.io";
-const browser = (await readFile("web/desk.js", "utf8")).replaceAll(legacyApi, handoApi);
-assert(browser.includes(handoApi), "Public desk must include the Hando API origin");
-await writeFile(output + "/desk.js", browser);
-for (const name of ["desk.css", "listing.mjs"])
-  await copyFile("web/" + name, output + "/" + name);
+const standard = JSON.parse(await readFile("docs/proof/hando-standard.json", "utf8"));
+const recording = "runs/" + standard.id + ".json";
+const { verifyRecording } = await import("../web/replay.mjs");
+const bytes = await readFile("docs/" + recording);
+assert.deepEqual(verifyRecording(bytes).receipt, standard.receipt);
+await copyFile("docs/" + recording, output + "/" + recording);
+const { buildOwner, deskScript } = await import("../web/owner/build.mjs");
+await writeFile(output + "/desk.js", await deskScript());
+await copyFile("web/desk.css", output + "/desk.css");
 for (const name of ["hero.webp", "seal.webp", "tag.webp", "wordmark.webp", "mark.webp", "favicon.png", "apple-touch-icon.png", "og.jpg"])
   await copyFile("web/assets/" + name, output + "/" + name);
 const html = await readFile("web/index.html", "utf8");
 assert(html.includes('data-record=""'));
 await writeFile(output + "/index.html", html.replace('data-record=""', 'data-record="/' + record + '" data-hando="/' + namedRecord + '"'));
-const { buildOwner } = await import("../web/owner/build.mjs");
 await buildOwner(output + "/owner");
 await copyFile("web/vercel.json", output + "/vercel.json");
 console.log(output);

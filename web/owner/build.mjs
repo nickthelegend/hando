@@ -3,6 +3,14 @@ import { copyFile, mkdir } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
+export async function deskScript() {
+  const result = await build({
+    entryPoints: [fileURLToPath(new URL("../desk.js", import.meta.url))],
+    bundle: true, format: "esm", minify: true, write: false,
+  });
+  return result.outputFiles[0].contents;
+}
+
 export async function buildOwner(output) {
   const here = path.dirname(fileURLToPath(import.meta.url));
   await mkdir(output, { recursive: true });

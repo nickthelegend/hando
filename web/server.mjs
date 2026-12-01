@@ -2,11 +2,11 @@ import { createServer } from "node:http";
 import { readdir, readFile } from "node:fs/promises";
 import { verifyMessages } from "../scripts/verify.mjs";
 import { ledger, negotiate } from "../agent/negotiate.mjs";
-import { buildOwner } from "./owner/build.mjs";
+import { buildOwner, deskScript } from "./owner/build.mjs";
 const port = Number(process.env.BB_PORT ?? 4178);
 let active = null;
 const ownerDir = "dist/local-owner";
-let ownerBuild;
+let ownerBuild, deskBuild;
 const files = new Map([
   ["/", ["web/index.html", "text/html"]],
   ["/listing.mjs", ["web/listing.mjs", "text/javascript"]],
@@ -14,7 +14,7 @@ const files = new Map([
   ["/favicon.png", ["web/assets/favicon.png", "image/png"]],
   ["/apple-touch-icon.png", ["web/assets/apple-touch-icon.png", "image/png"]],
   ["/desk.css", ["web/desk.css", "text/css"]],
-  ["/desk.js", ["web/desk.js", "text/javascript"]],
+
 ]);
 const valid = /^[a-f0-9-]{36}\.json$/;
 createServer(async (req, res) => {
@@ -94,7 +94,10 @@ createServer(async (req, res) => {
       return;
     }
     let data, type;
-    if (p === "/api/sessions") {
+    if (p === "/desk.js") {
+      data = await (deskBuild ??= deskScript().catch(error => { deskBuild = null; throw error; }));
+      type = "text/javascript";
+    } else if (p === "/api/sessions") {
       const all = await readdir("docs/runs").catch((e) => {
         if (e.code === "ENOENT") return [];
         throw e;

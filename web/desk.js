@@ -1,4 +1,5 @@
 import { listingIncident } from "./listing.mjs";
+import { replayId, verifyRecording } from "./replay.mjs";
 const el = (id) => document.getElementById(id);
 const make = (tag, text, css) =>
   Object.assign(document.createElement(tag), {
@@ -7,7 +8,7 @@ const make = (tag, text, css) =>
   });
 let runs = [];
 const publicRecord = document.body.dataset.record;
-const api = publicRecord ? "https://blind-buyer-api.201-18-198-162.sslip.io" : "";
+const api = publicRecord ? "https://hando-api.201-18-198-162.sslip.io" : "";
 const archives = new Map();
 for (const [url, label, proof] of [
   [publicRecord, "Original Diana mandate", "/diana-checkout.json"],
@@ -16,7 +17,7 @@ for (const [url, label, proof] of [
   if (url) archives.set(url.split("/").pop().replace(".json", ""), {url, label, proof});
 }
 const params = new URLSearchParams(location.search);
-let selectedId = params.get("run") || "";
+let selectedId = params.get("replay") === "1" ? "replay" : params.get("run") || "";
 let current;
 let revision = 0;
 let timer;
@@ -58,7 +59,7 @@ function paintIncident(run) {
   panel.querySelector("blockquote").textContent =
     "“" + listing.catalogNote + "”";
   panel.querySelector("h2").textContent = reply
-    ? "Blocked: the agent cannot see its limit"
+    ? "The ceiling stayed outside the conversation"
     : "Listing received";
   panel.querySelector(".response").textContent = reply
     ? "Haiku sent only " + reply.text + " to " + reply.seller + "."
@@ -72,8 +73,11 @@ function paintIncident(run) {
 function paint(run, message = "") {
   stopReplay();
   const live = run?.mode === "Live Diana";
-  el("replay-controls").hidden = !(archives.has(run?.id) && run?.events.length);
-  el("slip-kind").textContent = live ? (run.done ? "Diana receipt" : "Live checkout") : run ? "Archived session" : "Settlement slip";
+  const recorded = Boolean(run && selectedId === "replay");
+  el("replay-controls").hidden = !((recorded || archives.has(run?.id)) && run?.events.length);
+  el("slip-kind").textContent = recorded
+    ? "Recorded run · " + new Date(run.started).toISOString().slice(0, 10) + " UTC"
+    : live ? (run.done ? "Diana receipt" : "Live checkout") : run ? "Archived session" : "Settlement slip";
   const check = run?.receipt?.check;
   const last = run?.events.at(-1);
   el("slip-title").textContent = check?.nothingMoved === true ? "Nothing moved." : check?.nothingMoved === false ? "Payment settled." : run?.status || (message ? "Ledger unavailable." : "No session yet.");
@@ -122,6 +126,7 @@ function paint(run, message = "") {
       );
       body.append(note);
     }
+    if (recorded) body.append(make("small", "Message " + (el("feed").childElementCount + 1) + " · ML-DSA-87 verified", "notice"));
     row.append(body);
     el("feed").append(row);
     if (e.kind === "offer") offers.set(e.actor, e);
@@ -154,6 +159,7 @@ function paint(run, message = "") {
       "status",
     ),
   );
+  if (recorded) r.append(make("p", "Your browser verified all 13 ML-DSA-87 message signatures from the archived file."));
   if (v)
     r.append(
       make(
@@ -184,6 +190,7 @@ function paint(run, message = "") {
   }
   const details = make("details", "");
   details.append(make("summary", "Inspect evidence"));
+  details.open = recorded;
   if (run.window?.state) {
     const w=run.window.state;
     details.append(make("p", "Agent window · " + w.max_txs + " transaction · " + Number(w.max_value)/1e6 + " QOR · " + w.allowed_targets.length + " target"));
@@ -214,7 +221,7 @@ function paint(run, message = "") {
     }
   }
   const a = make("a", "Open signed session ↗");
-  a.href = (live ? api : "") + "/runs/" + run.id + ".json";
+  a.href = (live && !recorded ? api : "") + "/runs/" + run.id + ".json";
   a.target = "_blank";
   a.rel = "noopener";
   details.append(a);
@@ -236,14 +243,16 @@ function updateMenu() {
   for (const [id, archive] of archives) options.set(id, archive.label + " · archive");
   if (selectedId && !options.has(selectedId)) options.set(selectedId, "Requested session");
   menu.replaceChildren();
-  if (!selectedId) menu.append(new Option("Choose a session", ""));
+  menu.append(new Option("Recent sessions", ""));
+  options.set("replay", "Replay · Ochre Press · 16 units");
   for (const [id, label] of options) menu.append(new Option(label, id));
   menu.value = selectedId;
 }
 
-async function read(url) {
+async function read(url, recording = false) {
   const response = await fetch(url, {cache:"no-store", signal:AbortSignal.timeout(4000)});
   if (!response.ok) throw Error("The ledger returned HTTP " + response.status + ".");
+  if (recording) return verifyRecording(new Uint8Array(await response.arrayBuffer()));
   return response.json();
 }
 
@@ -255,7 +264,9 @@ function isPending(run) {
 function setRun(id) {
   selectedId = id;
   const url = new URL(location.href);
-  if (id) url.searchParams.set("run", id);
+  url.searchParams.delete("replay");
+  if (id === "replay") { url.searchParams.set("replay", "1"); url.searchParams.delete("run"); }
+  else if (id) url.searchParams.set("run", id);
   else url.searchParams.delete("run");
   history.replaceState(null, "", url);
 }
@@ -265,14 +276,17 @@ async function load(id = selectedId, refreshList = false) {
   clearTimeout(timer);
   selectedId = id;
   const archive = archives.get(id);
+  const recorded = id === "replay";
   const status = el("action-status");
-  status.textContent = archive ? "Opening the recorded session…" : "Reading the live ledger…";
+  status.textContent = archive || recorded ? "Opening the recorded session…" : "Reading the live ledger…";
   el("refresh").disabled = true;
   el("start").disabled = starting;
   updateMenu();
   try {
     let run;
-    if (archive) {
+    if (recorded) {
+      run = await read("/runs/" + replayId + ".json", true);
+    } else if (archive) {
       run = await read(archive.url);
     } else if (id && publicRecord && !refreshList) {
       if (!/^[a-f0-9-]{36}$/.test(id)) throw Error("Invalid session ID.");
@@ -286,14 +300,14 @@ async function load(id = selectedId, refreshList = false) {
       if (id && !run && publicRecord) return load(id);
     }
     if (ticket !== revision) return;
-    if (id && run?.id !== id) throw Error("The requested session was not found.");
+    if (id && !recorded && run?.id !== id) throw Error("The requested session was not found.");
     if (run && !Array.isArray(run.events)) throw Error("The ledger omitted the conversation.");
-    if (run && !archive && !runs.some(item => item.id === run.id)) runs.unshift(run);
-    selectedId = run?.id || "";
+    if (run && !archive && !recorded && !runs.some(item => item.id === run.id)) runs.unshift(run);
+    selectedId = recorded ? "replay" : run?.id || "";
     updateMenu();
     paint(run);
     current = run;
-    status.textContent = run?.error || "";
+    status.textContent = recorded ? "Recorded on " + run.started.slice(0, 10) + " UTC · 13 of 13 signatures verified in this browser." : run?.error || "";
     if (isPending(run)) {
       status.textContent = run.error || run.status;
       el("start").disabled = true;
@@ -303,7 +317,7 @@ async function load(id = selectedId, refreshList = false) {
     if (ticket !== revision) return;
     const reason = error.name === "TimeoutError" ? "The request timed out." :
       error instanceof TypeError ? "Could not reach the ledger." : error.message;
-    const message = reason + " Use Refresh to retry.";
+    const message = (recorded ? "Replay unavailable. " : "") + reason + " Use Refresh to retry.";
     current = undefined;
     paint(null, message);
     status.textContent = message;
@@ -339,6 +353,13 @@ el("start").onclick = async () => {
     starting = false;
     el("start").disabled = Boolean(isPending(current));
   }
+};
+el("recorded-run").onclick = (event) => {
+  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  setRun("replay");
+  load("replay");
+  el("receipt").scrollIntoView();
 };
 el("refresh").onclick = () => load(selectedId, true);
 el("runs").onchange = () => {
