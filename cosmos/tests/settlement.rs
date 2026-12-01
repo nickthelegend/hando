@@ -250,6 +250,35 @@ fn signed_native_orders_settle_real_encrypted_policy_and_pay_the_bank() {
         assert!(app
             .execute_contract(agent.clone(), mandate.clone(), &setup, &[])
             .is_err());
+        let prepare = matches!(label, "at ceiling" | "above ceiling");
+        if let ExecuteMsg::Configure {
+            ceiling,
+            candidates,
+        } = &setup
+        {
+            if prepare {
+                for input in std::iter::once(ceiling).chain(candidates.iter().map(|c| &c.member)) {
+                    let preparation = ExecuteMsg::PrepareInput {
+                        input: input.clone(),
+                    };
+                    assert!(app
+                        .execute_contract(agent.clone(), mandate.clone(), &preparation, &[])
+                        .is_err());
+                    app.execute_contract(owner.clone(), mandate.clone(), &preparation, &[])
+                        .unwrap();
+                }
+                let mut changed = ceiling.clone();
+                changed.signature = Binary::from(vec![0u8; ceiling.signature.len()]);
+                assert!(app
+                    .execute_contract(
+                        owner.clone(),
+                        mandate.clone(),
+                        &ExecuteMsg::PrepareInput { input: changed },
+                        &[]
+                    )
+                    .is_err());
+            }
+        }
         app.execute_contract(owner.clone(), mandate.clone(), &setup, &[])
             .unwrap();
         for i in 1..=3u64 {
@@ -298,6 +327,35 @@ fn signed_native_orders_settle_real_encrypted_policy_and_pay_the_bank() {
             )
             .is_err());
         let valid = accept(&order, &agent_sk);
+        if let ExecuteMsg::Accept {
+            seller_signature, ..
+        } = &valid
+        {
+            if prepare {
+                let preparation = ExecuteMsg::PrepareOffer {
+                    offer: order.clone(),
+                    seller_signature: seller_signature.clone(),
+                };
+                assert!(app
+                    .execute_contract(owner.clone(), mandate.clone(), &preparation, &[])
+                    .is_err());
+                app.execute_contract(agent.clone(), mandate.clone(), &preparation, &[])
+                    .unwrap();
+                let mut changed = order.clone();
+                changed.price = changed.price.checked_add(Uint64::one()).unwrap();
+                let altered = ExecuteMsg::Accept {
+                    agent_signature: sign(
+                        &agent_sk,
+                        &order_digest(&env, &offer_digest(&env, &changed)),
+                    ),
+                    offer: changed,
+                    seller_signature: seller_signature.clone(),
+                };
+                assert!(app
+                    .execute_contract(agent.clone(), mandate.clone(), &altered, &[])
+                    .is_err());
+            }
+        }
         app.execute_contract(agent.clone(), mandate.clone(), &valid, &[])
             .unwrap();
         assert!(app

@@ -1,1 +1,1 @@
-6da2723c958fd8b8da36d7a4dc17cd57f18828340e849c907b5e636ad3276eb0  hando_mandate.wasm
+ba46646af7e333937fcf7d4f667cbaab7d1426d9f867c69a8391243c0da8243f  hando_mandate.wasm

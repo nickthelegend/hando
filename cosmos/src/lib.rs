@@ -34,6 +34,13 @@ pub struct Order {
 #[derive(Serialize, Deserialize, Debug)]
 #[serde(rename_all = "snake_case")]
 pub enum ExecuteMsg {
+    PrepareInput {
+        input: Input,
+    },
+    PrepareOffer {
+        offer: Order,
+        seller_signature: Binary,
+    },
     Configure {
         ceiling: Input,
         candidates: Vec<Candidate>,
@@ -95,6 +102,9 @@ struct Payment {
 const CONFIG: Item<Config> = Item::new("hando");
 const CEILING: Item<Euint64> = Item::new("ceiling");
 const SUPPLIERS: Map<&Addr, Supplier> = Map::new("suppliers");
+// A prepared signature is bound to the exact bytes supplied at configure or accept.
+const PREPARED_INPUTS: Map<&[u8], ()> = Map::new("prepared_inputs");
+const PREPARED_OFFER: Item<[u8; 32]> = Item::new("prepared_offer");
 const PENDING: Item<Payment> = Item::new("pending");
 const CLOSED: Item<bool> = Item::new("closed");
 
@@ -163,12 +173,23 @@ pub fn order_digest(env: &Env, quote: &[u8; 32]) -> [u8; 32] {
         quote,
     ])
 }
-fn import(fhe: &mut Fhe, env: &Env, cfg: &Config, input: Input) -> StdResult<Euint64> {
+fn verify_input(env: &Env, cfg: &Config, input: &Input) -> StdResult<()> {
     signing::verify(
         &cfg.signer,
         &signing::input(env, cfg.owner.as_str(), &cfg.key_set, &input.digest),
         &input.signature,
-    )?;
+    )
+}
+fn input_receipt(input: &Input) -> [u8; 32] {
+    signing::frame(&[input.digest.as_slice(), input.signature.as_slice()])
+}
+fn import(fhe: &mut Fhe, env: &Env, cfg: &Config, input: Input) -> StdResult<Euint64> {
+    let receipt = input_receipt(&input);
+    if PREPARED_INPUTS.has(fhe.storage, &receipt) {
+        PREPARED_INPUTS.remove(fhe.storage, &receipt);
+    } else {
+        verify_input(env, cfg, &input)?;
+    }
     fhe.imported(input.digest)
 }
 fn bank(to: &Addr, units: Uint64) -> BankMsg {
@@ -196,6 +217,31 @@ pub fn execute(deps: DepsMut, env: Env, info: MessageInfo, msg: ExecuteMsg) -> S
     };
     let mut response = Response::new();
     match msg {
+        ExecuteMsg::PrepareInput { input } => {
+            ensure!(
+                info.sender == cfg.owner && !CEILING.exists(fhe.storage),
+                StdError::generic_err("owner only before configuration")
+            );
+            verify_input(&env, &cfg, &input)?;
+            PREPARED_INPUTS.save(fhe.storage, &input_receipt(&input), &())?;
+        }
+        ExecuteMsg::PrepareOffer {
+            offer,
+            seller_signature,
+        } => {
+            ensure!(
+                info.sender == cfg.agent && !PENDING.exists(fhe.storage),
+                StdError::generic_err("unauthorized or consumed")
+            );
+            let payee = deps.api.addr_validate(&offer.payee)?;
+            let seller = SUPPLIERS.load(fhe.storage, &payee)?;
+            let quote = offer_digest(&env, &offer);
+            signing::verify(&seller.key, &quote, &seller_signature)?;
+            PREPARED_OFFER.save(
+                fhe.storage,
+                &signing::frame(&[&quote, seller_signature.as_slice()]),
+            )?;
+        }
         ExecuteMsg::Configure {
             ceiling,
             candidates,
@@ -238,7 +284,11 @@ pub fn execute(deps: DepsMut, env: Env, info: MessageInfo, msg: ExecuteMsg) -> S
             let seller = SUPPLIERS.load(fhe.storage, &payee)?;
             let ceiling = CEILING.load(fhe.storage)?;
             let quote = offer_digest(&env, &offer);
-            signing::verify(&seller.key, &quote, &seller_signature)?;
+            let receipt = signing::frame(&[&quote, seller_signature.as_slice()]);
+            if PREPARED_OFFER.may_load(fhe.storage)? != Some(receipt) {
+                signing::verify(&seller.key, &quote, &seller_signature)?;
+            }
+            PREPARED_OFFER.remove(fhe.storage);
             signing::verify(
                 &cfg.agent_key,
                 &order_digest(&env, &quote),

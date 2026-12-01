@@ -201,10 +201,12 @@ try {
         value: { sender: owner.cosmos, wasmByteCode: gzipSync(bytes) },
       }]),
     );
-    return {
-      codeId: attr(res, "code_id"),
-      sha256: createHash("sha256").update(bytes).digest("hex"),
-    };
+    const codeId = attr(res, "code_id");
+    const sha256 = createHash("sha256").update(bytes).digest("hex");
+    const response = await fetch(rest + "/cosmwasm/wasm/v1/code/" + codeId);
+    assert(response.ok);
+    assert.equal((await response.json()).code_info.data_hash.toLowerCase(), sha256);
+    return { codeId, sha256 };
   }
   evidence.fhish = await store(
     path.join(vendor, "cosmos/artifacts/fhish_native.wasm"),
@@ -271,22 +273,17 @@ try {
     });
     await adapter.validate();
     const input = (v) => adapter.attest(owner.cosmos, encrypt("local", 5, v));
-    record(
-      label + " configure",
-      await ownerClient.execute(source, {
-        configure: {
-          ceiling: await input(8),
-          candidates: [
-            { payee: mill, key: b64(seller.publicKey), member: await input(1) },
-            {
-              payee: other,
-              key: b64(mldsa87.keygen().publicKey),
-              member: await input(0),
-            },
-          ],
-        },
-      }),
-    );
+    const ceiling = await input(8);
+    const candidates = [
+      { payee: mill, key: b64(seller.publicKey), member: await input(1) },
+      { payee: other, key: b64(mldsa87.keygen().publicKey), member: await input(0) },
+    ];
+    for (const [index, attestation] of [ceiling, ...candidates.map((c) => c.member)].entries()) {
+      record(label + " prepare input " + index, await ownerClient.execute(source, {
+        prepare_input: { input: attestation },
+      }));
+    }
+    record(label + " configure", await ownerClient.execute(source, { configure: { ceiling, candidates } }));
     const lastBlock = await reader.getBlock();
     const expires = Math.floor(Date.parse(lastBlock.header.time) / 1000) + 240;
     const terms = randomBytes(32);
@@ -301,21 +298,14 @@ try {
     );
     const order = frame("hando.native/order/v1", chainId, source, quote);
     const before = BigInt((await reader.getBalance(mill, "uqor")).amount);
-    const submit = record(
-      label + " signed order",
-      await agentClient.execute(source, {
-        accept: {
-          offer: {
-            payee: mill,
-            price: String(price),
-            expires: String(expires),
-            terms: terms.toString("hex"),
-          },
-          seller_signature: b64(mldsa87.sign(seller.secretKey, quote)),
-          agent_signature: b64(mldsa87.sign(agentAuth.secretKey, order)),
-        },
-      }),
-    );
+    const offer = { payee: mill, price: String(price), expires: String(expires), terms: terms.toString("hex") };
+    const sellerSignature = b64(mldsa87.sign(seller.secretKey, quote));
+    record(label + " verify supplier offer", await agentClient.execute(source, {
+      prepare_offer: { offer, seller_signature: sellerSignature },
+    }));
+    const submit = record(label + " signed order", await agentClient.execute(source, {
+      accept: { offer, seller_signature: sellerSignature, agent_signature: b64(mldsa87.sign(agentAuth.secretKey, order)) },
+    }));
     const handle = attr(submit, "movement");
     record(label + " batch", await adapter.flush());
     const committee = nodes.map((engine, index) =>

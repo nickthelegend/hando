@@ -65,7 +65,7 @@ An owner or paid supplier with decryption rights can learn the actual movement. 
 
 ## Release status
 
-The Hando Vercel desk is public. The existing hosted JudgeDesk, Fhish relayer and archived receipts remain reachable. The new single-use Solidity contract, process-isolated buyer and native CosmWasm release are available in this checkout. **Pending operator release** are a fresh HandoMandate Diana creation and purchase, deployment of the isolated worker and activation of TLS for the Hando API alias. The original funding transactions debited 4.949171 test QOR including fees. The native code upload requires its own governance vote. [Operator details](docs/NICK.md) · [Native proposal](cosmos/proposal.json)
+The Hando Vercel desk is public. The existing hosted JudgeDesk, Fhish relayer and archived receipts remain reachable. The new single-use Solidity contract, process-isolated buyer and native CosmWasm release are available in this checkout. **Pending operator release** are a fresh HandoMandate Diana creation and purchase, deployment of the isolated worker and activation of TLS for the Hando API alias. The original funding transactions debited 4.949171 test QOR including fees. The dedicated agent held 0.10958205 QOR against a previous window and order cost of 0.18438295 QOR. The [private native validator](docs/proof/native-validator.json) confirmed 28 transactions and both escrow outcomes. A public native code upload requires its own governance vote. [Operator details](docs/NICK.md) · [Native proposal](cosmos/proposal.json)
 
 ## Original live deployment on Diana
 
