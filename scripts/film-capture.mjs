@@ -21,7 +21,7 @@ const point = (p, selector, margin = 12, behavior = "instant") => p.locator(sele
   { margin, behavior },
 );
 async function openDesk(page) {
-  await page.goto(desk);
+  await page.goto(desk+"?run="+proof.session);
   await page.locator("#replay").waitFor();
   await page.evaluate(() => document.fonts.ready);
   assert.equal(await page.locator(".event").count(), 13);

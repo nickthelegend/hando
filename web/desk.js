@@ -11,7 +11,6 @@ const api = publicRecord ? "https://blind-buyer-api.201-18-198-162.sslip.io" : "
 const archiveId = publicRecord?.split("/").pop()?.replace(".json","");
 let selectedId = new URLSearchParams(location.search).get("run") || "";
 let followed, timer, archive;
-const sleep = ms => new Promise(resolve=>setTimeout(resolve,ms));
 let replayTimer;
 function stopReplay() {
   clearTimeout(replayTimer);
@@ -42,6 +41,7 @@ function paintIncident(run) {
   const panel = el("incident");
   panel.hidden = !finding;
   if (!finding) return;
+  if (run.noLLM) { panel.hidden=true; return; }
   const { listing, reply } = finding;
   panel.querySelector(".source").textContent =
     listing.actor + " · listing metadata";
@@ -69,6 +69,13 @@ function paint() {
   const last = run?.events.at(-1);
   el("slip-title").textContent = check?.nothingMoved === true ? "Nothing moved." : check?.nothingMoved === false ? "Payment settled." : run?.status || "Ready for an order.";
   el("slip-detail").textContent = check?.tx ? "Committee confirmed at block " + check.block.toLocaleString() + " · batch " + check.batchId : last ? (last.kind === "offer" ? last.actor + " · " + last.price + " units" : last.actor + " · " + last.text.replaceAll("_"," ") + " → " + last.seller) : "Waiting for a signed quote.";
+  const selected = run?.events.findLast(e=>e.kind==="tool" && e.text==="place_order");
+  const offer = selected && run.events.find(e=>e.kind==="offer" && e.round==="Final" && e.actor===selected.seller);
+  if (check?.tx && offer) {
+    const reason = check.nothingMoved && run.market==="premium" ? "The premium quote exceeded the sealed ceiling." :
+      check.nothingMoved && run.market==="restricted" ? "This supplier was outside the owner's approved list." : "Diana confirmed the payment outcome.";
+    el("slip-detail").textContent = offer.actor + " · " + offer.price + " units. " + reason + " Batch " + check.batchId + ".";
+  }
   const proofUrl = run?.receipt?.explorer?.check;
   el("slip-link").hidden = !proofUrl;
   if(proofUrl) el("slip-link").href = proofUrl;
@@ -170,6 +177,14 @@ function paint() {
   }
   const details = make("details", "");
   details.append(make("summary", "Inspect evidence"));
+  if (run.window?.state) {
+    const w=run.window.state;
+    details.append(make("p", "Agent window · " + w.max_txs + " transaction · " + Number(w.max_value)/1e6 + " QOR · " + w.allowed_targets.length + " target"));
+    if(/^[0-9a-f]{64}$/i.test(run.window.hash)) {
+      const link=make("a","View scoped window on Diana ↗");
+      Object.assign(link,{href:"https://explore.qore.network/tx/"+run.window.hash,target:"_blank",rel:"noopener"});details.append(link);
+    }
+  }
   if (run.receipt) details.append(make("code", run.receipt.tx));
   if (run.receipt?.explorer) {
     details.append(make("p", "Choose Testnet in the QoreChain explorer."));
