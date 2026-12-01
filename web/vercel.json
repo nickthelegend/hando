@@ -1,5 +1,6 @@
 {
   "rewrites": [
+    { "source": "/owner/crs", "destination": "https://fhish-api.201-18-198-162.sslip.io/keys/crs" },
     { "source": "/owner/public-key", "destination": "https://fhish-api.201-18-198-162.sslip.io/keys/public" },
     { "source": "/owner/relay/input", "destination": "https://fhish-api.201-18-198-162.sslip.io/input" }
   ],

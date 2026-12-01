@@ -44,8 +44,8 @@ createServer(async (req, res) => {
       if (req.method !== "GET") return res.writeHead(405).end();
       res.setHeader("cross-origin-opener-policy", "same-origin");
       res.setHeader("cross-origin-embedder-policy", "require-corp");
-      if (p === "/owner/public-key") {
-        const key = await fetch("https://fhish-api.201-18-198-162.sslip.io/keys/public", { signal: AbortSignal.timeout(15000) });
+      if (p === "/owner/public-key" || p === "/owner/crs") {
+        const key = await fetch("https://fhish-api.201-18-198-162.sslip.io/keys/" + (p === "/owner/crs" ? "crs" : "public"), { signal: AbortSignal.timeout(15000) });
         if (!key.ok) return res.writeHead(503).end();
         return res.writeHead(200, { "content-type": "application/octet-stream" }).end(Buffer.from(await key.arrayBuffer()));
       }

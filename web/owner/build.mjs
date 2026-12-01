@@ -16,9 +16,10 @@ export async function buildOwner(output) {
   await mkdir(output, { recursive: true });
   await build({
     entryPoints: [path.join(here, "wallet.jsx")], bundle: true, format: "esm",
+    alias: { tfhe: fileURLToPath(import.meta.resolve("tfhe")) },
     splitting: true, minify: true, outdir: output, entryNames: "wallet", chunkNames: "lib-[hash]",
     define: { "process.env.NODE_ENV": '"production"' },
   });
   for (const file of ["index.html", "owner.css"]) await copyFile(path.join(here, file), path.join(output, file));
-  await copyFile(path.resolve(here, "../../vendor/fhish/packages/sdk/node_modules/tfhe/tfhe_bg.wasm"), path.join(output, "tfhe_bg.wasm"));
+  await copyFile(fileURLToPath(import.meta.resolve("tfhe/tfhe_bg.wasm")), path.join(output, "tfhe_bg.wasm"));
 }

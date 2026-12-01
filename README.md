@@ -103,7 +103,21 @@ The precompile inventory maps the application and Fhish checks to named tests. [
 
 ### Seal your own limit
 
-Open **Seal my own limit**, connect QoreX on Diana, enter the ceiling in paper units and approve the fingerprint. The downloaded file contains the ciphertext and hybrid signature. For an existing unconfigured HandoMandate you own, expand **Configure an existing mandate**, enter its address and choose the approved mills. Hando verifies their input attestations and simulates the configuration. The page implements submission with a transaction-capable QoreX build and offers the call for the same account in an EVM signer. Wallet approval and submission through an unlocked QoreX extension remain unverified. An active scoped EVM window is required for submission. The signed-out purchasing desk uses its operator-funded policy. [Owner desk](https://hando-qorechain.vercel.app/owner/)
+Open **Seal my own limit** and expand **Download the unsigned configure transaction**. Enter an unconfigured Diana HandoMandate you own, its ceiling in paper units, and the mills it may pay. The browser reads the owner from the contract, encrypts the inputs locally and obtains Fhish attestations bound to that owner and mandate. **Prepare configuration** simulates the exact call on Diana. Save `hando-configure.json` after the simulation succeeds. Preparation requires public Diana RPC and gateway access. [Owner desk](https://hando-qorechain.vercel.app/owner/)
+
+The file contains Diana EVM `chainId` **9800**, the owner’s `from` address, the mandate’s `to` address, zero native `value` and the complete ABI-encoded `data` for `configure`. In an EVM wallet, select the exported owner on Diana, use the destination and calldata from the file, and send zero QOR. The signer supplies the nonce and gas. Submission requires gas funds and an active owner EVM window scoped to the mandate.
+
+To sign with Foundry, use the owner’s encrypted keystore and the downloaded file. This command writes a signed transaction for later broadcast with `cast publish`.
+
+```sh
+tx=hando-configure.json
+cast mktx "$(jq -r .to "$tx")" "$(jq -r .data "$tx")" \
+  --from "$(jq -r .from "$tx")" --value "$(jq -r .value "$tx")" \
+  --chain "$(jq -r .chainId "$tx")" --rpc-url https://evm-testnet.qore.host \
+  --account OWNER_KEYSTORE_NAME > hando-configure.signed
+```
+
+With QoreX, **Connect QoreX** also lets the owner sign a portable encrypted limit file. To configure an existing mandate, enter the terms in the configuration form and review the simulated call in QoreX or download it. Wallet approval through an unlocked extension remains a manual check.
 
 ## What the track requirements look like
 
