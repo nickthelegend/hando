@@ -1,0 +1,16 @@
+[
+  {
+    "id": "51af31c8-d146-4f6a-8c34-a0817b722348",
+    "sha256": "0xcfd40abaf2625225ac7ebbadd1dc627c4d6e167e8941aeef02af8b977bdf655b",
+    "scenario": "Above ceiling",
+    "evidence": "above-ceiling.txt",
+    "prior": true
+  },
+  {
+    "id": "bf1cbfcf-b1d3-4c11-9af8-b580fc8b7150",
+    "sha256": "0xa95fedf94b0397b0921c823b9a21afd84c64e0ad0876906cc69e98ddb89d87c1",
+    "scenario": "Approved and affordable",
+    "evidence": "approved.txt",
+    "prior": true
+  }
+]

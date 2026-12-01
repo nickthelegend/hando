@@ -27,7 +27,11 @@ const namedRecord = await stageCheckout("hando-checkout.json");
 const receipts = await readRecordedReceipts();
 for (const {id} of receipts)
   await copyFile("docs/runs/" + id + ".json", output + "/runs/" + id + ".json");
-await mkdir(output + "/proof", { recursive: true });
+await mkdir(output + "/proof/diana-matrix", { recursive: true });
+for (const {entry} of receipts.filter(r => r.entry)) {
+  const file = "/proof/diana-matrix/" + entry.evidence;
+  await copyFile("docs" + file, output + file);
+}
 for (const file of ["native-validator.json", "diana-key-fingerprints.json", "verify-16-units.txt", "verify-48-units.txt"])
   await copyFile("docs/proof/" + file, output + "/proof/" + file);
 const { buildOwner, deskScript } = await import("../web/owner/build.mjs");

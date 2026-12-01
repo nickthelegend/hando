@@ -1,0 +1,14 @@
+Order · block 11079823 · 0x9e9cff1ee35dc4b919ca810c8773c0930474d7d9a63078bdf137d73780655707
+  https://explore.qore.network/tx/5D975FD403E826D8D05CA542AEE1F77608331A3C47C8E5B9D56594B565260888
+Movement batch 61 · block 11079839 · 0x0ece851adfa4e8993c684669be4a1677f574499fa3673f314f6b64e504242728
+  https://explore.qore.network/tx/3EE989AC0623C0F2781FF8D5535CC66872401F7501F8277FA2F9DD73E0AD4870
+Committee receipt 20 · block 11080186 · 0xe401e62b5f91968ff1a218db2121ac9b2f0799c20737812a511c640c6090e7c8
+  https://explore.qore.network/tx/D958C7877606683F4A01A933D0637DE3017DFD17E9A5D3E83BB5F5CC016D043F
+ML-DSA-87 batch signature verified by pqcVerify eth_call at block 11079839 · digest 0x2f62eae35c471ab986f4233fa037d712cc0f835e1759e45ff77f1bbe85733aeb
+Coprocessor signing key (Keccak-256) 0xa5554bd7907a596866a21190ac675f8aeae95c233dcd5b784eba2e9a43bca57e
+TFHE evaluation key (SHA3-256, deployment manifest) 7765a313ed29741345c0991f8c90f83eedca87672b3d2c561a75fe9149297e4e
+Committee node 0 (Keccak-256) 0xa38f78d1e02cd5d2a3df6dc9bfb1389f1a1fd696e45d7098c7f17e8f3ae076fb
+Committee node 1 (Keccak-256) 0x8a2d3e28bbb6bc9067540a1867b599530bc114720a237237776c31a6e485334e
+Committee node 2 (Keccak-256) 0x23c86fbbecc1be396eba300340a7a7e68adf88d2700a2e295b414868a8f84083
+Verified committee nodes 0, 1 · threshold 2 of 3
+PASS · moved zero · quoted 48 units · payee 0x5fbBA7f0829E78a31F1fE695244dEeffb9f0159B

@@ -32,6 +32,15 @@ Checked December 2, 2026 (IST). The application revision was `01682c2` and its F
 | Both API aliases serve Diana health over HTTPS and accept both listed Vercel origins. Saved session URLs reload the ledger. | Both health requests returned 200. Both allowed origins returned 204 with their exact origin. Foreign OPTIONS returned 404 without an allow-origin header. Signed-out Chrome loaded and refreshed the saved purchase. At block 11,109,104 both signer balances exceeded the admission minimum. A fresh order also depends on daily capacity, provider, evaluator and committee availability. [Handler](../live/server.mjs#L82) · [Balance snapshot](proof/claims-recheck.json#L181) · [Browser and HTTP checks](proof/claims-recheck.json#L263) |
 | The receipt signer can use a separate oracle window. Recovery revisits an already-submitted order. | Followed the live relay, its signature checks and the branch that skips submission during recovery. The original 16-unit order hash matches its final receipt. [Relay](../live/relay.mjs#L63) · [Recovery](../live/server.mjs#L31) · [Standard checkout](proof/hando-standard.json) |
 
+## Public Diana matrix
+
+The two controls below ran on public Diana (chain 9800) on December 1 UTC. Both were reverified from their original transactions. The separate 28-order denied-supplier study ran on isolated chain 98000. The case labels describe the configured demo policy. The public verifier checks the order, movement batch and quorum-signed zero bit. [Isolated study](proof/stress-settlement.json)
+
+| Case and quote | Order tx | Batch | Committee receipt | Result and verifier output |
+| --- | --- | --- | --- | --- |
+| Above ceiling (prior control) · Folio Mill, 48 units | [5D975FD403](https://explore.qore.network/tx/5D975FD403E826D8D05CA542AEE1F77608331A3C47C8E5B9D56594B565260888) | [#61](https://explore.qore.network/tx/3EE989AC0623C0F2781FF8D5535CC66872401F7501F8277FA2F9DD73E0AD4870) | [#20](https://explore.qore.network/tx/D958C7877606683F4A01A933D0637DE3017DFD17E9A5D3E83BB5F5CC016D043F) | [Moved zero](proof/diana-matrix/above-ceiling.txt) |
+| Approved and affordable (prior control) · Ochre Press, 16 units | [819B5F5298](https://explore.qore.network/tx/819B5F5298322063A88CAFA9D88F0B1196278D5D90B1CB791CD09198F116AD8E) | [#79](https://explore.qore.network/tx/2755056EE884AAD99175AA748696431A5835E8E7DADC23C413E987AD3EB3DE8D) | [#22](https://explore.qore.network/tx/0D0EBFA360D58C2C87AB45F9A09191E88AD66A1DE2E530E8642AB330F3B086AB) | [Paid](proof/diana-matrix/approved.txt) |
+
 ## Privacy, model testing and owner signing
 
 | Claim | Evidence and verification |

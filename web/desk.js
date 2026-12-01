@@ -1,3 +1,4 @@
+import matrix from "../docs/proof/diana-matrix/index.json" with { type: "json" };
 import { listingIncident } from "./listing.mjs";
 import { rejectedId, replayId, verifyRecording } from "./replay.mjs";
 const el = (id) => document.getElementById(id);
@@ -21,6 +22,9 @@ const recordings = new Map([
   [rejectedId, { label: "Folio Mill · 48 units", evidence: "verify-48-units.txt" }],
   [replayId, { label: "Ochre Press · 16 units", evidence: "verify-16-units.txt" }],
 ]);
+for (const entry of matrix) {
+  recordings.set(entry.id, { label: entry.scenario, evidence: "diana-matrix/" + entry.evidence });
+}
 const params = new URLSearchParams(location.search);
 let selectedId = params.get("replay") === "1" ? "replay" : params.get("run") || (params.has("recent") ? "" : "home");
 let current;
@@ -268,7 +272,7 @@ function updateMenu() {
     options.set(run.id, label + " · " + time);
   }
   for (const [id, archive] of archives) options.set(id, archive.label + " · archive");
-  options.set("home", "Recorded runs · 48 and 16 units");
+  options.set("home", "Recorded runs · Public Diana matrix");
   for (const [id, recording] of recordings) options.set(id, recording.label + " · recorded");
   if (selectedId && !options.has(selectedId)) options.set(selectedId, "Requested session");
   menu.replaceChildren();

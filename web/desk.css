@@ -197,3 +197,7 @@ footer b { color: var(--ink); font-weight: 800; }
 #test-receipts table { width: 100%; max-width: 60ch; margin-bottom: 14px; border-collapse: collapse; font-size: 13px; }
 #test-receipts caption { text-align: left; font-weight: 700; }
 #test-receipts th, #test-receipts td { text-align: left; padding: 5px 3px; border-bottom: 1px solid var(--line); }
+
+#diana-matrix table { width: 100%; margin-top: 10px; border-collapse: collapse; font-size: 13px; }
+#diana-matrix th, #diana-matrix td { padding: 5px 2px; border-bottom: 1px solid rgba(255, 255, 255, .1); text-align: left; }
+#diana-matrix summary, #diana-matrix a { min-width: 44px; min-height: 44px; }

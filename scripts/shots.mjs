@@ -1,4 +1,5 @@
 // Signed-out production checks. All order and receipt reads are read-only.
+import matrix from "../docs/proof/diana-matrix/index.json" with { type: "json" };
 import { checkOwnerDownload } from "./check-owner-download.mjs";
 import assert from "node:assert/strict";
 import fs from "node:fs";
@@ -16,7 +17,33 @@ async function capture(page, name, width) {
   await page.evaluate(() => document.fonts.ready);
   await page.locator("img").evaluateAll(imgs => Promise.all(imgs.map(img => img.decode())));
   assert(await page.evaluate(() => document.documentElement.scrollWidth === innerWidth), "Horizontal overflow");
-  await page.screenshot({path: "docs/shots/" + name + "-" + width + ".jpg", fullPage: name !== "replay", type: "jpeg", quality: 88});
+  if (!process.argv.includes("--check-only")) await page.screenshot({path: "docs/shots/" + name + "-" + width + ".jpg", fullPage: name !== "replay", type: "jpeg", quality: 88});
+}
+
+async function checkMatrix(page) {
+  const table = page.getByRole("table", {name: "Public Diana matrix"});
+  await page.locator("#diana-matrix summary").click();
+  const rows = table.locator("tbody tr");
+  assert.equal(await rows.count(), matrix.length);
+  for (const [i, entry] of matrix.entries()) {
+    const run = JSON.parse(fs.readFileSync("docs/runs/" + entry.id + ".json", "utf8"));
+    const {explorer, check} = run.receipt;
+    const row = rows.nth(i);
+    assert.equal(await row.locator("td").last().innerText(), check.nothingMoved ? "Moved zero" : "Paid");
+    assert.deepEqual(await row.locator("td a").evaluateAll(links => links.map(a => a.href)),
+      [explorer.order, explorer.batch, explorer.check]);
+    assert.equal(await row.getByRole("link", {name:entry.scenario, exact:true}).getAttribute("href"), "?run=" + entry.id + "#desk");
+    const proofPath = "/proof/diana-matrix/" + entry.evidence;
+    const response = await page.request.get(home + proofPath.slice(1));
+    assert.equal(response.status(), 200);
+    assert((await response.body()).equals(fs.readFileSync("docs" + proofPath)), "Production verifier output differs");
+  }
+  assert(await page.evaluate(() => document.documentElement.scrollWidth === innerWidth), "Expanded matrix overflows");
+  await rows.first().locator("th a").click();
+  await page.getByText("Your browser verified all 13 ML-DSA-87 message signatures from the archived file.").waitFor();
+  assert.equal(await page.locator("#runs").inputValue(), matrix[0].id);
+  assert.equal(await page.getByRole("link", {name:/Read the batch signature verification/}).getAttribute("href"),
+    "/proof/diana-matrix/" + matrix[0].evidence);
 }
 
 async function checkedReplay(page) {
@@ -71,6 +98,7 @@ try {
       assert.equal(await page.locator('meta[property="' + key + '"],meta[name="' + key + '"]').getAttribute("content"), home + "og.jpg");
     assert((await page.locator('section[aria-labelledby="trust-heading"] p').innerText()).startsWith("Input proofs are pairing-based (classical); one testnet operator could decrypt."));
     await capture(page, "desk", width);
+    await checkMatrix(page);
 
     await page.getByRole("link", {name: "Replay a recorded run"}).click();
     await checkedReplay(page);
