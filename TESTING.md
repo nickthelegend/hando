@@ -4,6 +4,7 @@
 
 | Check | Observed result |
 | --- | --- |
+| Solidity | Foundry compiled the new HandoMandate and deprecated source alias with solc 0.8.28. All 9 tests passed, including an expired signed offer followed by a valid purchase on the still-available mandate. The suite also covers altered offers, an incorrect agent signature and hosted replay. [Contract suite](test/HandoMandate.t.sol) |
 | Public Diana receipts | The read-only verifier matched 13 signed messages, recipient, signed terms, price, final movement proof and quorum callback for each of the 48- and 49-unit hosted orders. Both moved zero, at blocks 11,080,186 and 11,082,286. Pass the filmed session ID to check the second against its public ledger. [Verifier](scripts/live-proof.mjs) |
 | Hando process boundary | The same process permissions used for bargaining refused an actual owner-file read in both launch modes. The model-free buyer produced 13 signed events and zero provider messages. Seven Node tests passed. [Isolation evidence](docs/proof/buyer-isolation.json) |
 | HTTP concurrency | Sixteen concurrent POST requests reached a local instance of the production handler. One admission checked a real zero Diana balance and returned HTTP 503. Fifteen returned HTTP 409 with the same active ID. The next request retried the balance check and returned 503. Zero runs were created or funded. [Measured results](docs/proof/concurrent-admission.json) |

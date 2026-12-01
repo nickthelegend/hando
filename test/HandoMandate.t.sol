@@ -110,11 +110,10 @@ contract HandoMandateTest is FhishBase {
 
     function testExpiredSignedOfferLeavesMandateUsable() public {
         configure(true, 8);
-        HandoMandate.Offer memory offer = HandoMandate.Offer(address(this), 8, uint64(block.timestamp), keccak256("expiry"));
+        HandoMandate.Offer memory offer = HandoMandate.Offer(address(this), 8, uint64(block.timestamp - 1), keccak256("expiry"));
         bytes32 quote = buyer.offerDigest(offer);
         bytes memory sellerSig = Pqc.sign(31, quote);
         bytes memory buyerSig = Pqc.sign(32, buyer.orderDigest(quote));
-        vm.warp(block.timestamp + 1);
         vm.expectRevert("invalid quote");
         vm.prank(alice);
         buyer.accept(offer, sellerKey, sellerSig, agentKey, buyerSig);
