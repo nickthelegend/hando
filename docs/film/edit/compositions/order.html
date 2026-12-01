@@ -1,0 +1,20 @@
+<template>
+  <div id="root" class="page " data-composition-id="scene-order" data-width="1920" data-height="1080">
+    <div class="masthead">
+      <span class="brand">Blind Buyer</span>
+      <span class="program">QoreChain   /   Post-Quantum AI Agents</span>
+    </div>
+    <section class="copy">
+      <p class="kicker">Ochre Press</p>
+      <h1 id="order-title">From 33 to <em>28 units.</em></h1>
+      <p class="description">Ochre lowers its quote. Haiku selects Ochre and countersigns its offer.</p>
+    </section>
+    <div class="plate"></div>
+    <p class="creditline">Signed transcript   /   Selected quote</p>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#order-title", { y: 13 }, { y: 0, duration: 0.42, ease: "power2.out" }, 0);
+    window.__timelines["scene-order"] = tl;
+  </script>
+</template>

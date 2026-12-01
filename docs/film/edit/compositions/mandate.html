@@ -1,0 +1,20 @@
+<template>
+  <div id="root" class="page " data-composition-id="scene-mandate" data-width="1920" data-height="1080">
+    <div class="masthead">
+      <span class="brand">Blind Buyer</span>
+      <span class="program">QoreChain   /   Post-Quantum AI Agents</span>
+    </div>
+    <section class="copy">
+      <p class="kicker">Owner mandate</p>
+      <h1 id="mandate-title">Seal the terms <em>first.</em></h1>
+      <p class="description">The owner encrypts the spending limit and the list of approved suppliers before Haiku gets the order.</p>
+    </section>
+    <div class="plate"></div>
+    <p class="creditline">Blind Buyer   /   Owner mandate</p>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#mandate-title", { y: 13 }, { y: 0, duration: 0.42, ease: "power2.out" }, 0);
+    window.__timelines["scene-mandate"] = tl;
+  </script>
+</template>

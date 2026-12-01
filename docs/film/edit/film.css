@@ -1,0 +1,53 @@
+@font-face {
+  font-family: Geist;
+  src: url("assets/geist-latin-wght-normal.woff2");
+  font-weight: 100 900;
+}
+@font-face {
+  font-family: Instrument;
+  font-style: italic;
+  src: url("assets/instrument-serif-latin-400-italic.woff2");
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  width: 1920px;
+  height: 1080px;
+  overflow: hidden;
+  background: #f5eddf;
+  color: #322326;
+  font-family: Geist, sans-serif;
+}
+#film, .page { position: absolute; inset: 0; overflow: hidden; }
+.page { --paper: #f5eddf; --ink: #322326; --accent: #6c283d; --fine: #71594e; --line: #b7a797; background: var(--paper); color: var(--ink); }
+.page.dark { --paper: #39212b; --ink: #fff2de; --accent: #f4cb85; --fine: #e7cbb3; --line: #956e71; }
+.masthead {
+  position: absolute; top: 55px; left: 96px; right: 96px; height: 61px;
+  display: flex; justify-content: space-between; align-items: flex-start;
+  border-bottom: 2px solid var(--line);
+}
+.brand { font-size: 31px; line-height: 37px; letter-spacing: -1.7px; font-weight: 620; }
+.program { color: var(--fine); font-size: 24px; line-height: 36px; }
+.copy {
+  position: absolute; left: 99px; top: 195px; bottom: 196px; width: 563px;
+  display: flex; flex-direction: column; justify-content: center;
+}
+.kicker { margin: 0 0 38px; font-size: 25px; font-weight: 600; color: var(--fine); }
+h1 { margin: 0; font-weight: 495; font-size: 78px; line-height: 1; letter-spacing: -4.6px; text-wrap: balance; }
+h1 em, .end em { font-family: Instrument, Georgia, serif; font-weight: 400; font-style: italic; color: var(--accent); letter-spacing: -.045em; }
+.description { margin: 30px 0 0; max-width: 548px; font-size: 36px; line-height: 1.23; letter-spacing: -1.3px; }
+.opening h1 { font-size: 69px; }
+.opening .description { font: italic 60px/1.04 Instrument, Georgia, serif; letter-spacing: -1.6px; color: var(--accent); }
+.plate, .screen {
+  position: absolute; left: 710px; top: 166px; width: 1116px; height: 744px;
+}
+.plate { background: #f6efe3; outline: 2px solid var(--line); }
+.screen { object-fit: cover; z-index: 3; }
+.creditline {
+  position: absolute; top: 932px; left: 710px; right: 94px;
+  color: var(--fine); font-size: 25px; line-height: 1.25; letter-spacing: -.4px;
+}
+.end .copy { top: 196px; bottom: 210px; }
+.end h1 { font-size: 125px; }
+.end .address { font-size: 34px; line-height: 1.25; margin: 36px 0 0; letter-spacing: -1.4px; }
+.end-photo { width: 100%; height: 100%; object-fit: cover; object-position: center; }

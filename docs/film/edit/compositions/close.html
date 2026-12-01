@@ -1,0 +1,20 @@
+<template>
+  <div id="root" class="page dark end" data-composition-id="scene-close" data-width="1920" data-height="1080">
+    <div class="masthead">
+      <span class="brand">Blind Buyer</span>
+      <span class="program">QoreChain   /   Post-Quantum AI Agents</span>
+    </div>
+    <section class="copy">
+      <p class="kicker">QoreChain Diana</p>
+      <h1 id="close-title">Built on <em>Fhish</em></h1>
+      <p class="address">blind-buyer-qorechain.vercel.app</p>
+    </section>
+    <div class="plate"><img class="end-photo" src="assets/mandate.webp" alt="Blind Buyer’s sealed mandate"></div>
+
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#close-title", { y: 13 }, { y: 0, duration: 0.42, ease: "power2.out" }, 0);
+    window.__timelines["scene-close"] = tl;
+  </script>
+</template>

@@ -1,0 +1,20 @@
+<template>
+  <div id="root" class="page opening" data-composition-id="scene-desk" data-width="1920" data-height="1080">
+    <div class="masthead">
+      <span class="brand">Blind Buyer</span>
+      <span class="program">QoreChain   /   Post-Quantum AI Agents</span>
+    </div>
+    <section class="copy">
+      <p class="kicker">The buyer’s problem</p>
+      <h1 id="desk-title">Every buying agent knows its owner’s <em>max,</em></h1>
+      <p class="description">so a seller can talk it out of it.</p>
+    </section>
+    <div class="plate"></div>
+    <p class="creditline">Purchasing desk   /   Recorded Diana checkout</p>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#desk-title", { y: 0 }, { y: 0, duration: 0.42, ease: "power2.out" }, 0);
+    window.__timelines["scene-desk"] = tl;
+  </script>
+</template>

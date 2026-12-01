@@ -1,0 +1,20 @@
+<template>
+  <div id="root" class="page dark" data-composition-id="scene-check" data-width="1920" data-height="1080">
+    <div class="masthead">
+      <span class="brand">Blind Buyer</span>
+      <span class="program">QoreChain   /   Post-Quantum AI Agents</span>
+    </div>
+    <section class="copy">
+      <p class="kicker">Encrypted checkout</p>
+      <h1 id="check-title">Pay the quote <em>or zero.</em></h1>
+      <p class="description">Fhish checks the price and supplier against the sealed terms. The public receipt keeps the amount private.</p>
+    </section>
+    <div class="plate"></div>
+    <p class="creditline">On-chain record   /   Verified inclusion for the encrypted movement</p>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#check-title", { y: 13 }, { y: 0, duration: 0.42, ease: "power2.out" }, 0);
+    window.__timelines["scene-check"] = tl;
+  </script>
+</template>

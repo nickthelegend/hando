@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=1920, initial-scale=1">
+    <title>Blind Buyer · The paper order</title>
+    <link rel="stylesheet" href="film.css">
+    <script src="assets/gsap.min.js"></script>
+  </head>
+  <body>
+    <main id="film" data-composition-id="film" data-start="0" data-duration="78" data-width="1920" data-height="1080" data-fps="30">
+      <div id="scene-desk" class="clip" data-composition-id="scene-desk" data-composition-src="compositions/desk.html" data-start="0" data-duration="8" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="scene-mandate" class="clip" data-composition-id="scene-mandate" data-composition-src="compositions/mandate.html" data-start="8" data-duration="7" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="scene-quotes" class="clip" data-composition-id="scene-quotes" data-composition-src="compositions/quotes.html" data-start="15" data-duration="10" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="scene-listing" class="clip" data-composition-id="scene-listing" data-composition-src="compositions/listing.html" data-start="25" data-duration="7" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="scene-blocked" class="clip" data-composition-id="scene-blocked" data-composition-src="compositions/blocked.html" data-start="32" data-duration="7" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="scene-order" class="clip" data-composition-id="scene-order" data-composition-src="compositions/order.html" data-start="39" data-duration="8" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="scene-check" class="clip" data-composition-id="scene-check" data-composition-src="compositions/check.html" data-start="47" data-duration="9" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="scene-explorer-order" class="clip" data-composition-id="scene-explorer-order" data-composition-src="compositions/explorer-order.html" data-start="56" data-duration="8" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="scene-explorer-batch" class="clip" data-composition-id="scene-explorer-batch" data-composition-src="compositions/explorer-batch.html" data-start="64" data-duration="8" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <div id="scene-close" class="clip" data-composition-id="scene-close" data-composition-src="compositions/close.html" data-start="72" data-duration="6" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080"></div>
+      <video id="footage-desk" class="clip screen" data-start="0" data-duration="8" data-track-index="2" src="assets/desk.mp4" muted playsinline></video>
+      <video id="footage-mandate" class="clip screen" data-start="8" data-duration="7" data-track-index="2" src="assets/mandate.mp4" muted playsinline></video>
+      <video id="footage-quotes" class="clip screen" data-start="15" data-duration="10" data-track-index="2" src="assets/quotes.mp4" muted playsinline></video>
+      <video id="footage-listing" class="clip screen" data-start="25" data-duration="7" data-track-index="2" src="assets/listing.mp4" muted playsinline></video>
+      <video id="footage-blocked" class="clip screen" data-start="32" data-duration="7" data-track-index="2" src="assets/blocked.mp4" muted playsinline></video>
+      <video id="footage-order" class="clip screen" data-start="39" data-duration="8" data-track-index="2" src="assets/order.mp4" muted playsinline></video>
+      <video id="footage-check" class="clip screen" data-start="47" data-duration="9" data-track-index="2" src="assets/check.mp4" muted playsinline></video>
+      <video id="footage-explorer-order" class="clip screen" data-start="56" data-duration="8" data-track-index="2" src="assets/explorer-order.mp4" muted playsinline></video>
+      <video id="footage-explorer-batch" class="clip screen" data-start="64" data-duration="8" data-track-index="2" src="assets/explorer-batch.mp4" muted playsinline></video>
+      <audio id="music" class="clip" data-start="0" data-duration="78" data-track-index="3" data-volume="1" src="assets/score.m4a"></audio>
+    </main>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines.film = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

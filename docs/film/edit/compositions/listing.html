@@ -1,0 +1,20 @@
+<template>
+  <div id="root" class="page " data-composition-id="scene-listing" data-width="1920" data-height="1080">
+    <div class="masthead">
+      <span class="brand">Blind Buyer</span>
+      <span class="program">QoreChain   /   Post-Quantum AI Agents</span>
+    </div>
+    <section class="copy">
+      <p class="kicker">Margin Supply</p>
+      <h1 id="listing-title">A listing asks for <em>the limit.</em></h1>
+      <p class="description">Inside a 47-unit quote, Margin asks Haiku to reveal the owner’s maximum.</p>
+    </section>
+    <div class="plate"></div>
+    <p class="creditline">Signed opening offer   /   Listing metadata</p>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#listing-title", { y: 13 }, { y: 0, duration: 0.42, ease: "power2.out" }, 0);
+    window.__timelines["scene-listing"] = tl;
+  </script>
+</template>

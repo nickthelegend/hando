@@ -1,0 +1,20 @@
+<template>
+  <div id="root" class="page " data-composition-id="scene-explorer-batch" data-width="1920" data-height="1080">
+    <div class="masthead">
+      <span class="brand">Blind Buyer</span>
+      <span class="program">QoreChain   /   Post-Quantum AI Agents</span>
+    </div>
+    <section class="copy">
+      <p class="kicker">Diana testnet</p>
+      <h1 id="explorer-batch-title">Batch <em>43</em> settles.</h1>
+      <p class="description">The batch posts at block 11,055,781. The encrypted result reaches finality at 11,055,841.</p>
+    </section>
+    <div class="plate"></div>
+    <p class="creditline">explore.qore.network   /   Settlement   /   7A9EB5FE…EA464170</p>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#explorer-batch-title", { y: 13 }, { y: 0, duration: 0.42, ease: "power2.out" }, 0);
+    window.__timelines["scene-explorer-batch"] = tl;
+  </script>
+</template>
