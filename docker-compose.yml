@@ -32,11 +32,17 @@ services:
     labels:
       traefik.enable: "true"
       traefik.docker.network: coolify
-      traefik.http.routers.hk-hando.rule: Host(`hando-api.201-18-198-162.sslip.io`) || Host(`blind-buyer-api.201-18-198-162.sslip.io`)
+      traefik.http.routers.hk-blind-buyer.rule: Host(`blind-buyer-api.201-18-198-162.sslip.io`)
+      traefik.http.routers.hk-blind-buyer.entrypoints: https
+      traefik.http.routers.hk-blind-buyer.tls: "true"
+      traefik.http.routers.hk-blind-buyer.tls.certresolver: letsencrypt
+      traefik.http.routers.hk-blind-buyer.service: hk-blind-buyer
+      traefik.http.routers.hk-hando.rule: Host(`hando-api.201-18-198-162.sslip.io`)
       traefik.http.routers.hk-hando.entrypoints: https
       traefik.http.routers.hk-hando.tls: "true"
       traefik.http.routers.hk-hando.tls.certresolver: letsencrypt
-      traefik.http.services.hk-hando.loadbalancer.server.port: "4180"
+      traefik.http.routers.hk-hando.service: hk-blind-buyer
+      traefik.http.services.hk-blind-buyer.loadbalancer.server.port: "4180"
 networks:
   coolify: {external: true}
   committee: {external: true, name: fhish_relayer}
