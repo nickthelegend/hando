@@ -63,7 +63,7 @@ function Owner() {
     const list = await encrypt(key, value);
     await checkAccount(provider.current, owner);
     setStatus("Review the encrypted limit fingerprint in QoreX.");
-    const signature = await native.signArbitrary(network, owner, sealMessage(owner, list));
+    const signature = await native.signArbitrary(network, owner, sealMessage(addresses.evm, list));
     const sealed = { schema, network, owner, publicKeyHash, list, signature };
     await verifyOwnerLimit(sealed, addresses.evm);
     await checkAccount(provider.current, owner);
