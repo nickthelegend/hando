@@ -13,6 +13,8 @@ The first 15 seconds follow one fresh Haiku purchase on the production desk. At 
 | 56–72 s | The explorer shows the original order and batch 43. The agent window allowed one transaction, up to 1 QOR, targeting the mandate. |
 | 72–78 s | Fhish credit and the public desk address. |
 
+The editable project opens in HyperFrames Studio. Framey can edit the same composition and assets. [HyperFrames Studio](https://hyperframes.studio/studio/download)
+
 ## Receipts and capture
 
 The filmed click received HTTP 202. The browser followed session `794e0a01-d2eb-4ca5-83db-a1f791b1a80e` from negotiation through confirmation. The order landed at block 11,082,203. The committee confirmed zero movement at block 11,082,286. The opening combines three excerpts of that continuous browser recording. The receipt link on screen points to the oracle fulfillment transaction. [Signed session](https://blind-buyer-api.201-18-198-162.sslip.io/runs/794e0a01-d2eb-4ca5-83db-a1f791b1a80e.json) · [Committee receipt](https://explore.qore.network/tx/CC89588852E8EC1FAF55989E4DD7452926BA4ED95BD0C555E1C507AA6C7DAF52)
