@@ -1,0 +1,116 @@
+{
+  "id": "51af31c8-d146-4f6a-8c34-a0817b722348",
+  "mode": "Live Diana",
+  "model": "claude-haiku-4-5-20251001",
+  "started": "2026-12-01T09:24:40.858Z",
+  "status": "Rejected · nothing moved",
+  "market": "premium",
+  "noLLM": false,
+  "done": true,
+  "verification": {
+    "network": "diana",
+    "chainId": 9800,
+    "block": 11079815,
+    "messages": 13
+  },
+  "deployment": {
+    "network": "diana",
+    "chainId": 9800,
+    "address": "0xccac3542639f71ebc252a87ce1db06c9cf9ed0e4",
+    "settlement": "0xc0f79c4479cc3926334d4a836080e1daade2f1aa",
+    "cash": "0xf2a07dad02f95c18eba09f84c6ad7b76b651150a"
+  },
+  "window": {
+    "hash": "F25ADD488BDF7F17B634FF85CF924CABDFD6224EB7223453DBCFE602C4E2518B",
+    "block": 11079820,
+    "feeUqor": "21368",
+    "gasUsed": "189657",
+    "state": {
+      "found": true,
+      "live": true,
+      "opened_height": "11079820",
+      "expiry_height": "11079940",
+      "max_txs": "1",
+      "used_txs": "0",
+      "max_value": "1000000",
+      "used_value": "0",
+      "remaining_blocks": "120",
+      "remaining_txs": "1",
+      "remaining_value": "1000000",
+      "native_only": false,
+      "allowed_targets": [
+        "0xccac3542639f71ebc252a87ce1db06c9cf9ed0e4"
+      ],
+      "validators": [],
+      "staking_validators": [],
+      "ibc_receivers": []
+    }
+  },
+  "receipt": {
+    "tx": "0x9e9cff1ee35dc4b919ca810c8773c0930474d7d9a63078bdf137d73780655707",
+    "block": 11079823,
+    "movement": "0xd3a0e8ba3d017c4c8af54b35b6ec6137d195344ca88036cd8f9f98f9b3b70501",
+    "quote": "0xcb07d0af4582c0dc10d80bd80f419027cc2dfd123e0f43a6c243502dcc9aff15",
+    "check": {
+      "id": "20",
+      "handle": "0x7d45c4602e94296788a6c1b36b3a0463a6b478d4679a1526a82b727370830001",
+      "nothingMoved": true,
+      "tx": "0xe401e62b5f91968ff1a218db2121ac9b2f0799c20737812a511c640c6090e7c8",
+      "block": 11080186,
+      "receiptHash": "0xc7bb39f74a2248bd8882bc7e941439bd5bff721937ef8ef503d916a5ae452841",
+      "signers": "3",
+      "batchId": 61
+    },
+    "explorer": {
+      "order": "https://explore.qore.network/tx/5D975FD403E826D8D05CA542AEE1F77608331A3C47C8E5B9D56594B565260888",
+      "batch": "https://explore.qore.network/tx/3EE989AC0623C0F2781FF8D5535CC66872401F7501F8277FA2F9DD73E0AD4870",
+      "check": "https://explore.qore.network/tx/D958C7877606683F4A01A933D0637DE3017DFD17E9A5D3E83BB5F5CC016D043F"
+    },
+    "batch": {
+      "seq": 799,
+      "op": "select",
+      "digest": "0x7db8a0a714ee7b613aca3bd7276d349261932dc726e450ed718df680f1139c56",
+      "batchId": 61,
+      "postedDigest": "0x7db8a0a714ee7b613aca3bd7276d349261932dc726e450ed718df680f1139c56",
+      "proof": [
+        "0x21d1dd8f8e818b7fbab418be7cf0dc4d877102c93dac7595d9bd48eb58480228",
+        "0xbca2bec22b86c6af576c722907b79aef61d2e1b9571bab2bf8feac57e38d9cc4",
+        "0x50aa26f07afb32bb7896e3b1d630930613179d84a9ed0d12b6309fe4c71932ab",
+        "0x46f42603930426f912880d18b4f1450b1120ecb937a74c9dc646481823bc15a9"
+      ],
+      "root": "0x71cfbca645626d6dfa0a479bd6ad7b47ba9a8eb4fca051c8b19f418554d31a13",
+      "tx": "0x0ece851adfa4e8993c684669be4a1677f574499fa3673f314f6b64e504242728",
+      "block": 11079839
+    }
+  },
+  "relay": {
+    "attempted": true,
+    "window": {
+      "hash": "8B6B646DD8105C67B33422D3588FE97F2B71A05973CA25B06CD086C803599F1A",
+      "block": 11080183,
+      "feeUqor": "21367",
+      "gasUsed": "189657",
+      "state": {
+        "found": true,
+        "live": true,
+        "opened_height": "11080183",
+        "expiry_height": "11080303",
+        "max_txs": "1",
+        "used_txs": "0",
+        "max_value": "1000000",
+        "used_value": "0",
+        "remaining_blocks": "120",
+        "remaining_txs": "1",
+        "remaining_value": "1000000",
+        "native_only": false,
+        "allowed_targets": [
+          "0x02e87d3209d935260d02701a1f1809ae9c0dfae5"
+        ],
+        "validators": [],
+        "staking_validators": [],
+        "ibc_receivers": []
+      }
+    },
+    "tx": "0xe401e62b5f91968ff1a218db2121ac9b2f0799c20737812a511c640c6090e7c8"
+  }
+}

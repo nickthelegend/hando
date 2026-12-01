@@ -45,6 +45,8 @@ import {
 const network = process.argv[2] ?? "local";
 assert(["local", "diana"].includes(network));
 const local = network === "local";
+const stress = process.argv.includes("--stress");
+assert(!stress || (local && process.argv.includes("--isolated")));
 const relayer =
   process.env.BB_RELAYER ?? "http://127.0.0.1:" + (local ? 8701 : 8820);
 const nodeUrls = [0, 1, 2].map(
@@ -79,7 +81,7 @@ async function stack() {
     const keys = accountKeys("local");
     const keyDir = path.join(ROOT, ".data/local/keys");
     for (let i = 0; i < 3; i++)
-      fs.accessSync(path.join(keyDir, "node" + i, "shares.json"));
+      fs.accessSync(path.join(keyDir, "node" + i, "shares.sealed"));
     scratch = fs.mkdtempSync(path.resolve(".bb-state-"));
     fs.symlinkSync(keyDir, path.join(scratch, "keys"));
     services.push(await startDevchain({ port: 8645 }));
@@ -113,7 +115,8 @@ async function main() {
   execFileSync("forge", ["build", "--offline", "--skip", "test"], {
     stdio: "inherit",
   });
-  const contract = json("out/BlindBuyer.sol/BlindBuyer.json");
+  const name = stress ? "JudgeDesk" : "BlindBuyer";
+  const contract = json("out/"+name+".sol/"+name+".json");
   const dep = await stack();
   const st = await (await fetch(relayer + "/status")).json();
   assert.equal(st.network, network);
@@ -250,12 +253,12 @@ async function main() {
   );
   const address = deployed.contractAddress;
   const runId = await once("runId", async () => randomUUID());
-  log = ledger(network === "diana" ? "Diana testnet" : "Fhish devchain", runId);
+  if (!stress) log = ledger(network === "diana" ? "Diana testnet" : "Fhish devchain", runId);
   if (!local)
     await once("ownerWindow", () =>
       openWindow(diana.owner, owner.account.address, [address, cash], 2, 480),
     );
-  log.data.deployment = {
+  if (!stress) log.data.deployment = {
     network,
     chainId: dep.chainId,
     address,
@@ -263,7 +266,7 @@ async function main() {
     cash,
     settlement: dep.settlement,
   };
-  log.save();
+  log?.save();
   const base = { address, abi: contract.abi };
   const networkKey = await fetchPublicKey(relayer);
   async function seal(label, ty, value) {
@@ -287,7 +290,7 @@ async function main() {
   const policyFile = local
     ? process.env.BB_POLICY_FILE
     : diana.owner.policyFile;
-  const policy = policyFile
+  const policy = stress ? {ceiling:randomInt(100000000,999999999),members:[true,true,false]} : policyFile
     ? json(policyFile)
     : {
         ceiling: randomInt(34, 48),
@@ -336,6 +339,10 @@ async function main() {
       value: funding,
     }),
   );
+  if (stress) {
+    const {stressCheckout} = await import("../stress/settle.mjs");
+    return stressCheckout({pub,agent,base,buyerKey,sellerKeys,payees,ceiling,mined,relayer,dep});
+  }
   const pick = await once("selected", () =>
     negotiate(log, buyerKey, sellerKeys),
   );
