@@ -9,6 +9,8 @@ const ownerDir = "dist/local-owner";
 let ownerBuild, deskBuild;
 const files = new Map([
   ["/", ["web/index.html", "text/html"]],
+  ...["native-validator.json", "diana-key-fingerprints.json", "verify-16-units.txt", "verify-48-units.txt"].map(file =>
+    ["/proof/" + file, ["docs/proof/" + file, file.endsWith(".json") ? "application/json" : "text/plain"]]),
   ["/listing.mjs", ["web/listing.mjs", "text/javascript"]],
   ...["hero.webp", "seal.webp", "tag.webp", "wordmark.webp", "mark.webp"].map((n) => ["/" + n, ["web/assets/" + n, "image/webp"]]),
   ["/favicon.png", ["web/assets/favicon.png", "image/png"]],

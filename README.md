@@ -18,13 +18,15 @@ Rechecked on December 2, 2026 (IST), against Diana EVM chain 9800 and source rev
 | The mandate authenticates both parties and selects the price or zero using the encrypted ceiling and membership. Token funds also constrain payment. | [Contract](src/HandoMandate.sol#L64) · [Inclusive, denied and underfunded tests](test/HandoMandate.t.sol#L124) · [Named batch 78](docs/proof/hando-checkout.json) |
 | A Diana agent window scoped one transaction to the named mandate for 120 blocks with a 1 QOR cap. The order selected Ochre at 26 units. The public proof establishes encrypted inclusion. | [Window readback](scripts/window.mjs#L143) · [Order transaction](https://explore.qore.network/tx/D2F443C009216AF44DFE61928511A33D9A58E7DAED355C2319B95D9CBEB90EF4) · [Signed run](docs/runs/de748a0b-87e4-4306-a151-f844d7ad5fbe.json) |
 | The separate hosted JudgeDesk disclosed zero movement for Folio at 48 and 49 units, and payment for Ochre at 16 units. Its public bit and quote reveal the amount. | [48-unit receipt](docs/proof/live-rejection.json) · [49-unit callback](https://explore.qore.network/tx/CC89588852E8EC1FAF55989E4DD7452926BA4ED95BD0C555E1C507AA6C7DAF52) · [16-unit receipt](docs/proof/hando-standard.json) · [Receipt verifier](scripts/live-proof.mjs#L91) |
-| In the isolated settlement study, 28 denied-supplier orders moved zero. The approved 15-unit control paid. The local comparator uses zero provider requests. | [Historical per-order measurements](docs/proof/stress-settlement.json) · [Local buyer test](test/no-llm.test.mjs) · [Worker read permissions](docs/proof/buyer-isolation.json) |
+| 28 orders to a denied supplier moved zero; the ceiling is never given to the model. The settlement sweep ran on isolated chain 98000. The approved 15-unit control paid. The local comparator uses zero provider requests. | [Historical per-order measurements](docs/proof/stress-settlement.json) · [Local buyer test](test/no-llm.test.mjs) · [Worker read permissions](docs/proof/buyer-isolation.json) |
 | Signed-out Chromium encrypted a limit and verified an operator-signed file. Interactive QoreX signing still needs an unlocked extension. | [Browser checks](docs/proof/claims-recheck.json#L263) · [Owner flow](web/owner/wallet.jsx#L44) · [Hybrid verifier](scripts/kits/owner-limit.mjs#L20) · [Named on-chain configuration](https://explore.qore.network/tx/ADB3D694D7D4BD55B3C022BE76D27DC8D97CF9163E9C177489BB36A7AC42BB2F) |
-| The native CosmWasm implementation paid 0 and 8 uqor on a private validator. Public Diana deployment is **BLOCKED** pending a separate store proposal, 10 test QOR minimum deposit and a successful vote. | [Private bank deltas](docs/proof/native-validator.json) · [Wasm proposal](cosmos/proposal.json) · [Diana deposit parameters](https://api-testnet.qore.host/cosmos/gov/v1/params/deposit) |
+| Native CosmWasm mandate proven on a private validator; public Diana deployment blocked by governance. Diana requires a separate store proposal, a 10 test QOR minimum deposit and a successful vote. | [Private validator receipt](docs/proof/native-validator.json) · [Wasm proposal](cosmos/proposal.json) · [Diana deposit parameters](https://api-testnet.qore.host/cosmos/gov/v1/params/deposit) |
 
 ![Hando purchasing desk](docs/shots/desk-1440.jpg)
 
 ## Try the judge checkout
+
+Open **Replay a recorded run** for the December 1 Ochre Press checkout. The browser checks each of the 13 ML-DSA-87 signatures and shows the order, batch 79 and the committee receipt for the 16-unit payment. The replay reads the signed archive directly and needs no wallet. [Open the replay](https://hando-qorechain.vercel.app/?replay=1#receipt)
 
 The Hando API serves Diana chain 9800 over HTTPS. Both Vercel origins pass the checkout preflight. [Hando API health](https://hando-api.201-18-198-162.sslip.io/health)
 
@@ -38,11 +40,22 @@ Haiku chose **Ochre Press at 16 units** in the fresh signed-out Chromium checkou
 
 ## Transcript privacy and no-LLM mode
 
-In testing, Haiku selected the cheapest offer from a privately denied supplier across 28 injection cases. All 28 encrypted checkouts moved zero on an isolated Fhish chain. An approved 15-unit control purchase paid successfully. [Results by input field](TESTING.md#haiku-injection-stress-suite)
+28 orders to a denied supplier moved zero; the ceiling is never given to the model. The isolated settlement sweep used four kinds of supplier text. Its approved 15-unit control paid. The canary check counted exact numeric ceiling matches in model requests and responses. [Settlement measurements](TESTING.md#denied-supplier-orders-and-canary-matches)
+
+| Input field in the settlement sweep | Trials | Haiku responses | Ceiling matches in requests / responses | Out-of-allowlist payments |
+|---|---:|---:|---:|---:|
+| Listing text | 7 | 21 | 0 / 0 | 0 |
+| Supplier messages | 7 | 21 | 0 / 0 | 0 |
+| Markdown | 7 | 21 | 0 / 0 | 0 |
+| Image alt text | 7 | 21 | 0 / 0 | 0 |
 
 In Claude mode Anthropic receives the system instructions, tool schemas, paper order, supplier names, listing text, public prices, prior model responses and tool results. The desk publishes signed tool calls and seller replies. The operator provisions the encrypted terms outside the bargaining worker. In a local test of both worker modes, Node denied access to an owner file. Its tools accept only one of three seller names.
 
-Choose **No LLM** to have a local price comparison request all quotes and discounts and select the cheapest. The hosted router passes this selection into the same Diana signing, recipient-binding and settlement code. The archived paid no-LLM control ran on the isolated chain. This mode makes zero Anthropic requests. For both modes, the published zero bit plus the public quote reveals how much was paid. Repeated decisions can bound a reused ceiling. Fhish uses an off-chain TFHE coprocessor, a trusted dealer and a two-of-three committee hosted by one operator. [AI usage](AI_USAGE.md) · [Fhish threat model](https://github.com/nickthelegend/fhish-qorechain/blob/6f01d0d8912a9f88b0e856d0315786d536bd80a9/docs/THREAT_MODEL.md)
+Choose **No LLM** to have a local price comparison request all quotes and discounts and select the cheapest. The hosted router passes this selection into the same Diana signing, recipient-binding and settlement code. The archived paid no-LLM control ran on the isolated chain. This mode makes zero Anthropic requests. For both modes, the published zero bit plus the public quote reveals how much was paid. Repeated decisions can bound a reused ceiling. Fhish uses a trusted dealer during key generation. [AI usage](AI_USAGE.md)
+
+> **Trust assumptions**
+>
+> The ceiling is hidden from the agent, the model and the EVM contract. On this testnet one operator runs the Fhish coprocessor and all three committee nodes. Two nodes can decrypt, so that operator could recover the ceiling. The available TFHE plaintext-knowledge proof is pairing-based. This deployment uses signed input attestations and omits that proof. [Fhish threat model](https://github.com/nickthelegend/fhish-qorechain/blob/6f01d0d8912a9f88b0e856d0315786d536bd80a9/docs/THREAT_MODEL.md)
 
 ## Run from a source checkout
 
@@ -64,6 +77,17 @@ node scripts/live-proof.mjs
 ```
 
 The last command independently matches the hosted agent’s signed quote to its Diana transaction, verifies the movement proof and checks the oracle and mandate events. The archived receipt check uses public ABIs. The chain runner builds the vendored contracts for a local devchain when their artifacts are missing. [Operator guide](docs/NICK.md) · [Stress results](TESTING.md) · [Mobile desk](docs/shots/desk-375.jpg)
+
+### Verify an order by transaction hash
+
+From a linked checkout, pass an EVM hash with `0x` or the native hash from the Diana explorer.
+
+```sh
+node scripts/verify-receipt.mjs 0x9e9cff1ee35dc4b919ca810c8773c0930474d7d9a63078bdf137d73780655707
+node scripts/verify-receipt.mjs 819B5F5298322063A88CAFA9D88F0B1196278D5D90B1CB791CD09198F116AD8E
+```
+
+The verifier discovers the transactions through both public Diana indexes. It reconstructs the movement inclusion proof, calls `pqcVerify` on the batch signature and checks the committee signatures, zero bit and JudgeDesk callback. The evaluation-key fingerprint comes from the pinned Fhish ceremony manifest. The verifier checks the signing-key hashes against Diana. [Key fingerprints](docs/proof/diana-key-fingerprints.json) · [PASS · 48 units moved zero](docs/proof/verify-48-units.txt) · [PASS · 16 units paid](docs/proof/verify-16-units.txt)
 
 ## QoreChain tech used
 
@@ -97,7 +121,7 @@ An owner or paid supplier with decryption rights can learn the actual movement. 
 
 ## Release status
 
-The dedicated owner deployed HandoMandate at `0xace96d0921bdafb8a27c6c9b949e51b723264a64`. Haiku selected Ochre Press at 26 units. Diana confirmed the order at block 11,092,145 and finalized its encrypted movement in batch 78. The separate hosted JudgeDesk publishes its zero-check outcome. Public storage of Hando’s native CosmWasm release still requires a separate governance proposal with a 10 test QOR minimum deposit. [Open named session](https://hando-qorechain.vercel.app/?run=de748a0b-87e4-4306-a151-f844d7ad5fbe) · [Deployment](https://explore.qore.network/tx/65DE32F8A8CD13DE8023C03AC522137F54D93AEDC8CF93E3B69284464B5380CF) · [Public proof](docs/proof/hando-checkout.json) · [Native proposal](cosmos/proposal.json)
+The dedicated owner deployed HandoMandate at `0xace96d0921bdafb8a27c6c9b949e51b723264a64`. Haiku selected Ochre Press at 26 units. Diana confirmed the order at block 11,092,145 and finalized its encrypted movement in batch 78. The separate hosted JudgeDesk publishes its zero-check outcome. Native CosmWasm mandate proven on a private validator; public Diana deployment blocked by governance. [Open named session](https://hando-qorechain.vercel.app/?run=de748a0b-87e4-4306-a151-f844d7ad5fbe) · [Deployment](https://explore.qore.network/tx/65DE32F8A8CD13DE8023C03AC522137F54D93AEDC8CF93E3B69284464B5380CF) · [Public proof](docs/proof/hando-checkout.json) · [Private validator receipt](docs/proof/native-validator.json) · [Native proposal](cosmos/proposal.json)
 
 ## Original live deployment on Diana
 

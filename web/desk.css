@@ -192,3 +192,8 @@ footer b { color: var(--ink); font-weight: 800; }
 
 .checkout-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 .owner-link { color: var(--night-ink); border-color: var(--night-muted); }
+
+.grid + .panel { margin-top: 14px; }
+#test-receipts table { width: 100%; max-width: 60ch; margin-bottom: 14px; border-collapse: collapse; font-size: 13px; }
+#test-receipts caption { text-align: left; font-weight: 700; }
+#test-receipts th, #test-receipts td { text-align: left; padding: 5px 3px; border-bottom: 1px solid var(--line); }

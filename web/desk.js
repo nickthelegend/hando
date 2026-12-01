@@ -225,6 +225,16 @@ function paint(run, message = "") {
   a.target = "_blank";
   a.rel = "noopener";
   details.append(a);
+  if (recorded) {
+    for (const [file, label] of [
+      ["verify-16-units.txt", "Read the batch signature verification"],
+      ["diana-key-fingerprints.json", "Inspect the published key fingerprints"],
+    ]) {
+      const link = make("a", label + " ↗");
+      Object.assign(link, {href: "/proof/" + file, target: "_blank", rel: "noopener"});
+      details.append(link);
+    }
+  }
   if (archives.get(run.id)?.proof) {
     const proof = make("a", "Open settlement proof ↗");
     Object.assign(proof, { href: archives.get(run.id).proof, target: "_blank", rel: "noopener" });

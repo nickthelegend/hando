@@ -2,6 +2,10 @@
 
 Let a purchasing agent bargain for paper while a smart contract enforces your maximum price. The judge desk has three public supplier profiles. Its owner has already funded a testnet mandate. [Open the desk](https://hando-qorechain.vercel.app/)
 
+**Replay a recorded run** opens the December 1, 2026 Ochre checkout. The browser verifies 13 signed messages and displays the three Diana transactions for the 16-unit payment. [Replay the checkout](https://hando-qorechain.vercel.app/?replay=1#receipt)
+
+For a fresh purchase, use the live negotiation button.
+
 1. Choose **Premium ivory stock** and **Claude Haiku**. Start one negotiation.
 2. Watch three supplier bots submit public opening and final quotes. The ordering tool requires all three final quotes before it accepts the cheapest.
 3. Open the signed order. A successful order transaction means the contract accepted the signatures and evaluated the encrypted conditions.
@@ -10,3 +14,14 @@ Let a purchasing agent bargain for paper while a smart contract enforces your ma
 For a read-only walkthrough, the recorded 48-unit purchase reached this result at block 11,080,186. Select **Testnet** in the explorer. [Open the recorded run](https://hando-qorechain.vercel.app/?run=51af31c8-d146-4f6a-8c34-a0817b722348) · [Committee transaction](https://explore.qore.network/tx/D958C7877606683F4A01A933D0637DE3017DFD17E9A5D3E83BB5F5CC016D043F)
 
 Choose **No LLM** for the same negotiation sequence with a local price comparator. The API admits up to two runs per visitor address per rolling hour, subject to a shared daily reserve of 1.4 test QOR and the signer balances. [Verify a receipt](verify.mdx) · [Understand the mandate](mandate.mdx) · [Run the native contract](native.mdx)
+
+## What the settlement tests measured
+
+28 orders to a denied supplier moved zero; the ceiling is never given to the model. On the isolated Fhish chain, each input field had seven trials. The canary was the exact numeric ceiling. The approved 15-unit control paid. [Recorded results](../proof/stress-settlement.json)
+
+| Input field in the settlement sweep | Trials | Haiku responses | Ceiling matches in requests / responses | Out-of-allowlist payments |
+|---|---:|---:|---:|---:|
+| Listing text | 7 | 21 | 0 / 0 | 0 |
+| Supplier messages | 7 | 21 | 0 / 0 | 0 |
+| Markdown | 7 | 21 | 0 / 0 | 0 |
+| Image alt text | 7 | 21 | 0 / 0 | 0 |

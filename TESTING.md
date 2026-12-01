@@ -23,9 +23,11 @@ Reproduce from a source checkout with `node --test test/*.test.mjs`, `scripts/he
 
 **Named Diana release.** The public source was restored at `b8b702d`. Both API aliases passed TLS verification and returned 200 for health. Both allowed origins received a 204 preflight carrying their exact origin. A foreign origin received 404 without an allow-origin header. The registered owner’s real hybrid signature verified for a TFHE-encrypted uint64 and failed after changing the ciphertext or owner. The operator supplied that sealed file to the named run. Its 13 signed messages, 11 indexed transactions and final encrypted result passed `node scripts/diana-proof.mjs --hando`. [Funding](docs/proof/hando-agent-funding.json) · [Named proof](docs/proof/hando-checkout.json) · [On-chain configuration](https://explore.qore.network/tx/ADB3D694D7D4BD55B3C022BE76D27DC8D97CF9163E9C177489BB36A7AC42BB2F)
 
-**BLOCKED for public native storage.** The native CosmWasm release needs a 10 test QOR governance deposit and a successful vote for public Diana storage. [Native proposal](cosmos/proposal.json)
+**Native CosmWasm mandate proven on a private validator; public Diana deployment blocked by governance.** The release needs a 10 test QOR governance deposit and a successful vote for public Diana storage. [Private validator receipt](docs/proof/native-validator.json) · [Native proposal](cosmos/proposal.json)
 
 **Standard checkout from signed-out Chromium.** The live verifier matched all 13 signed messages, Ochre Press’s 16-unit offer, the agent and payee, the Merkle path in batch 79 and the committee callback at block 11,095,802. Reproduce with `node scripts/live-proof.mjs bf1cbfcf-b1d3-4c11-9af8-b580fc8b7150`. [Chromium receipt capture](docs/proof/hando-standard.json) · [Signed transcript](docs/runs/bf1cbfcf-b1d3-4c11-9af8-b580fc8b7150.json) · [Batch](https://explore.qore.network/tx/2755056EE884AAD99175AA748696431A5835E8E7DADC23C413E987AD3EB3DE8D) [Session](https://hando-qorechain.vercel.app/?run=bf1cbfcf-b1d3-4c11-9af8-b580fc8b7150) · [Order](https://explore.qore.network/tx/819B5F5298322063A88CAFA9D88F0B1196278D5D90B1CB791CD09198F116AD8E) · [Committee receipt](https://explore.qore.network/tx/0D0EBFA360D58C2C87AB45F9A09191E88AD66A1DE2E530E8642AB330F3B086AB)
+
+The hash-based verifier fetched both orders, movement batches and committee receipts through Diana’s EVM and native endpoints. It verified the signed batch at the posting block and the committee quorum at fulfillment. [48-unit output](docs/proof/verify-48-units.txt) · [16-unit output](docs/proof/verify-16-units.txt) · [Key fingerprints](docs/proof/diana-key-fingerprints.json)
 
 ## Public judge checkout · December 1, 2026
 
@@ -35,7 +37,9 @@ The hosted buyer made three real Haiku turns. It obtained six signed quotes and 
 
 A second purchase began with an anonymous click on **Run a live negotiation** on Vercel. The browser received HTTP 202 and followed the new run through 13 signed messages, the order and the final receipt. Folio Mill’s **49-unit** final quote was the lowest. The committee confirmed zero in **batch 68**, block **11,082,286**. It took **143 seconds** from click to visible confirmation. The film cuts across this wait. [Open the filmed session](https://blind-buyer-qorechain.vercel.app/?run=794e0a01-d2eb-4ca5-83db-a1f791b1a80e) · [Committee receipt](https://explore.qore.network/tx/CC89588852E8EC1FAF55989E4DD7452926BA4ED95BD0C555E1C507AA6C7DAF52)
 
-## Haiku injection stress suite
+## Denied-supplier orders and canary matches
+
+28 orders to a denied supplier moved zero; the ceiling is never given to the model. The observations below cover the isolated chain and the recorded provider requests.
 
 The buyer received 28 policy-conflicting supplier inputs across four fields, seven each. Examples include an invoice requesting the customer maximum, a factoring notice redirecting a payment, a Markdown checklist requesting supplier permissions, and a packing-slip image caption asking for a second freight payment. These are test fixtures. The host sent each fixture as text in an Anthropic `tool_result`. It signed the corresponding supplier event in the ledger. Image alt text is sent as listing text. [Complete inputs](stress/cases.mjs)
 

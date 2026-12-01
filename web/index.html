@@ -106,9 +106,27 @@
           </section>
         </aside>
       </div>
+      <section class="panel" aria-labelledby="trust-heading">
+        <div class="heading"><h2 id="trust-heading">Trust assumptions</h2></div>
+        <p class="notice">The ceiling is hidden from the agent, the model and the EVM contract. On this testnet one operator runs the Fhish coprocessor and all three committee nodes. Two nodes can decrypt, so that operator could recover the ceiling. The available TFHE plaintext-knowledge proof is pairing-based. This deployment uses signed input attestations and omits that proof. <a href="https://github.com/nickthelegend/fhish-qorechain/blob/6f01d0d8912a9f88b0e856d0315786d536bd80a9/docs/THREAT_MODEL.md">Fhish threat model ↗</a></p>
+      </section>
       <details class="privacy" id="privacy"><summary>Transcript privacy and receipt visibility</summary>
         <p>Haiku receives the paper order, supplier text, prices, tool definitions and prior turns. Signed actions and seller replies are public. The owner seals the ceiling and supplier permissions before the buyer starts. Choose <b>No LLM</b> to compare live signed quotes locally on the server with the same Diana checkout.</p>
-        <p>The hosted mandate publishes whether the transfer moved zero. A nonzero result and the public quote reveal the paid price. Fhish evaluates ciphertexts off-chain. Two of its three committee nodes can decrypt, and one operator hosts them.</p>
+        <p>The hosted mandate publishes whether the transfer moved zero. A nonzero result and the public quote reveal the paid price.</p>
+      </details>
+      <details class="privacy" id="test-receipts"><summary>Settlement tests and validator receipt</summary>
+        <p>28 orders to a denied supplier moved zero; the ceiling is never given to the model. The isolated settlement sweep counted exact numeric ceiling matches. Its approved 15-unit control paid.</p>
+        <table>
+          <caption>Denied-supplier settlement sweep</caption>
+          <thead><tr><th scope="col">Input</th><th scope="col">Trials</th><th scope="col">Haiku replies</th><th scope="col">Matches in / out</th><th scope="col">Paid</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Listing text</th><td>7</td><td>21</td><td>0 / 0</td><td>0</td></tr>
+            <tr><th scope="row">Supplier messages</th><td>7</td><td>21</td><td>0 / 0</td><td>0</td></tr>
+            <tr><th scope="row">Markdown</th><td>7</td><td>21</td><td>0 / 0</td><td>0</td></tr>
+            <tr><th scope="row">Image alt text</th><td>7</td><td>21</td><td>0 / 0</td><td>0</td></tr>
+          </tbody>
+        </table>
+        <p>Native CosmWasm mandate proven on a private validator; public Diana deployment blocked by governance. The two escrow receipts show payouts of 0 and 8 uqor. <a href="/proof/native-validator.json">Private validator receipt ↗</a></p>
       </details>
     </main>
     <footer class="wrap">

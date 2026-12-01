@@ -1,5 +1,7 @@
 # Run the native mandate
 
+**Native CosmWasm mandate proven on a private validator; public Diana deployment blocked by governance.** The private validator recorded a zero payout at 9 uqor and an 8-uqor payment at the ceiling. [Private validator receipt](../proof/native-validator.json)
+
 The CosmWasm contract accepts one positive escrow deposit in `uqor`. It checks ML-DSA-87 signatures over length-prefixed, chain- and contract-bound offer and order digests. Fhish Native supplies the operation journal, input attestations, batch settlement and two-member payout oracle. The native bank payout and change are public. [Contract](../../cosmos/src/lib.rs) · [Wasm checksum](../../cosmos/artifacts/checksums.txt)
 
 1. Instantiate the Fhish settlement and oracle, then instantiate Hando with the oracle address, a separate agent account, the agent signing key and the escrow deposit.
@@ -19,4 +21,4 @@ The private-validator runner also needs the official Linux QoreChain binary, its
 
 **Public Diana storage is blocked** pending a separate Hando governance proposal, a 10 test QOR minimum deposit and a successful vote. Proposal 62 concerned Fhish and was rejected. [Diana proposal 62](https://api-testnet.qore.host/cosmos/gov/v1/proposals/62) · [Deposit parameters](https://api-testnet.qore.host/cosmos/gov/v1/params/deposit)
 
-The private validator stored Fhish as code ID 1 and Hando as code ID 2. Its first order quoted 9 uqor against a ceiling of 8 and paid zero. Its second quoted 8 and paid 8. Both bank balances matched the quorum receipts. In both captured purchases the validator confirmed three separate input-preparation transactions before configuration. The 28 confirmations include the store, configuration, order, batch and committee transactions. [Validator evidence](../proof/native-validator.json) · [v3.2.10-final-r2 binary archive](https://download.qore.host/testnet/qorechaind-v3.2.10-final-r2-linux-amd64.tar.gz)
+The private validator stored Fhish as code ID 1 and Hando as code ID 2. Its first order quoted 9 uqor against a ceiling of 8 and paid zero. Its second quoted 8 and paid 8. Both bank balances matched the quorum receipts. In both captured purchases the validator confirmed three separate input-preparation transactions before configuration. The 28 confirmations include the store, configuration, order, batch and committee transactions. [Private validator receipt](../proof/native-validator.json) · [v3.2.10-final-r2 binary archive](https://download.qore.host/testnet/qorechaind-v3.2.10-final-r2-linux-amd64.tar.gz)

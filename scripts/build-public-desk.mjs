@@ -28,6 +28,9 @@ const { verifyRecording } = await import("../web/replay.mjs");
 const bytes = await readFile("docs/" + recording);
 assert.deepEqual(verifyRecording(bytes).receipt, standard.receipt);
 await copyFile("docs/" + recording, output + "/" + recording);
+await mkdir(output + "/proof", { recursive: true });
+for (const file of ["native-validator.json", "diana-key-fingerprints.json", "verify-16-units.txt", "verify-48-units.txt"])
+  await copyFile("docs/proof/" + file, output + "/proof/" + file);
 const { buildOwner, deskScript } = await import("../web/owner/build.mjs");
 await writeFile(output + "/desk.js", await deskScript());
 await copyFile("web/desk.css", output + "/desk.css");

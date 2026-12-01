@@ -6,10 +6,13 @@ The audit used Node 26.5.0, pnpm 10.29.2 and a checkout containing the Hando sou
 git submodule update --init --recursive
 pnpm --dir vendor/fhish install --frozen-lockfile
 npm run link
-node scripts/live-proof.mjs
+node scripts/verify-receipt.mjs 0x9e9cff1ee35dc4b919ca810c8773c0930474d7d9a63078bdf137d73780655707
+node scripts/verify-receipt.mjs 819B5F5298322063A88CAFA9D88F0B1196278D5D90B1CB791CD09198F116AD8E
 ```
 
-The recorded purchase selected Folio Mill at 48 units. The verifier checks all 13 messages, binds their keys to the mandate, decodes the submitted quote and compares its recipient, price and terms. It then checks the encrypted movement against the batch and matches the public zero bit to the same quote and oracle request. The first run’s bit was true. The 16-unit standard run’s bit was false. [Standard proof](../proof/hando-standard.json) [Verifier source](../../scripts/live-proof.mjs) · [Signed transcript](../runs/51af31c8-d146-4f6a-8c34-a0817b722348.json)
+The commands take a hosted JudgeDesk order hash. They discover the order, movement batch and committee receipt using the public EVM RPC and native REST index. Each checks the ML-DSA-87 batch signature with a block-pinned `pqcVerify` call, the Merkle inclusion of the movement and the committee signatures over the zero check. A failed check exits with status 1. The ceremony manifest identifies the off-chain evaluation key. The batch authenticates the submitted results. [48-unit result](../proof/verify-48-units.txt) · [16-unit result](../proof/verify-16-units.txt) · [Key fingerprints](../proof/diana-key-fingerprints.json)
+
+To also check the archived conversation for Folio Mill at 48 units, run `node scripts/live-proof.mjs`. That verifier checks all 13 messages, binds their keys to the mandate, decodes the submitted quote and compares its recipient, price and terms. It then checks the encrypted movement against the batch and matches the public zero bit to the same quote and oracle request. The first run’s bit was true. The 16-unit standard run’s bit was false. [Standard proof](../proof/hando-standard.json) [Verifier source](../../scripts/live-proof.mjs) · [Signed transcript](../runs/51af31c8-d146-4f6a-8c34-a0817b722348.json)
 
 | Evidence | What you can read |
 | --- | --- |
@@ -17,6 +20,6 @@ The recorded purchase selected Folio Mill at 48 units. The verifier checks all 1
 | Batch 61 | Commitment to the ciphertext digest. An inclusion path ties this movement to that batch. [Batch transaction](https://explore.qore.network/tx/3EE989AC0623C0F2781FF8D5535CC66872401F7501F8277FA2F9DD73E0AD4870) |
 | Committee and callback | Two distinct signers confirmed that zero moved. The public outcome alone cannot distinguish a price violation, ineligible recipient or insufficient balance. [Oracle receipt](https://explore.qore.network/tx/D958C7877606683F4A01A933D0637DE3017DFD17E9A5D3E83BB5F5CC016D043F) |
 
-Pass a session UUID to verify another completed hosted run. The filmed run `794e0a01-d2eb-4ca5-83db-a1f791b1a80e` settled a 49-unit order to zero at block 11,082,286.
+Pass a session UUID to `scripts/live-proof.mjs` to verify another completed hosted run. The filmed run `794e0a01-d2eb-4ca5-83db-a1f791b1a80e` settled a 49-unit order to zero at block 11,082,286.
 
 For the block-by-block privacy scan, run `node scripts/privacy/audit.mjs`. For local process permissions, run `node scripts/privacy/process.mjs`. Both print JSON. [Audit method](../PRIVACY.md) · [Measurements](../../TESTING.md)
