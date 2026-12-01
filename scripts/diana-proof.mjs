@@ -3,7 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import assert from "node:assert/strict";
 import { keccak256, parseAbi, parseEventLogs } from "viem";
-import { abi, clients, loadDeployment } from "@fhish/node/src/lib.mjs";
+import { clients, loadDeployment } from "@fhish/node/src/lib.mjs";
 import { verifyMessages } from "./verify.mjs";
 import { listingIncident } from "../web/listing.mjs";
 const hando = process.argv.includes("--hando");
@@ -54,7 +54,14 @@ const windows = capture
       ]),
     )
   : saved.windows;
-const settlement = { address: dep.settlement, abi: abi("FhishSettlement") };
+const settlement = { address: dep.settlement, abi: parseAbi([
+  "event BatchPosted(uint256 indexed batchId,uint64 fromSeq,uint64 toSeq,bytes32 opsAcc,bytes32 resultsRoot,uint64 finalAt)",
+  "function batches(uint256) view returns(uint64,uint64,bytes32,bytes32,uint64,uint64,uint8)",
+  "function verifyResult(uint256,uint64,bytes32,bytes32,bytes32[]) view returns(bool)",
+]) };
+const executorEvents = parseAbi([
+  "event FheOp(uint64 indexed seq,uint8 op,bytes32 a,bytes32 b,bytes32 c,bytes32 indexed result,address indexed caller,bytes32 acc)",
+]);
 const transactions = {};
 const hashes = capture
   ? {
@@ -82,7 +89,7 @@ const configReceipt = await pub.getTransactionReceipt({
 const tokenReceipt = await pub.getTransactionReceipt({ hash: hashes.wrap });
 const sequences = [configReceipt, tokenReceipt].flatMap((r) =>
   parseEventLogs({
-    abi: abi("FhishExecutor"),
+    abi: executorEvents,
     eventName: "FheOp",
     logs: r.logs.filter(
       (l) => l.address.toLowerCase() === dep.executor.toLowerCase(),
