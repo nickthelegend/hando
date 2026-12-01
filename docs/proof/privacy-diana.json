@@ -1,0 +1,172 @@
+{
+  "chainId": 9800,
+  "mandate": "0xccac3542639f71ebc252a87ce1db06c9cf9ed0e4",
+  "firstBlock": 11079718,
+  "lastBlock": 11080186,
+  "lastBlockHash": "0xfba851eec9ba9dd625762c1e8bc34a658c4818f0c68bcc94753cd75d608a8893",
+  "blocksInspected": 469,
+  "surfaces": {
+    "transactions": {
+      "records": 103,
+      "possibleCeiling": 54,
+      "membershipSequence": 5
+    },
+    "receipts": {
+      "records": 103,
+      "possibleCeiling": 76,
+      "membershipSequence": 6
+    },
+    "transactionInputs": {
+      "records": 103,
+      "possibleCeiling": 34,
+      "membershipSequence": 5
+    },
+    "receiptBlooms": {
+      "records": 103,
+      "possibleCeiling": 70,
+      "membershipSequence": 1
+    },
+    "eventTopicsAndData": {
+      "records": 205,
+      "possibleCeiling": 31,
+      "membershipSequence": 8
+    },
+    "mandateStorageWords": {
+      "records": 15,
+      "possibleCeiling": 0,
+      "membershipSequence": 0
+    },
+    "publicSignedEvents": {
+      "records": 13,
+      "possibleCeiling": 0,
+      "membershipSequence": 0
+    },
+    "nativeAnchorTransactions": {
+      "records": 3,
+      "possibleCeiling": 3,
+      "membershipSequence": 0
+    }
+  },
+  "associatedTransactions": [
+    "0x47e823f447dc1688b53738c80d65b085f88e90582105c6a5b91eca2ec8f31407",
+    "0x5c057afa041a9558beb37e78b0d7c59a5afaae52a68c0aeb15f999380803ff89",
+    "0x399ec9e177cd20f9c1be8939caebd5e4632158062737b61aa75722f3a76e4768",
+    "0x9e9cff1ee35dc4b919ca810c8773c0930474d7d9a63078bdf137d73780655707",
+    "0x0ece851adfa4e8993c684669be4a1677f574499fa3673f314f6b64e504242728",
+    "0xe401e62b5f91968ff1a218db2121ac9b2f0799c20737812a511c640c6090e7c8"
+  ],
+  "mandateLogs": 3,
+  "slots": [
+    {
+      "label": "mapping root 0",
+      "slot": "0x0000000000000000000000000000000000000000000000000000000000000000",
+      "word": "0x0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "label": "mapping root 1",
+      "slot": "0x0000000000000000000000000000000000000000000000000000000000000001",
+      "word": "0x0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "label": "mapping root 4",
+      "slot": "0x0000000000000000000000000000000000000000000000000000000000000004",
+      "word": "0x0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "label": "mapping root 5",
+      "slot": "0x0000000000000000000000000000000000000000000000000000000000000005",
+      "word": "0x0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    {
+      "label": "ceiling handle",
+      "slot": "0x0000000000000000000000000000000000000000000000000000000000000002",
+      "word": "0xe4b473503b8ec5b91338e04c136d6c6824d731ff2fc3b82cadf67a94381e0501"
+    },
+    {
+      "label": "consumed flag",
+      "slot": "0x0000000000000000000000000000000000000000000000000000000000000003",
+      "word": "0x0000000000000000000000000000000000000000000000000000000000000001"
+    },
+    {
+      "label": "FHE executor",
+      "slot": "0xba579a85b77333168b91bb6bc4793f1aa5c8b21227cfee096c69bb8605df6500",
+      "word": "0x000000000000000000000000837f8277c539211ab45316381c61dc2f372a4b76"
+    },
+    {
+      "label": "supplier signing key hash",
+      "slot": "0x1c044ca8b37c3e79f580432f7a9573707af362832c5690976877c968023122fa",
+      "word": "0x8d397b5a7703d7c9a0eaaa3086cc4012f57ca5b145feb7186bf680c4fd7f6993"
+    },
+    {
+      "label": "membership handle",
+      "slot": "0xd9b55ce9245c3357c6bcf5500cc51a4a7c883d5b69d9752fbbe6f79c756c132a",
+      "word": "0x5b68be7ccbf4cb31d80fc5dc69df399518c21abfbb391148c971e3bdeb0f0001"
+    },
+    {
+      "label": "supplier signing key hash",
+      "slot": "0x8ccd433d99bcbb10115a473d26d9883b1b8cc186f24b872ae7c30d54592a436f",
+      "word": "0x70b706ef977490ebf425957058136841db0935d84b21fd7cb64dc458d18417da"
+    },
+    {
+      "label": "membership handle",
+      "slot": "0x1efcf16b27e98d9290f6c18d55714842016e3252baca8cb821299fc4b1c7c1d9",
+      "word": "0x66f0c1ab7a3dafd3eacd2b869b413b5003e4e3e20c1608f9b98f4bbd1cc10001"
+    },
+    {
+      "label": "supplier signing key hash",
+      "slot": "0x3b73573556d4e707d72cc9fd8342efc4ec01b2d980d5e3c1be06a141f8ea27a6",
+      "word": "0x448dc7b7e5ba9dba9414e2a129dc60938164b79642ff8b51afd0b5915ea22289"
+    },
+    {
+      "label": "membership handle",
+      "slot": "0x10204b097cbbcadb372cb99ca7316d51cb75cc5a724896fae6b7f8abf9854a3a",
+      "word": "0xd12974262e1f763e4c3c558427686df16fa5c5c5ca877c9606d2798e2cf90001"
+    },
+    {
+      "label": "used session",
+      "slot": "0xbc0e5e771ae97cf460f9e8b39de3b68712900780e146eb63c3ec46cd9aa20e4d",
+      "word": "0x0000000000000000000000000000000000000000000000000000000000000001"
+    },
+    {
+      "label": "requested quote",
+      "slot": "0x3dfec54401578e5ad10d5cfe74972cfc24c82740aaca9c2d34cbb4be4a761cc5",
+      "word": "0xcb07d0af4582c0dc10d80bd80f419027cc2dfd123e0f43a6c243502dcc9aff15"
+    }
+  ],
+  "nativeAnchors": [
+    "3665CDFFFD12000B264279C329AEA55A60E8020DC873C48C6726473EF56E2326",
+    "F25ADD488BDF7F17B634FF85CF924CABDFD6224EB7223453DBCFE602C4E2518B",
+    "8B6B646DD8105C67B33422D3588FE97F2B71A05973CA25B06CD086C803599F1A"
+  ],
+  "expiredWindow": {
+    "account": "qor1dcf5sl9rt3jhawy6t0jml8s3zl8vuppzfdqtx5",
+    "heightRequested": 11080186,
+    "heightReturned": "11080186",
+    "expiryHeight": 11055888,
+    "live": false,
+    "remainingBlocks": "0"
+  },
+  "policyInputs": [
+    "0xe4b473503b8ec5b91338e04c136d6c6824d731ff2fc3b82cadf67a94381e0501",
+    "0x5b68be7ccbf4cb31d80fc5dc69df399518c21abfbb391148c971e3bdeb0f0001",
+    "0x66f0c1ab7a3dafd3eacd2b869b413b5003e4e3e20c1608f9b98f4bbd1cc10001",
+    "0xd12974262e1f763e4c3c558427686df16fa5c5c5ca877c9606d2798e2cf90001"
+  ],
+  "agentReadGrants": 0,
+  "publicPolicyHandles": 0,
+  "model": {
+    "recordedNegotiations": 56,
+    "distinctResponses": 168,
+    "requestCanaryMatches": 0,
+    "responseCanaryMatches": 0,
+    "hostedSession": "51af31c8-d146-4f6a-8c34-a0817b722348",
+    "publicSignedEvents": 13,
+    "namedPolicyFields": 0
+  },
+  "findings": [
+    "The original hosted provisioner published the demo eligibility vector and ceiling range.",
+    "A public quote and settled zero bit disclose the actual payment.",
+    "The model-only test passes an independent canary. The settlement sweep passes its real test ceiling to its in-process auditor.",
+    "Raw historical provider payloads, process memory, private operator logs and arbitrary mapping preimages cannot be reconstructed from these receipts."
+  ]
+}
