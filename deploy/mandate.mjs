@@ -1,7 +1,6 @@
 // One-time operator setup. Only public deployment data leaves this machine.
 import fs from "node:fs";
 import assert from "node:assert/strict";
-import { randomInt } from "node:crypto";
 import * as wasm from "node-tfhe";
 import { parseAbi } from "viem";
 import { clients, loadDeployment } from "@fhish/node/src/lib.mjs";
@@ -17,6 +16,16 @@ const read = (f) => JSON.parse(fs.readFileSync(f));
 const { owner, payees } = read(
   process.env.BB_DIANA_CONFIG || ".diana/config.json",
 );
+const policy = process.env.HANDO_HOST_POLICY || ".diana/host-policy.json";
+assert(fs.existsSync(policy), "Setup required · provide the owner’s private hosted policy file");
+const { ceiling, members } = read(policy);
+assert(
+  (typeof ceiling === "string" && /^[0-9]+$/.test(ceiling) || Number.isSafeInteger(ceiling)) &&
+    BigInt(ceiling) >= 0n && BigInt(ceiling) < 2n ** 64n,
+  "Hosted policy requires an unsigned 64-bit ceiling",
+);
+assert(Array.isArray(members) && members.length === payees.length &&
+  members.every((bit) => typeof bit === "boolean"), "Hosted policy requires a membership bit per payee");
 const identity = read(".diana/vps-public.json");
 const artifact = read("out/JudgeDesk.sol/JudgeDesk.json");
 const dep = loadDeployment("diana"),
@@ -52,17 +61,6 @@ const address = (await mined(creation)).contractAddress;
 await once("configurationWindow", () =>
   openWindow(owner, account.address, [address, cash], 2, 480),
 );
-const policy = ".diana/host-policy.json";
-if (!fs.existsSync(policy))
-  fs.writeFileSync(
-    policy,
-    JSON.stringify({
-      ceiling: randomInt(26, 41),
-      members: [true, true, false],
-    }),
-    { flag: "wx", mode: 0o600 },
-  );
-const { ceiling, members } = read(policy);
 async function seal(ty, value) {
   return submitInput(relayer, {
     ty,

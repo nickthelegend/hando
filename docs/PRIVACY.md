@@ -1,6 +1,6 @@
 # Hando privacy audit
 
-The hosted buyer can sign an offer without receiving the owner's maximum price. A supplier can still learn whether a sale went through. The judge desk publishes the selected supplier, quoted price and a committee-signed answer to “did zero move?” Together these reveal the amount paid. The original hosted provisioner also published the three demo membership choices and the range it used to choose the maximum. An observer can recover eligibility from that source. [Provisioner](../deploy/mandate.mjs) · [Signed hosted session](runs/51af31c8-d146-4f6a-8c34-a0817b722348.json)
+The hosted buyer can sign an offer without receiving the owner's maximum price. A supplier can still learn whether a sale went through. The judge desk publishes the selected supplier, quoted price and a committee-signed answer to “did zero move?” Together these reveal the amount paid. The original hosted provisioner also published the three demo membership choices and the range it used to choose the maximum. An observer can recover eligibility from local revision `81e3070`. The current provisioner takes those values from a private owner-supplied file. Existing deployments retain the historical disclosure. [Current provisioner](../deploy/mandate.mjs) · [Signed hosted session](runs/51af31c8-d146-4f6a-8c34-a0817b722348.json)
 
 ## What Diana revealed
 
