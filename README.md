@@ -26,7 +26,7 @@ Rechecked on December 2, 2026 (IST), against Diana EVM chain 9800 and source rev
 
 ## Try the judge checkout
 
-Open **Replay a recorded run** for the December 1 Ochre Press checkout. The browser checks each of the 13 ML-DSA-87 signatures and shows the order, batch 79 and the committee receipt for the 16-unit payment. The replay reads the signed archive directly and needs no wallet. [Open the replay](https://hando-qorechain.vercel.app/?replay=1#receipt)
+The signed-out desk opens with both December 1 receipts and Folio Mill’s signed negotiation. Each receipt links to its Diana order, settlement and committee check. Choose **Replay a recorded run** to jump to the Ochre Press transcript. The browser checks each of the 13 ML-DSA-87 signatures and shows the order, batch 79 and the committee receipt for the 16-unit payment. The replay reads the signed archive directly and needs no wallet. [Open the replay](https://hando-qorechain.vercel.app/?replay=1#transcript)
 
 The Hando API serves Diana chain 9800 over HTTPS. Both Vercel origins pass the checkout preflight. [Hando API health](https://hando-api.201-18-198-162.sslip.io/health)
 

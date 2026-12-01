@@ -3,6 +3,8 @@ import { copyFile, mkdir, readFile, writeFile } from "node:fs/promises";
 import { resolve } from "node:path";
 import assert from "node:assert/strict";
 
+import { readRecordedReceipts, renderRecordedReceipts } from "../web/recorded-receipts.mjs";
+
 const output = resolve(process.argv[2] || "dist/hando-desk");
 await mkdir(output + "/runs", { recursive: true });
 async function stageCheckout(name) {
@@ -22,12 +24,9 @@ async function stageCheckout(name) {
 }
 const record = await stageCheckout("diana-checkout.json");
 const namedRecord = await stageCheckout("hando-checkout.json");
-const standard = JSON.parse(await readFile("docs/proof/hando-standard.json", "utf8"));
-const recording = "runs/" + standard.id + ".json";
-const { verifyRecording } = await import("../web/replay.mjs");
-const bytes = await readFile("docs/" + recording);
-assert.deepEqual(verifyRecording(bytes).receipt, standard.receipt);
-await copyFile("docs/" + recording, output + "/" + recording);
+const receipts = await readRecordedReceipts();
+for (const {id} of receipts)
+  await copyFile("docs/runs/" + id + ".json", output + "/runs/" + id + ".json");
 await mkdir(output + "/proof", { recursive: true });
 for (const file of ["native-validator.json", "diana-key-fingerprints.json", "verify-16-units.txt", "verify-48-units.txt"])
   await copyFile("docs/proof/" + file, output + "/proof/" + file);
@@ -36,7 +35,7 @@ await writeFile(output + "/desk.js", await deskScript());
 await copyFile("web/desk.css", output + "/desk.css");
 for (const name of ["hero.webp", "seal.webp", "tag.webp", "wordmark.webp", "mark.webp", "favicon.png", "apple-touch-icon.png", "og.jpg"])
   await copyFile("web/assets/" + name, output + "/" + name);
-const html = await readFile("web/index.html", "utf8");
+const html = renderRecordedReceipts(await readFile("web/index.html", "utf8"), receipts);
 assert(html.includes('data-record=""'));
 await writeFile(output + "/index.html", html.replace('data-record=""', 'data-record="/' + record + '" data-hando="/' + namedRecord + '"'));
 await buildOwner(output + "/owner");

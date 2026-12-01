@@ -3,12 +3,14 @@ import { readdir, readFile } from "node:fs/promises";
 import { verifyMessages } from "../scripts/verify.mjs";
 import { ledger, negotiate } from "../agent/negotiate.mjs";
 import { buildOwner, deskScript } from "./owner/build.mjs";
+import { readRecordedReceipts, renderRecordedReceipts } from "./recorded-receipts.mjs";
+const receipts = await readRecordedReceipts();
 const port = Number(process.env.BB_PORT ?? 4178);
 let active = null;
 const ownerDir = "dist/local-owner";
 let ownerBuild, deskBuild;
 const files = new Map([
-  ["/", ["web/index.html", "text/html"]],
+  ["/og.jpg", ["web/assets/og.jpg", "image/jpeg"]],
   ...["native-validator.json", "diana-key-fingerprints.json", "verify-16-units.txt", "verify-48-units.txt"].map(file =>
     ["/proof/" + file, ["docs/proof/" + file, file.endsWith(".json") ? "application/json" : "text/plain"]]),
   ["/listing.mjs", ["web/listing.mjs", "text/javascript"]],
@@ -96,7 +98,10 @@ createServer(async (req, res) => {
       return;
     }
     let data, type;
-    if (p === "/desk.js") {
+    if (p === "/") {
+      data = renderRecordedReceipts(await readFile("web/index.html", "utf8"), receipts);
+      type = "text/html";
+    } else if (p === "/desk.js") {
       data = await (deskBuild ??= deskScript().catch(error => { deskBuild = null; throw error; }));
       type = "text/javascript";
     } else if (p === "/api/sessions") {

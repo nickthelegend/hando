@@ -36,7 +36,7 @@
             <label>Buyer<select id="engine"><option value="haiku">Claude Haiku</option><option value="local">No LLM</option></select></label>
           </div>
           <div class="checkout-actions"><button class="start" id="start" type="button">Run a live negotiation</button>
-            <a class="btn owner-link" id="recorded-run" href="?replay=1#receipt">Replay a recorded run</a>
+            <a class="btn owner-link" id="recorded-run" href="?replay=1#transcript">Replay a recorded run</a>
             <a class="btn owner-link" href="/owner/">Seal my own limit</a></div>
           <p id="action-status" role="status">If the desk does not open, <a href="">reload this page</a>.</p>
         </div>
@@ -78,10 +78,10 @@
         </div>
       </section>
       <div class="grid">
-        <section class="panel chat">
+        <section class="panel chat" id="transcript" tabindex="-1" aria-labelledby="transcript-title">
           <div class="heading">
-            <span class="eyebrow">Agent activity</span>
-            <h2>Negotiation</h2>
+            <span class="eyebrow" id="transcript-kind">Agent activity</span>
+            <h2 id="transcript-title">Negotiation</h2>
           </div>
           <div class="replay" id="replay-controls" hidden>
             <button id="replay" type="button">Replay transcript</button>
@@ -102,7 +102,7 @@
               <span class="eyebrow">QoreChain</span>
               <h2>On-chain record</h2>
             </div>
-            <div id="record">No receipt loaded.</div>
+            <div id="record"><!-- recorded receipts --></div>
           </section>
         </aside>
       </div>

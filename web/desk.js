@@ -1,5 +1,5 @@
 import { listingIncident } from "./listing.mjs";
-import { replayId, verifyRecording } from "./replay.mjs";
+import { rejectedId, replayId, verifyRecording } from "./replay.mjs";
 const el = (id) => document.getElementById(id);
 const make = (tag, text, css) =>
   Object.assign(document.createElement(tag), {
@@ -16,8 +16,13 @@ for (const [url, label, proof] of [
 ]) {
   if (url) archives.set(url.split("/").pop().replace(".json", ""), {url, label, proof});
 }
+const homeReceipts = Array.from(el("record").children);
+const recordings = new Map([
+  [rejectedId, { label: "Folio Mill · 48 units", evidence: "verify-48-units.txt" }],
+  [replayId, { label: "Ochre Press · 16 units", evidence: "verify-16-units.txt" }],
+]);
 const params = new URLSearchParams(location.search);
-let selectedId = params.get("replay") === "1" ? "replay" : params.get("run") || "";
+let selectedId = params.get("replay") === "1" ? "replay" : params.get("run") || (params.has("recent") ? "" : "home");
 let current;
 let revision = 0;
 let timer;
@@ -70,13 +75,16 @@ function paintIncident(run) {
       ? "Order submitted · awaiting final batch"
       : "No on-chain order recorded.";
 }
-function paint(run, message = "") {
+function paint(run, message = "", verified = false) {
   stopReplay();
   const live = run?.mode === "Live Diana";
-  const recorded = Boolean(run && selectedId === "replay");
-  el("replay-controls").hidden = !((recorded || archives.has(run?.id)) && run?.events.length);
-  el("slip-kind").textContent = recorded
-    ? "Recorded run · " + new Date(run.started).toISOString().slice(0, 10) + " UTC"
+  const replay = verified && selectedId === "replay";
+  const date = verified && run.started.slice(0, 10) + " UTC";
+  const replayLabel = replay && "Replay of recorded run " + run.id + ", " + date;
+  el("transcript-kind").textContent = replayLabel || "Agent activity";
+  el("replay-controls").hidden = !((verified || archives.has(run?.id)) && run?.events.length);
+  el("slip-kind").textContent = verified
+    ? "Recorded run, " + date
     : live ? (run.done ? "Diana receipt" : "Live checkout") : run ? "Archived session" : "Settlement slip";
   const check = run?.receipt?.check;
   const last = run?.events.at(-1);
@@ -95,15 +103,14 @@ function paint(run, message = "") {
   slipLink.target = message ? "_self" : "_blank";
   paintIncident(run);
   for (const id of ["feed", "offers", "record"]) el(id).replaceChildren();
+  if (selectedId === "home") el("record").append(...homeReceipts);
   if (!run) {
     el("slip-detail").textContent = message || "Start a negotiation or select a recorded session.";
     el("feed").append(make("p", message || "No signed conversation yet.", "notice"));
     el("offers").append(
       make("p", message || "No supplier quotes yet.", "notice"),
     );
-    el("record").append(
-      make("p", message || "No order receipt yet."),
-    );
+    if (selectedId !== "home") el("record").append(make("p", message || "No order receipt yet."));
     return;
   }
   const offers = new Map();
@@ -128,7 +135,7 @@ function paint(run, message = "") {
       );
       body.append(note);
     }
-    if (recorded) body.append(make("div", "Message " + (index + 1) + " · ML-DSA-87 verified", "notice"));
+    if (verified) body.append(make("div", "Message " + (index + 1) + " · ML-DSA-87 verified", "notice"));
     row.append(body);
     el("feed").append(row);
     if (e.kind === "offer") offers.set(e.actor, e);
@@ -148,6 +155,7 @@ function paint(run, message = "") {
   }
   if (!offers.size)
     el("offers").append(make("p", "No supplier quotes recorded yet.", "notice"));
+  if (selectedId === "home") return;
   const r = el("record"),
     v = run.verification;
   r.append(
@@ -161,7 +169,7 @@ function paint(run, message = "") {
       "status",
     ),
   );
-  if (recorded) r.append(make("p", "Your browser verified all 13 ML-DSA-87 message signatures from the archived file."));
+  if (verified) r.append(make("p", "Your browser verified all 13 ML-DSA-87 message signatures from the archived file."));
   if (v)
     r.append(
       make(
@@ -195,7 +203,7 @@ function paint(run, message = "") {
   }
   const details = make("details", "");
   details.append(make("summary", "Inspect evidence"));
-  details.open = recorded;
+  details.open = verified;
   if (run.window?.state) {
     const w=run.window.state;
     details.append(make("p", "Agent window · " + w.max_txs + " transaction · " + Number(w.max_value)/1e6 + " QOR · " + w.allowed_targets.length + " target"));
@@ -226,13 +234,13 @@ function paint(run, message = "") {
     }
   }
   const a = make("a", "Open signed session ↗");
-  a.href = (live && !recorded ? api : "") + "/runs/" + run.id + ".json";
+  a.href = (live && !verified ? api : "") + "/runs/" + run.id + ".json";
   a.target = "_blank";
   a.rel = "noopener";
   details.append(a);
-  if (recorded) {
+  if (verified) {
     for (const [file, label] of [
-      ["verify-16-units.txt", "Read the batch signature verification"],
+      [recordings.get(run.id).evidence, "Read the batch signature verification"],
       ["diana-key-fingerprints.json", "Inspect the published key fingerprints"],
     ]) {
       const link = make("a", label + " ↗");
@@ -256,6 +264,8 @@ function updateMenu() {
     options.set(run.id, label + " · " + time);
   }
   for (const [id, archive] of archives) options.set(id, archive.label + " · archive");
+  options.set("home", "Recorded runs · 48 and 16 units");
+  for (const [id, recording] of recordings) options.set(id, recording.label + " · recorded");
   if (selectedId && !options.has(selectedId)) options.set(selectedId, "Requested session");
   menu.replaceChildren();
   menu.append(new Option("Recent sessions", ""));
@@ -264,10 +274,10 @@ function updateMenu() {
   menu.value = selectedId;
 }
 
-async function read(url, recording = false) {
+async function read(url, recordingId) {
   const response = await fetch(url, {cache:"no-store", signal:AbortSignal.timeout(4000)});
   if (!response.ok) throw Error("The ledger returned HTTP " + response.status + ".");
-  if (recording) return verifyRecording(new Uint8Array(await response.arrayBuffer()));
+  if (recordingId) return verifyRecording(new Uint8Array(await response.arrayBuffer()), recordingId);
   return response.json();
 }
 
@@ -280,27 +290,33 @@ function setRun(id) {
   selectedId = id;
   const url = new URL(location.href);
   url.searchParams.delete("replay");
-  if (id === "replay") { url.searchParams.set("replay", "1"); url.searchParams.delete("run"); }
-  else if (id) url.searchParams.set("run", id);
-  else url.searchParams.delete("run");
+  url.searchParams.delete("run");
+  url.searchParams.delete("recent");
+  if (url.hash === "#transcript") url.hash = "";
+  if (id === "replay") {
+    url.searchParams.set("replay", "1");
+    url.hash = "transcript";
+  }
+  else if (!id) url.searchParams.set("recent", "1");
+  else if (id !== "home") url.searchParams.set("run", id);
   history.replaceState(null, "", url);
 }
 
-async function load(id = selectedId) {
+async function load(id = selectedId, revealReplay = false) {
   const ticket = ++revision;
   clearTimeout(timer);
   selectedId = id;
   const archive = archives.get(id);
-  const recorded = id === "replay";
+  const recordingId = id === "home" ? rejectedId : id === "replay" ? replayId : recordings.has(id) ? id : null;
   const status = el("action-status");
-  status.textContent = archive || recorded ? "Opening the recorded session…" : "Reading the live ledger…";
+  status.textContent = archive || recordingId ? "Opening the recorded session…" : "Reading the live ledger…";
   el("refresh").disabled = true;
   el("start").disabled = starting || (current?.id === id && isPending(current));
   updateMenu();
   try {
     let run;
-    if (recorded) {
-      run = await read("/runs/" + replayId + ".json", true);
+    if (recordingId) {
+      run = await read("/runs/" + recordingId + ".json", recordingId);
     } else if (archive) {
       run = await read(archive.url);
     } else if (id && publicRecord) {
@@ -315,15 +331,20 @@ async function load(id = selectedId) {
       run = id ? list.find(item => item.id === id) : list[0];
     }
     if (ticket !== revision) return;
-    if (id && !recorded && run?.id !== id) throw Error("The requested session was not found.");
+    if (id && !recordingId && run?.id !== id) throw Error("The requested session was not found.");
     if (run && !Array.isArray(run.events)) throw Error("The ledger omitted the conversation.");
-    if (run && !archive && !recorded && !runs.some(item => item.id === run.id)) runs.unshift(run);
-    selectedId = recorded ? "replay" : run?.id || "";
+    if (run && !archive && !recordingId && !runs.some(item => item.id === run.id)) runs.unshift(run);
+    selectedId = recordingId ? id : run?.id || "";
     updateMenu();
-    paint(run);
+    paint(run, "", Boolean(recordingId));
     current = run;
     el("start").disabled = starting;
-    status.textContent = recorded ? "Recorded on " + run.started.slice(0, 10) + " UTC · 13 of 13 signatures verified in this browser." : run?.error || "";
+    status.textContent = recordingId ? "Recorded on " + run.started.slice(0, 10) + " UTC · 13 of 13 signatures verified in this browser." : run?.error || "";
+    if (revealReplay && id === "replay") {
+      const transcript = el("transcript");
+      transcript.focus({preventScroll: true});
+      transcript.scrollIntoView({behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth", block: "start"});
+    }
     if (isPending(run)) {
       status.textContent = run.error || run.status;
       el("start").disabled = true;
@@ -333,7 +354,7 @@ async function load(id = selectedId) {
     if (ticket !== revision) return;
     const reason = error.name === "TimeoutError" ? "The request timed out." :
       error instanceof TypeError ? "Could not reach the ledger." : error.message;
-    const message = (recorded ? "Replay unavailable. " : "") + reason + " Use Refresh to retry.";
+    const message = (id === "replay" ? "Replay unavailable. " : "") + reason + " Use Refresh to retry.";
     current = undefined;
     el("start").disabled = starting;
     paint(null, message);
@@ -367,7 +388,7 @@ el("start").onclick = async () => {
       if (error.name === "TimeoutError" || error instanceof TypeError) {
         status.textContent = "The buyer did not respond. ";
         const recent = make("a", "Check recent sessions before starting another run.");
-        recent.href = "/#desk";
+        recent.href = "/?recent=1#desk";
         status.append(recent);
       } else {
         status.textContent = error.message;
@@ -382,13 +403,12 @@ el("recorded-run").onclick = (event) => {
   if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
   event.preventDefault();
   setRun("replay");
-  load("replay");
-  el("receipt").scrollIntoView();
+  load("replay", true);
 };
-el("refresh").onclick = () => load(new URLSearchParams(location.search).size ? selectedId : "");
+el("refresh").onclick = () => load(new URLSearchParams(location.search).has("recent") ? "" : selectedId);
 el("runs").onchange = () => {
   setRun(el("runs").value);
-  load(selectedId);
+  load(selectedId, selectedId === "replay");
 };
 if (!publicRecord) el("start").textContent = "Run a local negotiation";
-load();
+load(selectedId, selectedId === "replay" && ["", "#transcript", "#receipt"].includes(location.hash));
