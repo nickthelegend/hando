@@ -2,6 +2,8 @@
 
 **Native CosmWasm mandate proven on a private validator; public Diana deployment blocked by governance.** The private validator recorded a zero payout at 9 uqor and an 8-uqor payment at the ceiling. [Private validator receipt](../proof/native-validator.json)
 
+Run `node cosmos/replay-private.mjs` from the repository root for an offline check. It hashes the release Wasm, matches it to code ID 2 and the proposal payload, and checks the archived transaction sequence, committee outcomes and supplier bank deltas. A fresh private-validator execution uses the runner below. [Archive verifier](../../cosmos/replay-private.mjs)
+
 The CosmWasm contract accepts one positive escrow deposit in `uqor`. It checks ML-DSA-87 signatures over length-prefixed, chain- and contract-bound offer and order digests. Fhish Native supplies the operation journal, input attestations, batch settlement and two-member payout oracle. The native bank payout and change are public. [Contract](../../cosmos/src/lib.rs) · [Wasm checksum](../../cosmos/artifacts/checksums.txt)
 
 1. Instantiate the Fhish settlement and oracle, then instantiate Hando with the oracle address, a separate agent account, the agent signing key and the escrow deposit.
