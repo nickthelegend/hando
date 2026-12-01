@@ -321,6 +321,7 @@ const expired = await fetch(
   },
 );
 assert(expired.ok);
+assert.equal(expired.headers.get("x-cosmos-block-height"), String(last));
 const expiredState = await expired.json();
 assert.equal(expiredState.opened_height, legacyWindow.opened_height);
 assert(

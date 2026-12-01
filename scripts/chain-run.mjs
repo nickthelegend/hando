@@ -349,7 +349,7 @@ async function main() {
     });
   }
   const pick = await once("selected", () =>
-    negotiate(log, buyerKey, sellerKeys),
+    negotiate(log, buyerKey, sellerKeys, { noLLM: process.argv.includes("--no-llm") }),
   );
   log.data.verification = await verifyMessages(log.data, network);
   if (!local)

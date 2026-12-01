@@ -13,11 +13,21 @@ import { verifyMessages } from "./verify.mjs";
 import { names } from "../agent/negotiate.mjs";
 const read = (f) => JSON.parse(fs.readFileSync(f));
 const mandate = read("docs/proof/hosted-mandate.json");
-const proof = read("docs/proof/live-rejection.json");
+const archived = read("docs/proof/live-rejection.json");
+const id = process.argv[2] ?? archived.id;
+assert.match(id, /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/, "expected a session UUID");
+const file = "docs/runs/" + id + ".json";
+async function hostedSession() {
+  const res = await fetch("https://blind-buyer-api.201-18-198-162.sslip.io/runs/" + id + ".json", {signal:AbortSignal.timeout(15000)});
+  assert(res.ok, "hosted ledger returned HTTP " + res.status);
+  return res.json();
+}
+const run = fs.existsSync(file) ? read(file) : await hostedSession();
+assert.equal(run.id,id);
+const proof = id === archived.id ? archived : run;
 const { pub } = clients("diana");
 assert.equal(await pub.getChainId(), 9800);
 const r = proof.receipt;
-const run = read("docs/runs/" + proof.id + ".json");
 assert.equal(run.receipt.check.tx, r.check.tx);
 assert.equal((await verifyMessages(run)).messages, 13);
 const abi = parseAbi([
@@ -93,11 +103,14 @@ assert.deepEqual(check, {
   zeroCheck: r.check.handle,
 });
 const outcome = args(final, "OrderChecked", mandate.address);
-assert.deepEqual(outcome, { id: check.id, quote: r.quote, nothingMoved: true });
+assert.equal(typeof r.check.nothingMoved, "boolean");
+if (id === archived.id) assert.equal(r.check.nothingMoved, true);
+assert.deepEqual(outcome, { id: check.id, quote: r.quote, nothingMoved: r.check.nothingMoved });
 const receipt = args(final, "DecryptionSettled", mandate.oracle);
 assert.equal(receipt.handle, check.zeroCheck);
 assert.equal(receipt.id, check.id);
-assert.equal(receipt.plaintext, 1n);
+assert.equal(receipt.plaintext, r.check.nothingMoved ? 1n : 0n);
+assert.equal(receipt.batchId, BigInt(r.check.batchId));
 assert.equal(receipt.receiptHash, r.check.receiptHash);
 assert(receipt.signers.toString(2).split("1").length - 1 >= 2);
 assert(
@@ -117,6 +130,7 @@ assert(
 console.log(
   buyer.seller,
   selected.price +
-    " units; 13 signed messages; encrypted movement verified; quorum confirmed nothing moved at block",
+    " units; 13 signed messages; encrypted movement verified; quorum confirmed " +
+      (outcome.nothingMoved ? "nothing moved" : "payment") + " at block",
   Number(final.blockNumber),
 );
