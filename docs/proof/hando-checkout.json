@@ -1,0 +1,155 @@
+{
+  "network": "qorechain-diana",
+  "chainId": 9800,
+  "session": "de748a0b-87e4-4306-a151-f844d7ad5fbe",
+  "contract": "0xace96d0921bdafb8a27c6c9b949e51b723264a64",
+  "token": "0xf2a07dad02f95c18eba09f84c6ad7b76b651150a",
+  "settlement": "0xc0f79c4479cc3926334d4a836080e1daade2f1aa",
+  "windows": {
+    "creationWindow": {
+      "found": true,
+      "live": true,
+      "opened_height": "11092123",
+      "expiry_height": "11092363",
+      "max_txs": "1",
+      "used_txs": "0",
+      "max_value": "1000000",
+      "used_value": "0",
+      "remaining_blocks": "239",
+      "remaining_txs": "1",
+      "remaining_value": "1000000",
+      "native_only": false,
+      "allowed_targets": [],
+      "validators": [],
+      "staking_validators": [],
+      "ibc_receivers": []
+    },
+    "ownerWindow": {
+      "found": true,
+      "live": true,
+      "opened_height": "11092128",
+      "expiry_height": "11092608",
+      "max_txs": "2",
+      "used_txs": "0",
+      "max_value": "1000000",
+      "used_value": "0",
+      "remaining_blocks": "480",
+      "remaining_txs": "2",
+      "remaining_value": "1000000",
+      "native_only": false,
+      "allowed_targets": [
+        "0xace96d0921bdafb8a27c6c9b949e51b723264a64",
+        "0xf2a07dad02f95c18eba09f84c6ad7b76b651150a"
+      ],
+      "validators": [],
+      "staking_validators": [],
+      "ibc_receivers": []
+    },
+    "agentWindow": {
+      "found": true,
+      "live": true,
+      "opened_height": "11092141",
+      "expiry_height": "11092261",
+      "max_txs": "1",
+      "used_txs": "0",
+      "max_value": "1000000",
+      "used_value": "0",
+      "remaining_blocks": "119",
+      "remaining_txs": "1",
+      "remaining_value": "1000000",
+      "native_only": false,
+      "allowed_targets": [
+        "0xace96d0921bdafb8a27c6c9b949e51b723264a64"
+      ],
+      "validators": [],
+      "staking_validators": [],
+      "ibc_receivers": []
+    }
+  },
+  "transactions": {
+    "funding": {
+      "nativeHash": "98BDFFC37DD65C59A320046C2C07DB3DA090C450960C8E3CEEB5D32B18CE82A4",
+      "block": 11053229,
+      "explorer": "https://explore.qore.network/tx/98BDFFC37DD65C59A320046C2C07DB3DA090C450960C8E3CEEB5D32B18CE82A4"
+    },
+    "ownerRegistration": {
+      "nativeHash": "2679E843F6F672B0FC6059BB9A5A4E53FD3C64EB38781854B69F21F469EA6376",
+      "block": 11053232,
+      "explorer": "https://explore.qore.network/tx/2679E843F6F672B0FC6059BB9A5A4E53FD3C64EB38781854B69F21F469EA6376"
+    },
+    "agentRegistration": {
+      "nativeHash": "BBC606D6B034FF0D1ACA577BB307C08F42D7B39AA09D3D0250209D8355A8D011",
+      "block": 11053234,
+      "explorer": "https://explore.qore.network/tx/BBC606D6B034FF0D1ACA577BB307C08F42D7B39AA09D3D0250209D8355A8D011"
+    },
+    "creationWindow": {
+      "nativeHash": "03FDAF0F0349E0B2485B85C517E99A16FDF8C3AECA9AB52A9CE62C09277F6FE3",
+      "block": 11092123,
+      "explorer": "https://explore.qore.network/tx/03FDAF0F0349E0B2485B85C517E99A16FDF8C3AECA9AB52A9CE62C09277F6FE3"
+    },
+    "deployment": {
+      "nativeHash": "65DE32F8A8CD13DE8023C03AC522137F54D93AEDC8CF93E3B69284464B5380CF",
+      "block": 11092126,
+      "explorer": "https://explore.qore.network/tx/65DE32F8A8CD13DE8023C03AC522137F54D93AEDC8CF93E3B69284464B5380CF",
+      "evmHash": "0x49ac01e5df264294a31382a40f99f038a7585c43bad0780c4fb07c0ce3af49d9"
+    },
+    "ownerWindow": {
+      "nativeHash": "AD78C6257F0D7A4733183EAD824F2B4B4D08378065134BD12553483DFAA45BC7",
+      "block": 11092128,
+      "explorer": "https://explore.qore.network/tx/AD78C6257F0D7A4733183EAD824F2B4B4D08378065134BD12553483DFAA45BC7"
+    },
+    "configuration": {
+      "nativeHash": "ADB3D694D7D4BD55B3C022BE76D27DC8D97CF9163E9C177489BB36A7AC42BB2F",
+      "block": 11092133,
+      "explorer": "https://explore.qore.network/tx/ADB3D694D7D4BD55B3C022BE76D27DC8D97CF9163E9C177489BB36A7AC42BB2F",
+      "evmHash": "0xf9da70ad52b20b4e55708047fa2c3680f14610930983108fa6aec3ffaff82fd4"
+    },
+    "wrap": {
+      "nativeHash": "87CFAC0C08B1D5E32411CB48E1421354B95D04301093D8EB26868D4E56C249D0",
+      "block": 11092135,
+      "explorer": "https://explore.qore.network/tx/87CFAC0C08B1D5E32411CB48E1421354B95D04301093D8EB26868D4E56C249D0",
+      "evmHash": "0x67d0631d5bfd4b03f0b82c44f1f4de2c29db1b2dd45e8560ef6440da86da4c82"
+    },
+    "agentWindow": {
+      "nativeHash": "4794CA5802A26A4C01166A2B1975F55FB0D32DBEE57F5DC5BC67937978F25F62",
+      "block": 11092141,
+      "explorer": "https://explore.qore.network/tx/4794CA5802A26A4C01166A2B1975F55FB0D32DBEE57F5DC5BC67937978F25F62"
+    },
+    "order": {
+      "nativeHash": "D2F443C009216AF44DFE61928511A33D9A58E7DAED355C2319B95D9CBEB90EF4",
+      "block": 11092145,
+      "explorer": "https://explore.qore.network/tx/D2F443C009216AF44DFE61928511A33D9A58E7DAED355C2319B95D9CBEB90EF4",
+      "evmHash": "0xd9e24b20255ff7f32449da565011d151d0938bc09fe36ee4fc1709573d6e5d57"
+    },
+    "batch": {
+      "nativeHash": "F2337B4FABD3F03CE3FDBA0458F9E7C5B8E4754B26F07162B3782B8DDD6D2331",
+      "block": 11092313,
+      "explorer": "https://explore.qore.network/tx/F2337B4FABD3F03CE3FDBA0458F9E7C5B8E4754B26F07162B3782B8DDD6D2331",
+      "evmHash": "0x2ef58e8fe917397898266d87c25859a37be8b481c123f6ccaddaa6557f2b1156"
+    }
+  },
+  "verification": {
+    "network": "diana",
+    "chainId": 9800,
+    "block": 11092374,
+    "messages": 13
+  },
+  "encryptedResult": {
+    "movement": "0x26fbef0889ef456254241793869acf1c6a04a3ea022e54524282ad0de1510501",
+    "seq": 934,
+    "op": "select",
+    "digest": "0x43321c0dedbdc248d8023e9e28b99f8d18a341f5f747c5e5e95a1bfdf4f5c5d6",
+    "batchId": 78,
+    "postedDigest": "0x43321c0dedbdc248d8023e9e28b99f8d18a341f5f747c5e5e95a1bfdf4f5c5d6",
+    "proof": [
+      "0x90a9d61f3e56e45a49ac95ea8d6b351b646dc2e711e2cbcc9798d8be9e177848",
+      "0x609c6ecb7d96f77c358556bc638025b432eaa7c5fd13021b09575e58c01640e3",
+      "0x3347ae5b8f02c3d3cc80c1e73e12640af5b616e700481cccac51197546b8aa5e",
+      "0x47c7112573b263838ae70eb6b4ba37f1bebce3487717778720a65caedd539ec3"
+    ],
+    "root": "0xac33e383815d65f4069c9e3a0df893b935e290c4dc4c4d9f6dabea66cc905665",
+    "tx": "0x2ef58e8fe917397898266d87c25859a37be8b481c123f6ccaddaa6557f2b1156",
+    "finalAt": 11092373,
+    "verified": true
+  }
+}
