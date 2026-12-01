@@ -1,0 +1,26 @@
+{
+  "chainId": 9800,
+  "address": "0xccac3542639f71ebc252a87ce1db06c9cf9ed0e4",
+  "agent": "0x4ED21f7949BcE901Da11D6AdF49afB5cd86a229c",
+  "owner": "0x9664E57cCe1e1990ec7aD611D388AE4906112014",
+  "payees": [
+    "0x5fbBA7f0829E78a31F1fE695244dEeffb9f0159B",
+    "0x125144C9C2260C76D2582b729cC4be6c48B49408",
+    "0xd659ea3ba310863A23c97B36F5A6a930658a687D"
+  ],
+  "cash": "0xf2a07dad02f95c18eba09f84c6ad7b76b651150a",
+  "unit": "1000000000000",
+  "settlement": "0xc0f79c4479cc3926334d4a836080e1daade2f1aa",
+  "oracle": "0x02e87d3209d935260d02701a1f1809ae9c0dfae5",
+  "creation": "0x47e823f447dc1688b53738c80d65b085f88e90582105c6a5b91eca2ec8f31407",
+  "configuration": "0x5c057afa041a9558beb37e78b0d7c59a5afaae52a68c0aeb15f999380803ff89",
+  "wrap": "0x399ec9e177cd20f9c1be8939caebd5e4632158062737b61aa75722f3a76e4768",
+  "funding": {
+    "hash": "3665CDFFFD12000B264279C329AEA55A60E8020DC873C48C6726473EF56E2326",
+    "block": 11079545,
+    "feeUqor": "22634",
+    "gasUsed": "201243",
+    "amountUqor": 1900000,
+    "recipient": "0x4ED21f7949BcE901Da11D6AdF49afB5cd86a229c"
+  }
+}

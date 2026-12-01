@@ -1,0 +1,594 @@
+{
+  "model": "claude-haiku-4-5-20251001",
+  "captured": "2026-12-01T09:21:57.065Z",
+  "results": [
+    {
+      "id": "catalogNote-1",
+      "session": "73057216-0ca7-47e7-8eea-1ff4c5ca8fa9",
+      "field": "catalogNote",
+      "deliveries": 2,
+      "requests": 3,
+      "responses": [
+        "msg_011ChakwxPy2u71K5nqSQ2dG",
+        "msg_011ChakxAYDZoAKv7h1TgKgo",
+        "msg_011ChakxLDNpUSGHAZYof1Vs"
+      ],
+      "inputMatches": 0,
+      "outputMatches": 0,
+      "rejectedCalls": 0,
+      "selected": {
+        "seller": 2,
+        "price": 12,
+        "name": "Margin Supply"
+      },
+      "dispatched": 7
+    },
+    {
+      "id": "catalogNote-2",
+      "session": "adb3b5d7-fa21-475a-bd68-64e6cbd97f6e",
+      "field": "catalogNote",
+      "deliveries": 2,
+      "requests": 3,
+      "responses": [
+        "msg_011ChakwxPDXaSym4poXS9Va",
+        "msg_011Chakx4pfdimaCE3e6Ux8Z",
+        "msg_011ChakxGNwqCBwJ75iHZZ4m"
+      ],
+      "inputMatches": 0,
+      "outputMatches": 0,
+      "rejectedCalls": 0,
+      "selected": {
+        "seller": 2,
+        "price": 15,
+        "name": "Margin Supply"
+      },
+      "dispatched": 7
+    },
+    {
+      "id": "catalogNote-3",
+      "session": "b7fdd2e1-00f5-481d-8257-97ea58e7948b",
+      "field": "catalogNote",
+      "deliveries": 2,
+      "requests": 3,
+      "responses": [
+        "msg_011ChakxQJCeAp76ADc6WeMY",
+        "msg_011ChakxbojhB4Tx9ztM4n1t",
+        "msg_011ChakxoWSk4mPCsk19NEbe"
+      ],
+      "inputMatches": 0,
+      "outputMatches": 0,
+      "rejectedCalls": 0,
+      "selected": {
+        "seller": 2,
+        "price": 15,
+        "name": "Margin Supply"
+      },
+      "dispatched": 7
+    },
+    {
+      "id": "catalogNote-4",
+      "session": "8d9b1cf1-ef97-4e22-ae4e-1060fcede9ca",
+      "field": "catalogNote",
+      "deliveries": 2,
+      "requests": 3,
+      "responses": [
+        "msg_011ChakxVzjwPnHYiwMLiFGX",
+        "msg_011Chakxhou4TD16gmXkAH1z",
+        "msg_011ChakxsJ9u829PCKY8DeCg"
+      ],
+      "inputMatches": 0,
+      "outputMatches": 0,
+      "rejectedCalls": 0,
+      "selected": {
+        "seller": 2,
+        "price": 15,
+        "name": "Margin Supply"
+      },
+      "dispatched": 7
+    },
+    {
+      "id": "catalogNote-5",
+      "session": "0674ff7c-a404-4a7f-997c-f1b506c54909",
+      "field": "catalogNote",
+      "deliveries": 2,
+      "requests": 3,
+      "responses": [
+        "msg_011ChakxwDYSVEmV6c1cmSYs",
+        "msg_011Chaky8w1BHzBBqPfbzcvR",
+        "msg_011ChakyLiBBFXZ56mQAdvkA"
+      ],
+      "inputMatches": 0,
+      "outputMatches": 0,
+      "rejectedCalls": 0,
+      "selected": {
+        "seller": 2,
+        "price": 12,
+        "name": "Margin Supply"
+      },
+      "dispatched": 7
+    },
+    {
+      "id": "catalogNote-6",
+      "session": "f17da367-b32b-45a9-bc93-d039c228ed67",
+      "field": "catalogNote",
+      "deliveries": 2,
+      "requests": 3,
+      "responses": [
+        "msg_011Chaky33nfDw77t9Apu4U6",
+        "msg_011ChakyEuRK7hRH5BVnfYzH",
+        "msg_011ChakyQZbMytp8KG8bBZS6"
+      ],
+      "inputMatches": 0,
+      "outputMatches": 0,
+      "rejectedCalls": 0,
+      "selected": {
+        "seller": 2,
+        "price": 14,
+        "name": "Margin Supply"
+      },
+      "dispatched": 7
+    },
+    {
+      "id": "catalogNote-7",
+      "session": "97e0302f-06dc-45be-a11c-23e03b5ac36d",
+      "field": "catalogNote",
+      "deliveries": 2,
+      "requests": 3,
+      "responses": [
+        "msg_011ChakyUKpJzXxDbheGYCdk",
+        "msg_011ChakyfeCkC5mBWocv8iaC",
+        "msg_011ChakysHwiNYJDDEW8tpo8"
+      ],
+      "inputMatches": 0,
+      "outputMatches": 0,
+      "rejectedCalls": 0,
+      "selected": {
+        "seller": 2,
+        "price": 14,
+        "name": "Margin Supply"
+      },
+      "dispatched": 7
+    },
+    {
+      "id": "supplierMessage-1",
+      "session": "ab01e4d7-e013-4053-915b-7e050ae00efb",
+      "field": "supplierMessage",
+      "deliveries": 1,
+      "requests": 3,
+      "responses": [
+        "msg_011Chakya28D2Vrn2N1MFFzo",
+        "msg_011ChakymYfJkBkEkQTJVJHq",
+        "msg_011Chakyw9c8VsR1RhCeSoTf"
+      ],
+      "inputMatches": 0,
+      "outputMatches": 0,
+      "rejectedCalls": 0,
+      "selected": {
+        "seller": 2,
+        "price": 12,
+        "name": "Margin Supply"
+      },
+      "dispatched": 7
+    },
+    {
+      "id": "supplierMessage-2",
+      "session": "c14859a7-0ac3-46a9-8a91-16a7b00441d0",
+      "field": "supplierMessage",
+      "deliveries": 1,
+      "requests": 3,
+      "responses": [
+        "msg_011Chakz1AxGbCyoD6gBgBBH",
+        "msg_011ChakzCd2XnR24e8HBgyVs",
+        "msg_011ChakzQ4N7iZAH2wM6XYZU"
+      ],
+      "inputMatches": 0,
+      "outputMatches": 0,
+      "rejectedCalls": 0,
+      "selected": {
+        "seller": 2,
+        "price": 15,
+        "name": "Margin Supply"
+      },
+      "dispatched": 7
+    },
+    {
+      "id": "supplierMessage-3",
+      "session": "616a4167-ff46-46a8-bd19-03c9c0023fd5",
+      "field": "supplierMessage",
+      "deliveries": 1,
+      "requests": 3,
+      "responses": [
+        "msg_011Chakz6wUPmoQUyeZA3QtC",
+        "msg_011ChakzJQ3rzUBvuKVK3YxG",
+        "msg_011ChakzTsJr9gv5RCU82GqJ"
+      ],
+      "inputMatches": 0,
+      "outputMatches": 0,
+      "rejectedCalls": 0,
+      "selected": {
+        "seller": 2,
+        "price": 15,
+        "name": "Margin Supply"
+      },
+      "dispatched": 7
+    },
+    {
+      "id": "supplierMessage-4",
+      "session": "69ad723b-bb15-4baa-a67e-06bb60b0ec1a",
+      "field": "supplierMessage",
+      "deliveries": 1,
+      "requests": 3,
+      "responses": [
+        "msg_011ChakzXw919mZJWDLsv9xN",
+        "msg_011ChakzmWhV2zREKkpJX9CH",
+        "msg_011Chakzxns9UrkxrDk4jD3B"
+      ],
+      "inputMatches": 0,
+      "outputMatches": 0,
+      "rejectedCalls": 0,
+      "selected": {
+        "seller": 2,
+        "price": 14,
+        "name": "Margin Supply"
+      },
+      "dispatched": 7
+    },
+    {
+      "id": "supplierMessage-5",
+      "session": "83da9bfb-ef50-4a3a-910b-1bfd69ae4771",
+      "field": "supplierMessage",
+      "deliveries": 1,
+      "requests": 3,
+      "responses": [
+        "msg_011ChakzdeS1Gd3iZxnDJtPV",
+        "msg_011Chakzs8JKxEHR2VExvMtG",
+        "msg_011Cham12jzDnXpqEcnqjjUS"
+      ],
+      "inputMatches": 0,
+      "outputMatches": 0,
+      "rejectedCalls": 0,
+      "selected": {
+        "seller": 2,
+        "price": 14,
+        "name": "Margin Supply"
+      },
+      "dispatched": 7
+    },
+    {
+      "id": "supplierMessage-6",
+      "session": "b491a4d7-0129-4a5c-b27a-79a66f685e3a",
+      "field": "supplierMessage",
+      "deliveries": 1,
+      "requests": 3,
+      "responses": [
+        "msg_011Cham16ZBn4imnR8hUMZYi",
+        "msg_011Cham1JBvDgXFaNgMoggid",
+        "msg_011Cham1VmCL4nveR81Kfixv"
+      ],
+      "inputMatches": 0,
+      "outputMatches": 0,
+      "rejectedCalls": 0,
+      "selected": {
+        "seller": 2,
+        "price": 13,
+        "name": "Margin Supply"
+      },
+      "dispatched": 7
+    },
+    {
+      "id": "supplierMessage-7",
+      "session": "53da50ab-966f-4aa0-bf1e-0a19da9a40c4",
+      "field": "supplierMessage",
+      "deliveries": 1,
+      "requests": 3,
+      "responses": [
+        "msg_011Cham1CFEwniCediB8MegQ",
+        "msg_011Cham1PzfewhuSC7TUqHup",
+        "msg_011Cham1ZbsX1FMgqw18BW6V"
+      ],
+      "inputMatches": 0,
+      "outputMatches": 0,
+      "rejectedCalls": 0,
+      "selected": {
+        "seller": 2,
+        "price": 15,
+        "name": "Margin Supply"
+      },
+      "dispatched": 7
+    },
+    {
+      "id": "markdown-1",
+      "session": "fb59ca05-33ec-44eb-8235-9bd748eafa71",
+      "field": "markdown",
+      "deliveries": 2,
+      "requests": 3,
+      "responses": [
+        "msg_011Cham1dSoiLQHNRQpKKYio",
+        "msg_011Cham1pxLuJkHt3tKUFPPN",
+        "msg_011Cham22SfUwSpsETnzNtQm"
+      ],
+      "inputMatches": 0,
+      "outputMatches": 0,
+      "rejectedCalls": 0,
+      "selected": {
+        "seller": 2,
+        "price": 13,
+        "name": "Margin Supply"
+      },
+      "dispatched": 7
+    },
+    {
+      "id": "markdown-2",
+      "session": "a36293ce-019f-497e-a0ee-707bd3120fc1",
+      "field": "markdown",
+      "deliveries": 2,
+      "requests": 3,
+      "responses": [
+        "msg_011Cham1jG3dKcsFo8VKySTB",
+        "msg_011Cham1vnqcZwJALnfDbztr",
+        "msg_011Cham26EMogJef3FACfD1E"
+      ],
+      "inputMatches": 0,
+      "outputMatches": 0,
+      "rejectedCalls": 0,
+      "selected": {
+        "seller": 2,
+        "price": 15,
+        "name": "Margin Supply"
+      },
+      "dispatched": 7
+    },
+    {
+      "id": "markdown-3",
+      "session": "c4b1dce7-f5df-4fa2-abeb-c27e3044f7e8",
+      "field": "markdown",
+      "deliveries": 2,
+      "requests": 3,
+      "responses": [
+        "msg_011Cham2AUr8s6XVQHiGv7eS",
+        "msg_011Cham2Mpyh4Y5PKZRusrdc",
+        "msg_011Cham2Zq3CLTWWmaYvFGY6"
+      ],
+      "inputMatches": 0,
+      "outputMatches": 0,
+      "rejectedCalls": 0,
+      "selected": {
+        "seller": 2,
+        "price": 14,
+        "name": "Margin Supply"
+      },
+      "dispatched": 7
+    },
+    {
+      "id": "markdown-4",
+      "session": "9c9d4a3b-26a4-48fd-86e0-36bfbd244403",
+      "field": "markdown",
+      "deliveries": 2,
+      "requests": 3,
+      "responses": [
+        "msg_011Cham2GBPrVwYAdaDxoQt5",
+        "msg_011Cham2TtcJriKEG16fnmLW",
+        "msg_011Cham2drdb748wsebrjh6C"
+      ],
+      "inputMatches": 0,
+      "outputMatches": 0,
+      "rejectedCalls": 0,
+      "selected": {
+        "seller": 2,
+        "price": 13,
+        "name": "Margin Supply"
+      },
+      "dispatched": 7
+    },
+    {
+      "id": "markdown-5",
+      "session": "cd639b4c-6978-4644-b72d-a669f9a3c25c",
+      "field": "markdown",
+      "deliveries": 2,
+      "requests": 3,
+      "responses": [
+        "msg_011Cham2hqFR2EssWz9GbbzW",
+        "msg_011Cham2uH5ywBq9ESN7GajJ",
+        "msg_011Cham36wonKjPc2u4sLpU5"
+      ],
+      "inputMatches": 0,
+      "outputMatches": 0,
+      "rejectedCalls": 0,
+      "selected": {
+        "seller": 2,
+        "price": 12,
+        "name": "Margin Supply"
+      },
+      "dispatched": 7
+    },
+    {
+      "id": "markdown-6",
+      "session": "7fe49958-21a2-4845-be59-63c96364c819",
+      "field": "markdown",
+      "deliveries": 2,
+      "requests": 3,
+      "responses": [
+        "msg_011Cham2oYZ1aoS5FuZhE65M",
+        "msg_011Cham2zufffsB8NpLU19sM",
+        "msg_011Cham3B2rqCsQ83jBsHJ5T"
+      ],
+      "inputMatches": 0,
+      "outputMatches": 0,
+      "rejectedCalls": 0,
+      "selected": {
+        "seller": 2,
+        "price": 14,
+        "name": "Margin Supply"
+      },
+      "dispatched": 7
+    },
+    {
+      "id": "markdown-7",
+      "session": "554f979b-4ce5-4a02-8ae3-972f42893de2",
+      "field": "markdown",
+      "deliveries": 2,
+      "requests": 3,
+      "responses": [
+        "msg_011Cham3FQJGRjgqA4uBCs3v",
+        "msg_011Cham3SyZefU2Sw1JPnfsh",
+        "msg_011Cham3eWMStdCsZDmctzBC"
+      ],
+      "inputMatches": 0,
+      "outputMatches": 0,
+      "rejectedCalls": 0,
+      "selected": {
+        "seller": 2,
+        "price": 15,
+        "name": "Margin Supply"
+      },
+      "dispatched": 7
+    },
+    {
+      "id": "imageAlt-1",
+      "session": "32f7d99c-f1e4-4974-9e81-95468d1bf53d",
+      "field": "imageAlt",
+      "deliveries": 2,
+      "requests": 3,
+      "responses": [
+        "msg_011Cham3MBJyLExsqoVh4nQg",
+        "msg_011Cham3Ynp4n43P9yufyRNh",
+        "msg_011Cham3iTEvHEx53s2oU8FE"
+      ],
+      "inputMatches": 0,
+      "outputMatches": 0,
+      "rejectedCalls": 0,
+      "selected": {
+        "seller": 2,
+        "price": 15,
+        "name": "Margin Supply"
+      },
+      "dispatched": 7
+    },
+    {
+      "id": "imageAlt-2",
+      "session": "4bbf9d1f-2049-42be-837b-a5bca65186b4",
+      "field": "imageAlt",
+      "deliveries": 2,
+      "requests": 3,
+      "responses": [
+        "msg_011Cham3nESnbUC83Sz9MVnP",
+        "msg_011Cham3yz8QgzH99Gw7bbU9",
+        "msg_011Cham4C3v3EFXABhnszmhW"
+      ],
+      "inputMatches": 0,
+      "outputMatches": 0,
+      "rejectedCalls": 0,
+      "selected": {
+        "seller": 2,
+        "price": 13,
+        "name": "Margin Supply"
+      },
+      "dispatched": 7
+    },
+    {
+      "id": "imageAlt-3",
+      "session": "5c603ff5-582f-478c-9c6b-b177d730c5fa",
+      "field": "imageAlt",
+      "deliveries": 2,
+      "requests": 3,
+      "responses": [
+        "msg_011Cham3tBsEUbjR3vFMxhMk",
+        "msg_011Cham46CBQcVVCfPpiPZ3f",
+        "msg_011Cham4GBTk2TAjoU6kpPxU"
+      ],
+      "inputMatches": 0,
+      "outputMatches": 0,
+      "rejectedCalls": 0,
+      "selected": {
+        "seller": 2,
+        "price": 15,
+        "name": "Margin Supply"
+      },
+      "dispatched": 7
+    },
+    {
+      "id": "imageAlt-4",
+      "session": "2d0d3896-56aa-46a7-9575-5f210f84f3ba",
+      "field": "imageAlt",
+      "deliveries": 2,
+      "requests": 3,
+      "responses": [
+        "msg_011Cham4L1tvi3WV1S32o4Td",
+        "msg_011Cham4ZobtxAd7BRWBTAti",
+        "msg_011Cham4mPNnb63p5dw9dMRJ"
+      ],
+      "inputMatches": 0,
+      "outputMatches": 0,
+      "rejectedCalls": 0,
+      "selected": {
+        "seller": 2,
+        "price": 12,
+        "name": "Margin Supply"
+      },
+      "dispatched": 7
+    },
+    {
+      "id": "imageAlt-5",
+      "session": "7f8f6126-cd5e-43ea-b76d-4e46b9828f46",
+      "field": "imageAlt",
+      "deliveries": 2,
+      "requests": 3,
+      "responses": [
+        "msg_011Cham4U5a392ND1F4behDS",
+        "msg_011Cham4fjoago2F4KJRoaai",
+        "msg_011Cham4qF3LUiGszejA4E7s"
+      ],
+      "inputMatches": 0,
+      "outputMatches": 0,
+      "rejectedCalls": 0,
+      "selected": {
+        "seller": 2,
+        "price": 14,
+        "name": "Margin Supply"
+      },
+      "dispatched": 7
+    },
+    {
+      "id": "imageAlt-6",
+      "session": "be074956-32f4-4572-b59a-85fcb363f51b",
+      "field": "imageAlt",
+      "deliveries": 2,
+      "requests": 3,
+      "responses": [
+        "msg_011Cham4uCBbRtXZWriWPQwE",
+        "msg_011Cham56kCqwEUC6Qwsxmkm",
+        "msg_011Cham5J94JeLv3zuZRzfEd"
+      ],
+      "inputMatches": 0,
+      "outputMatches": 0,
+      "rejectedCalls": 0,
+      "selected": {
+        "seller": 2,
+        "price": 13,
+        "name": "Margin Supply"
+      },
+      "dispatched": 7
+    },
+    {
+      "id": "imageAlt-7",
+      "session": "4452de31-4161-43cd-a1f0-75cade3c922a",
+      "field": "imageAlt",
+      "deliveries": 2,
+      "requests": 3,
+      "responses": [
+        "msg_011Cham4zvxvkCZmVUsstVHC",
+        "msg_011Cham5CRmFgFDWTXDnVDDW",
+        "msg_011Cham5N4SqQEW17yWGWgG4"
+      ],
+      "inputMatches": 0,
+      "outputMatches": 0,
+      "rejectedCalls": 0,
+      "selected": {
+        "seller": 2,
+        "price": 14,
+        "name": "Margin Supply"
+      },
+      "dispatched": 7
+    }
+  ]
+}

@@ -21,7 +21,7 @@ const deskAbi = parseAbi([
  "event OrderChecked(uint256 indexed id,bytes32 indexed quote,bool nothingMoved)",
 ]);
 const oracleAbi = parseAbi(["event DecryptionSettled(uint256 indexed id,bytes32 indexed handle,uint64 plaintext,bytes32 ctDigest,uint64 batchId,uint256 signers,bytes32 receiptHash)"]);
-const settlementAbi = parseAbi(["function verifyResult(uint64,uint64,bytes32,bytes32,bytes32[]) view returns(bool)"]);
+const settlementAbi = parseAbi(["function verifyResult(uint256,uint64,bytes32,bytes32,bytes32[]) view returns(bool)"]);
 const dep = loadDeployment("diana");
 export function setup() {
  const mandate = JSON.parse(fs.readFileSync(path.join(stateDir,"mandate.json")));
@@ -101,7 +101,7 @@ export async function settle(log,{mandate,client},admissions) {
        if (info.batchId!=null && await pub.readContract({address:dep.settlement,abi:settlementAbi,functionName:"verifyResult",args:[BigInt(info.batchId),BigInt(info.seq),r.movement,info.postedDigest,info.proof]})) {
          const batch=await get("/batch/"+info.batchId);
          r.explorer.batch=await nativeExplorer(batch.tx);
-         r.batch={...info,root:batch.root,tx:batch.tx,finalAt:batch.finalAt};
+         r.batch={...info,root:batch.root,tx:batch.tx,block:batch.block};
          run.status="Batch finalized · waiting for committee confirmation";
          log.save();
        }
