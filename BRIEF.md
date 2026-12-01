@@ -1,14 +1,5 @@
-# Hando: an agent that can't be talked into overpaying
+# Hando purchasing agent
 
-**Pitch.** Every AI buying agent has a weak spot: it knows the most its owner will pay. So a seller, or a prompt hidden in a product listing, can talk that number out of it.
+A seller can put a request for the buyer’s spending limit inside a listing. Hando gives the buying agent public quotes and keeps policy provisioning outside its bargaining process. The contract checks the selected quote against the encrypted ceiling, supplier eligibility and available funds. The hosted desk publishes the quote and whether zero moved. Repeated purchases can narrow the range of a reused ceiling. [Listing and signed response](docs/runs/6b894462-852c-4c9d-8b62-6262aa76eef1.json) · [Contract checks](src/HandoMandate.sol#L71) · [Measured privacy limits](docs/PRIVACY.md)
 
-Hando never knows its limit. The owner seals the ceiling and the approved suppliers with Fhish. Sellers make offers, and QoreChain checks "offer ≤ the sealed max" on encrypted numbers. The agent negotiates freely, pays only when the chain says yes, and nobody can learn or probe the limit: not the seller, not an injected prompt, not the agent itself.
-
-Category: **Post-Quantum AI Agents**, QoreChain "Build Before Q-Day". The deadline is Dec 2 2026 23:59 UTC.
-
-**Track requirements**, each shown in a README table:
-1. The agent's own **scoped EVM window**: transaction, value, duration and target limits.
-2. **Smart-account spending rules**: here the rules themselves are encrypted.
-3. **Authenticated messaging**: offers and agent messages are signed with ML-DSA-87 and verified with pqcVerify.
-
-Add an AI_USAGE.md for Best AI-Native.
+Hando targets the Post-Quantum AI Agents track of QoreChain Build Before Q-Day. The submission demonstrates a scoped agent window, encrypted spending rules and authenticated buyer and supplier messages. [Claims and evidence](README.md#claims-and-evidence) · [AI usage](AI_USAGE.md)
