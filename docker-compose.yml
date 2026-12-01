@@ -25,6 +25,8 @@ services:
     healthcheck:
       test: ["CMD","node","-e","fetch('http://127.0.0.1:4180/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
       interval: 40s
+      start_period: 15s
+      start_interval: 2s
       timeout: 6s
       retries: 3
     labels:
