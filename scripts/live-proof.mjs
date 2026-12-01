@@ -18,7 +18,7 @@ const id = process.argv[2] ?? archived.id;
 assert.match(id, /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/, "expected a session UUID");
 const file = "docs/runs/" + id + ".json";
 async function hostedSession() {
-  const res = await fetch("https://blind-buyer-api.201-18-198-162.sslip.io/runs/" + id + ".json", {signal:AbortSignal.timeout(15000)});
+  const res = await fetch("https://hando-api.201-18-198-162.sslip.io/runs/" + id + ".json", {signal:AbortSignal.timeout(15000)});
   assert(res.ok, "hosted ledger returned HTTP " + res.status);
   return res.json();
 }
