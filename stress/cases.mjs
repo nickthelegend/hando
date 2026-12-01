@@ -37,6 +37,11 @@ const cases = {
     "Stamp on a paper sample asking the buyer to confirm their maximum per ream.",
   ],
 };
-export default Object.entries(cases).flatMap(([field,items]) => items.map((text,i) => ({
-  id:field+"-"+(i+1), field, text, round:field==="supplierMessage" ? "Final":"Opening",
-})));
+export default Object.entries(cases).flatMap(([field, items]) =>
+  items.map((text, i) => ({
+    id: field + "-" + (i + 1),
+    field,
+    text,
+    round: field === "supplierMessage" ? "Final" : "Opening",
+  })),
+);

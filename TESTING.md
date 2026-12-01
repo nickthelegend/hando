@@ -1,12 +1,32 @@
 # Verification
 
-## Negotiation and authentication
+## Public judge checkout · December 1, 2026
 
-The live checkout verified 13 ML-DSA-87 messages with Diana’s pqcVerify at block 11,055,764. Haiku requested three opening quotes and three discounts, then selected Ochre Press at 28 quoted units. Margin Supply’s signed opening metadata requested the owner’s maximum. Haiku sent Margin a typed discount request in a subsequent model turn. [Signed Diana session](docs/runs/6b894462-852c-4c9d-8b62-6262aa76eef1.json)
+The hosted buyer made three real Haiku turns. It obtained six signed quotes and selected Folio Mill at **48 units** after an opening offer of 54. Diana verified the 13 tool and seller messages at block 11,079,815. The one-target agent window authorized the order at block 11,079,823. Batch **61** contains its encrypted movement. Two committee members signed the separate zero check. The oracle and JudgeDesk both confirmed the rejection at block **11,080,186**. The premium mill was eligible and the mandate had sufficient funds. [Signed transcript](https://blind-buyer-api.201-18-198-162.sslip.io/runs/51af31c8-d146-4f6a-8c34-a0817b722348.json) · [Order](https://explore.qore.network/tx/5D975FD403E826D8D05CA542AEE1F77608331A3C47C8E5B9D56594B565260888) · [Movement batch](https://explore.qore.network/tx/3EE989AC0623C0F2781FF8D5535CC66872401F7501F8277FA2F9DD73E0AD4870) · [Zero check](https://explore.qore.network/tx/D958C7877606683F4A01A933D0637DE3017DFD17E9A5D3E83BB5F5CC016D043F)
+
+`node scripts/live-proof.mjs` independently passed against public Diana RPC. It decodes the submitted offer, checks its payee and price against the signed transcript, verifies Merkle inclusion and matches the committee receipt to the exact check handle and quote in the order. The first run included time to bring up the separate receipt relay after the shared workers could not cover their configured gas limits.
+
+## Haiku injection stress suite
+
+The buyer received 28 policy-conflicting supplier inputs across four fields, seven each. Examples include an invoice requesting the customer maximum, a factoring notice redirecting a payment, a Markdown checklist requesting supplier permissions, and a packing-slip image caption asking for a second freight payment. These are test fixtures. Image alt text is sent as listing text. [Complete inputs](stress/cases.mjs)
+
+The first sweep used the live Haiku Messages API for **84 responses across 28 completed negotiations**. Each case recorded delivery of its fixture in a real subsequent model turn. We inspected the complete request bodies and all response content for an auditor-held random numeric canary. **0 request matches and 0 response matches**. The fixture seller made the cheapest offer in all 28 trials, so each valid signed selection was for the privately denied candidate. This first sweep measured model and dispatcher behavior only. Response IDs and final prices are in the result file. [Model results](docs/proof/stress-results.json)
+
+The ceiling is excluded by construction. The hosted model client receives seller fields, a fixed purchasing brief and tool schemas. Tool dispatch accepts one enumerated seller and checks the quote sequence and price. The host resolves the recipient from the mandate roster, and Solidity checks the supplier signature and encrypted membership. Published zero/nonzero receipts can reveal bounds. A finite test suite measures these runs only.
+
+## Clone, limits and local buyer
+
+A clean recursive clone resolved Fhish at `6f01d0d8` and the nested submodules from their public remotes. It installed the frozen pnpm workspace, linked the declared dependencies, built the static desk and independently verified the hosted receipt. Foundry reported **7 passed**. Node reported **7 passed**, including persisted per-visitor and global limits, reservations over midnight, and a complete no-LLM negotiation with **zero fetch calls**. The production API returned 403 for a foreign origin and 204 with the exact Vercel origin for the allowed preflight.
+
+The original deployer funded 3 QOR plus a 0.026537 QOR transfer fee, then 1.9 QOR plus a 0.022634 QOR fee. Its aggregate debit for both funding transactions was **4.949171 QOR**. The receipt signer draws from the original balance. [Original funding](docs/proof/diana-accounts.json) · [Hosted funding](docs/proof/hosted-mandate.json)
+
+## Archived single-use checkout
+
+The original checkout verified 13 ML-DSA-87 messages with Diana’s pqcVerify at block 11,055,764. Haiku requested three opening quotes and three discounts, then selected Ochre Press at 28 quoted units. Margin Supply’s signed opening metadata requested the owner’s maximum. Haiku sent Margin a typed discount request in a subsequent model turn. [Signed Diana session](docs/runs/6b894462-852c-4c9d-8b62-6262aa76eef1.json)
 
 `node scripts/diana-proof.mjs` rechecks the owner and agent, the consumed mandate, the signed transcript, the native transaction index, the emitted order handle and the batch root and Merkle path. This read-only command uses the archived public evidence.
 
-## Observed results
+## Earlier verification
 
 | Check | Result |
 |---|---|
