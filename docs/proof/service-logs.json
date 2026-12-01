@@ -1,0 +1,11 @@
+{
+  "service": "blind-buyer/api",
+  "containerId": "71705cd4fde1",
+  "created": "2026-12-01T09:53:49.600933955Z",
+  "through": "2026-12-01T12:23:25+00:00",
+  "retainedLines": 13,
+  "possibleDecimalCeilingLines": 0,
+  "membershipSequenceLines": 0,
+  "source": "Docker stdout and stderr without Docker timestamps",
+  "coverage": "Current Hando API container, published decimal range 26–40 and two text membership vectors"
+}

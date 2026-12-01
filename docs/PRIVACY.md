@@ -26,7 +26,9 @@ The local Hando revision runs the bargaining code in a separate Node process. Th
 
 On Node 26.5.0, a fresh process launched with each mode's actual permissions tried to read an existing owner-only file. Both reads returned `ERR_ACCESS_DENIED`. Both processes also lacked a write grant and subprocess permission. A normal model-free run through the same launcher produced 13 signed events and zero provider messages. This measures the local build and its trusted worker code. The historical Diana sessions predate the process split. A finite observation cannot prove that no future program, compromised host, supplied listing or operator can reveal a limit. [Permission check and results](proof/buyer-isolation.json) · [Reproduce](../scripts/privacy/process.mjs)
 
-The two earlier stress sweeps covered 56 Haiku negotiations and 168 distinct provider response IDs. Their auditors searched the complete outbound request bodies and inbound response bodies in memory and recorded zero exact canary matches. The first sweep used an independently chosen canary. The second used the private limit of its test mandate. The historical harness ran the auditor and purchaser in one process. Those records establish what reached the model for the measured runs. The retained hosted transcript contains signed tool events and supplier replies. Raw historical provider payloads, provider retention, VPS console history, process memory, swap and backups were unavailable to this audit. [First sweep](proof/stress-results.json) · [Settlement sweep](proof/stress-settlement.json)
+The two earlier stress sweeps covered 56 Haiku negotiations and 168 distinct provider response IDs. Their auditors searched the complete outbound request bodies and inbound response bodies in memory and recorded zero exact canary matches. The first sweep used an independently chosen canary. The second used the private limit of its test mandate. The historical harness ran the auditor and purchaser in one process. Those records establish what reached the model for the measured runs. The retained hosted transcript contains signed tool events and supplier replies. Raw historical provider payloads, provider retention, process memory, swap and backups were unavailable to this audit. [First sweep](proof/stress-results.json) · [Settlement sweep](proof/stress-settlement.json)
+
+The audit also inspected all 13 retained stdout and stderr lines of the Hando API container from its creation at 09:53 UTC through 12:23 UTC on December 1. Zero lines contained a decimal token in the published ceiling range or either textual representation of the demo membership vector. The scanner ran on the VPS and returned only counts. Earlier containers and host-level logs fall outside that interval. [Timestamped log counts](proof/service-logs.json) · [Log scanner](../scripts/privacy/service-logs.py)
 
 ## Trust and inference
 
@@ -37,4 +39,10 @@ Run both checks from the repository root after linking dependencies. The chain r
 ```sh
 node scripts/privacy/audit.mjs
 node scripts/privacy/process.mjs
+```
+
+To reproduce the container measurement over an authenticated operator connection, run the scanner in the Hando service directory. It reads the running service's retained Docker logs.
+
+```sh
+ssh -i ~/.ssh/hackathon_vps root@201.18.198.162 'cd /opt/hk/blind-buyer && python3 -' < scripts/privacy/service-logs.py
 ```
