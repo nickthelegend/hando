@@ -44,8 +44,8 @@ try {
       document.querySelector("#feed .event"),
   );
   await page.locator(".grid").scrollIntoViewIfNeeded();
-  await wait(4000);
   const offers = (performance.now() - beginning) / 1000;
+  await wait(5600);
   await page.locator("#slip-title").scrollIntoViewIfNeeded();
   await page
     .getByRole("heading", { name: "Nothing moved." })
@@ -108,7 +108,7 @@ try {
   }
   // Cut between click, offers and final receipt; preserve the actual wording and timestamps.
   cut(clicked - 0.4, 3, "live-click");
-  cut(offers - 1, 5, "live-offers");
+  cut(offers, 5, "live-offers");
   cut(confirmed + 0.4, 7, "live-rejection");
   fs.writeFileSync(
     dir + "/capture.json",

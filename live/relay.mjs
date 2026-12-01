@@ -74,9 +74,10 @@ export async function relayCheck(log, dep, ctx, info) {
       })
       .map((p) => p.catch(() => null)),
   );
-  const quorum = signatures.filter(Boolean).slice(0, 2);
-  if (quorum.length !== 2 || quorum[0].plaintext !== quorum[1].plaintext)
-    return;
+  const quorum = ["0", "1"]
+    .map(value => signatures.filter(s => s && String(s.plaintext) === value))
+    .find(group => group.length >= 2)?.slice(0, 2);
+  if (!quorum) return;
   // Recovery never repeats a possibly-broadcast native window or EVM transaction.
   run.relay = { attempted: true };
   log.save();
