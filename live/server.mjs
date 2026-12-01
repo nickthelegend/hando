@@ -51,8 +51,16 @@ async function recoverRuns() {
    }
  }
 }
-let recovering=true;
-recoverRuns().finally(()=>{recovering=false});
+let recovering=false;
+async function recover() {
+ if(active || recovering) return;
+ recovering=true;
+ try {await recoverRuns();}
+ catch(error) {console.error("Receipt recovery:",error.code || error.name);}
+ finally {recovering=false;}
+}
+void recover();
+setInterval(recover,60000).unref();
 const api=createServer(async(req,res)=>{
  const url=new URL(req.url,"http://localhost");
  res.setHeader("cache-control","no-store");
