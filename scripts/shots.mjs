@@ -47,6 +47,7 @@ async function checkMatrix(page) {
 }
 
 async function checkedReplay(page) {
+  await page.getByText("Replay of recorded run " + paid.id + ", 2026-12-01 UTC", {exact:true}).waitFor({timeout:5500});
   await page.getByText("Your browser verified all 13 ML-DSA-87 message signatures from the archived file.").waitFor({timeout: 5500});
   assert.match(await page.locator("#slip-kind").textContent(), /Recorded run, 2026-12-01 UTC/);
   assert.match(await page.locator("#slip-detail").textContent(), /Ochre Press · 16 units quoted. Batch 79/);

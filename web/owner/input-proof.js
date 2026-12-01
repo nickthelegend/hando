@@ -5,6 +5,7 @@ import { encodeAbiParameters, hexToBytes, keccak256, parseAbiParameters, toHex }
 import { publicKeyHash } from "../../scripts/kits/owner-limit.mjs";
 
 const crsHash = "0x4fac98ee7b0d68bc5e43e14d2beed67180d35be8b50c02fa0831a0dc963d34d6";
+const scheme = "fhish-tfhe-zkv2-1";
 const domain = parseAbiParameters("string, uint256, address, address, address, uint8");
 const sizeLimit = 1n << 30n;
 
@@ -26,14 +27,14 @@ export async function proveInputs(chainId, executor, owner, app, values) {
     crs = CompactPkeCrs.safe_deserialize(crsBytes, sizeLimit);
     return values.map(value => {
       const ty = typeof value === "boolean" ? 0 : 5;
-      const metadata = keccak256(encodeAbiParameters(domain, ["fhish-tfhe-zkv2-1", BigInt(chainId), executor, owner, app, ty]));
+      const metadata = keccak256(encodeAbiParameters(domain, [scheme, BigInt(chainId), executor, owner, app, ty]));
       const builder = CompactCiphertextList.builder(key);
       let proof;
       try {
         if (ty === 0) builder.push_boolean(value);
         else builder.push_u64(value);
         proof = builder.build_with_proof_packed(crs, hexToBytes(metadata), ZkComputeLoad.Verify);
-        return { user: owner, app, ty, list: toHex(proof.safe_serialize(sizeLimit)) };
+        return { scheme, user: owner, app, ty, list: toHex(proof.safe_serialize(sizeLimit)) };
       } finally {
         proof?.free();
         builder.free();
