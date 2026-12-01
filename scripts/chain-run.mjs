@@ -115,6 +115,16 @@ async function main() {
   execFileSync("forge", ["build", "--offline", "--skip", "test"], {
     stdio: "inherit",
   });
+  const fhishContracts = path.join(ROOT, "packages/contracts");
+  const required = ["FhishSettlement", "EncryptedScore"];
+  if (required.some((name) =>
+    !fs.existsSync(path.join(fhishContracts, "out", name + ".sol", name + ".json"))
+  )) {
+    execFileSync("forge", ["build", "--offline", "--skip", "test"], {
+      cwd: fhishContracts,
+      stdio: "inherit",
+    });
+  }
   const name = stress ? "JudgeDesk" : "HandoMandate";
   const contract = json(`out/${name}.sol/${name}.json`);
   const dep = await stack();

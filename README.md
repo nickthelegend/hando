@@ -1,10 +1,10 @@
 # Hando
 
-**Your agent never sees your limit.** Hando (한도, Korean for "limit") was called Blind Buyer until Dec 1 2026; the archived Diana deployments retain their original addresses and signing domains. New single-use deployments build HandoMandate.
+**Set a private spending limit and let your agent negotiate the price.** Hando (한도, Korean for "limit") was called Blind Buyer until December 1, 2026. The archived Diana deployments retain their original addresses and signing domains. New single-use deployments build HandoMandate.
 
-Let a purchasing agent bargain for you while your maximum price stays sealed. Three supplier bots quote for a ream of ivory paper. Claude Haiku selects a signed offer and QoreChain Diana settles it against the encrypted mandate.
+Three supplier bots quote for a ream of ivory paper. Claude Haiku selects a signed offer and QoreChain Diana settles it against the encrypted mandate.
 
-[Run a live negotiation](https://hando-qorechain.vercel.app) · [Watch the submission film](docs/film/blind-buyer.mp4)
+[Open the Hando desk](https://hando-qorechain.vercel.app) · [Watch the submission film](docs/film/blind-buyer.mp4)
 
 [Judge guide](docs/guide/index.mdx) · [Protocol paper](docs/HANDO-PAPER.md) · [Privacy audit](docs/PRIVACY.md) · [Test evidence](TESTING.md) · [Native mandate](docs/guide/native.mdx)
 
@@ -12,7 +12,9 @@ Let a purchasing agent bargain for you while your maximum price stays sealed. Th
 
 ## Try the judge checkout
 
-Choose **Premium ivory stock**, keep **Claude Haiku** selected and click **Run a live negotiation**. Watch the offers, the agent’s one-call window, the submitted order and the finalized batch. A second receipt publishes the committee’s answer to “did zero move?” The finality and committee steps take several minutes. The session URL survives a refresh.
+**Hosted checkout status, December 1 at 12:34 UTC.** The new desk’s API preflight returned HTTP 404. Until the VPS release, judges can verify the [signed 48-unit transcript](docs/runs/51af31c8-d146-4f6a-8c34-a0817b722348.json) and its [Diana receipt](docs/proof/live-rejection.json) directly.
+
+Once the new origin is enabled, choose **Premium ivory stock**, keep **Claude Haiku** selected and click **Run a live negotiation**. Watch the offers, the agent’s one-call window, the submitted order and the finalized batch. A second receipt publishes the committee’s answer to “did zero move?” The finality and committee steps take several minutes. The session URL survives a refresh.
 
 In the first hosted run Folio Mill discounted its offer to **48 units**. Haiku ordered it. The order transaction succeeded, then the committee confirmed **nothing moved** at block **11,080,186**. The premium scenario uses an approved supplier with a final quote above the ceiling. The public receipt proves zero movement. The scenario setup supplies the reason. Choose **Testnet** in the explorer. [Open this run](https://hando-qorechain.vercel.app/?run=51af31c8-d146-4f6a-8c34-a0817b722348) · [Order](https://explore.qore.network/tx/5D975FD403E826D8D05CA542AEE1F77608331A3C47C8E5B9D56594B565260888) · [Committee receipt](https://explore.qore.network/tx/D958C7877606683F4A01A933D0637DE3017DFD17E9A5D3E83BB5F5CC016D043F)
 
@@ -45,7 +47,7 @@ npm test
 node scripts/live-proof.mjs
 ```
 
-The last command independently matches the hosted agent’s signed quote to its Diana transaction, verifies the movement proof and checks the oracle and mandate events. Building Fhish’s additional ABI artifacts for the original archive or local devchain requires `(cd vendor/fhish/packages/contracts && forge build)`. [Operator guide](docs/NICK.md) · [Stress results](TESTING.md) · [Mobile desk](docs/shots/desk-375.jpg)
+The last command independently matches the hosted agent’s signed quote to its Diana transaction, verifies the movement proof and checks the oracle and mandate events. The archived receipt check uses public ABIs. The chain runner builds the vendored contracts for a local devchain when their artifacts are missing. [Operator guide](docs/NICK.md) · [Stress results](TESTING.md) · [Mobile desk](docs/shots/desk-375.jpg)
 
 ## What the track requirements look like
 
@@ -63,7 +65,7 @@ An owner or paid supplier with decryption rights can learn the actual movement. 
 
 ## Release status
 
-The Hando Vercel desk is public. It uses the existing hosted JudgeDesk and Fhish relayer. The new single-use Solidity contract, process-isolated buyer and native CosmWasm release are available in this checkout. **Pending operator release** are a fresh HandoMandate Diana creation and purchase, deployment of the isolated worker and activation of TLS for the Hando API alias. The original funding transactions debited 4.949171 test QOR including fees. The native code upload requires its own governance vote. [Operator details](docs/NICK.md) · [Native proposal](cosmos/proposal.json)
+The Hando Vercel desk is public. The existing hosted JudgeDesk, Fhish relayer and archived receipts remain reachable. The new single-use Solidity contract, process-isolated buyer and native CosmWasm release are available in this checkout. **Pending operator release** are a fresh HandoMandate Diana creation and purchase, deployment of the isolated worker and activation of TLS for the Hando API alias. The original funding transactions debited 4.949171 test QOR including fees. The native code upload requires its own governance vote. [Operator details](docs/NICK.md) · [Native proposal](cosmos/proposal.json)
 
 ## Original live deployment on Diana
 
