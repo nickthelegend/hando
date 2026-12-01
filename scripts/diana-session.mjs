@@ -30,7 +30,7 @@ export function checkoutJournal(file) {
   }
   return { state, once };
 }
-export async function sendEvm(client, call) {
+export async function sendEvm(client, call, maxFeeWei) {
   const { pub, account, wallet } = client;
   const creation = Boolean(call.bytecode);
   const data = creation ? encodeDeployData(call) : encodeFunctionData(call);
@@ -50,5 +50,6 @@ export async function sendEvm(client, call) {
     gas: (estimate * 115n) / 100n + 5000n,
     type: "legacy",
   };
+  if (maxFeeWei != null && tx.gas * gasPrice > maxFeeWei) throw Error("EVM fee exceeds reservation");
   return creation ? wallet.deployContract(tx) : wallet.writeContract(tx);
 }

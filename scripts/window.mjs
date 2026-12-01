@@ -56,6 +56,7 @@ export async function sendNative(
   { classical, pq, sender },
   messages,
   mode = "hybrid",
+  maxFeeUqor,
 ) {
   const { account } = await get(
     "/cosmos/auth/v1beta1/accounts/" + sender.bech32,
@@ -92,7 +93,10 @@ export async function sendNative(
     exactSimulation: true,
   });
   assert(sim.gasUsed > 0n);
-  const txBytes = sign((sim.gasUsed * 110n + 99n) / 100n + 5000n);
+  const gas = (sim.gasUsed * 110n + 99n) / 100n + 5000n;
+  const feeUqor = (gas + 9n) / 10n;
+  if (maxFeeUqor != null && feeUqor > BigInt(maxFeeUqor)) throw Error("Native fee exceeds reservation");
+  const txBytes = sign(gas);
   const hash = createHash("sha256").update(txBytes).digest("hex").toUpperCase();
   const sent = await broadcastTx({ rest, txBytes });
   assert.equal(sent.code, 0);
@@ -115,12 +119,12 @@ export async function sendNative(
             ),
         ),
       );
-    return { hash, block: Number(receipt.height), gasUsed: receipt.gas_used };
+    return { hash, block: Number(receipt.height), feeUqor: String(feeUqor), gasUsed: receipt.gas_used };
   }
   throw Error("Timed out waiting for native receipt " + hash);
 }
 
-export async function openWindow(role, address, targets, count, blocks) {
+export async function openWindow(role, address, targets, count, blocks, maxFeeUqor) {
   const signer = signerFor(
     readFileSync(role.evmKeyFile, "utf8").trim(),
     role.pqSeedFile,
@@ -135,7 +139,7 @@ export async function openWindow(role, address, targets, count, blocks) {
   );
   const receipt = await sendNative(signer, [
     { typeUrl: "/qorechain.pqc.v1.MsgOpenEVMWindow", value: window },
-  ]);
+  ], "hybrid", maxFeeUqor);
   const state = await get(
     "/qorechain/pqc/v1/evm_window/" + signer.sender.bech32,
   );
