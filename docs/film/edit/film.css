@@ -27,25 +27,30 @@ html, body {
   border-bottom: 2px solid var(--line);
 }
 .brand { font-size: 31px; line-height: 37px; letter-spacing: -1.7px; font-weight: 620; }
-.program { color: var(--fine); font-size: 24px; line-height: 36px; }
+.program { color: var(--fine); font-size: 29px; line-height: 36px; }
 .copy {
   position: absolute; left: 99px; top: 195px; bottom: 196px; width: 563px;
   display: flex; flex-direction: column; justify-content: center;
 }
-.kicker { margin: 0 0 38px; font-size: 25px; font-weight: 600; color: var(--fine); }
+.kicker { margin: 0 0 38px; font-size: 29px; font-weight: 600; color: var(--fine); }
 h1 { margin: 0; font-weight: 495; font-size: 78px; line-height: 1; letter-spacing: -4.6px; text-wrap: balance; }
 h1 em, .end em { font-family: Instrument, Georgia, serif; font-weight: 400; font-style: italic; color: var(--accent); letter-spacing: -.045em; }
 .description { margin: 30px 0 0; max-width: 548px; font-size: 36px; line-height: 1.23; letter-spacing: -1.3px; }
 .opening h1 { font-size: 69px; }
-.opening .description { font: italic 60px/1.04 Instrument, Georgia, serif; letter-spacing: -1.6px; color: var(--accent); }
+.opening .description { text-wrap: balance; font: italic 60px/1.04 Instrument, Georgia, serif; letter-spacing: -1.6px; color: var(--accent); }
 .plate, .screen {
   position: absolute; left: 710px; top: 166px; width: 1116px; height: 744px;
 }
 .plate { background: #f6efe3; outline: 2px solid var(--line); }
 .screen { object-fit: cover; z-index: 3; }
+.receipt-window {
+  position: absolute; left: 710px; top: 166px; width: 1116px; height: 744px;
+  overflow: hidden; z-index: 3;
+}
+#receipt-camera, #footage-explorer-batch { display: block; width: 100%; height: 100%; }
 .creditline {
   position: absolute; top: 932px; left: 710px; right: 94px;
-  color: var(--fine); font-size: 25px; line-height: 1.25; letter-spacing: -.4px;
+  color: var(--fine); font-size: 29px; line-height: 1.25; letter-spacing: -.4px;
 }
 .end .copy { top: 196px; bottom: 210px; }
 .end h1 { font-size: 125px; }

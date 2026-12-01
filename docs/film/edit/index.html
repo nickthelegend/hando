@@ -27,12 +27,20 @@
       <video id="footage-order" class="clip screen" data-start="39" data-duration="8" data-track-index="2" src="assets/order.mp4" muted playsinline></video>
       <video id="footage-check" class="clip screen" data-start="47" data-duration="9" data-track-index="2" src="assets/check.mp4" muted playsinline></video>
       <video id="footage-explorer-order" class="clip screen" data-start="56" data-duration="8" data-track-index="2" src="assets/explorer-order.mp4" muted playsinline></video>
-      <video id="footage-explorer-batch" class="clip screen" data-start="64" data-duration="8" data-track-index="2" src="assets/explorer-batch.mp4" muted playsinline></video>
+      <div class="receipt-window">
+        <div id="receipt-camera" data-layout-allow-overflow>
+          <video id="footage-explorer-batch" class="clip" data-start="64" data-duration="8" data-track-index="2" src="assets/explorer-batch.mp4" muted playsinline></video>
+        </div>
+      </div>
       <audio id="music" class="clip" data-start="0" data-duration="78" data-track-index="3" data-volume="1" src="assets/score.m4a"></audio>
     </main>
     <script>
       window.__timelines = window.__timelines || {};
-      window.__timelines.film = gsap.timeline({ paused: true });
+      const film = gsap.timeline({ paused: true });
+      film.fromTo("#receipt-camera", { scale: 1 }, {
+        scale: 1.48, transformOrigin: "100% 18%", duration: 0.65, ease: "power2.inOut",
+      }, 66.4);
+      window.__timelines.film = film;
     </script>
   </body>
 </html>

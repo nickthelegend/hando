@@ -58,10 +58,10 @@ async function take(name, width, height, seconds, setup, action) {
     const path = await video.path();
     const offset = Math.max(0, probe(path) - shotLength);
     execFileSync("ffmpeg", ["-hide_banner", "-loglevel", "error", "-y", "-ss", offset.toFixed(3),
-      "-i", path, "-t", String(seconds), "-an", "-vf", "fps=30", "-c:v", "libx264",
+      "-i", path, "-t", String(seconds), "-an", "-vf", "setpts=PTS-STARTPTS,fps=30,tpad=stop_mode=clone:stop_duration=0.1", "-c:v", "libx264",
       "-crf", "15", "-preset", "fast", "-pix_fmt", "yuv420p", "-movflags", "+faststart",
       output + "/" + name + ".mp4"]);
-    assert(Math.abs(probe(output + "/" + name + ".mp4") - seconds) < .07);
+    assert(Math.abs(probe(output + "/" + name + ".mp4") - seconds) < .001);
     console.log(name, seconds + "s");
   } finally {
     await context.close();
