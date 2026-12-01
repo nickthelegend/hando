@@ -26,6 +26,15 @@ Hando’s Forge remapping uses the pinned [contract sources](https://github.com/
 | FhishDecryptionOracle.confirmDelivery | `pqcVerify` authenticates each private-delivery envelope. The hosted zero check uses the public fulfillment path above. | [testSingleReadAndDeliveryRequireMatchingRequestAndDistinctNodes](../vendor/fhish/packages/contracts/test/usecases/Token.t.sol) |
 | BridgeEndpoint.deliver | The separate Fhish bridge example uses `pqcVerify` over a domain-bound bridge delivery. Hando’s checkout uses the token and settlement contracts. | [testDomainBoundDeliveryReplayAndPullRelease](../vendor/fhish/packages/contracts/test/usecases/Bridge.t.sol) |
 
+### Direct calls in Fhish’s test and evidence tools
+
+| Tool | Calls and assertions |
+| --- | --- |
+| [Devchain suite](../vendor/fhish/packages/devchain/test/devchain.test.mjs) | Calls both precompiles on the local EVM, checks signature and message/key substitution, and queries key status before and after proof-of-possession registration. Its opt-in live case exercises Diana’s verifier. |
+| [Accounting fuzz test](../vendor/fhish/packages/contracts/test/production/Accounting.t.sol) | `testFuzz_signatureDomains` runs five digest checks covering a valid input and changes of owner, key, chain or batch signer. |
+| [Node RPC suite](../vendor/fhish/packages/node/test/production/rpc.test.mjs) and [stack suite](../vendor/fhish/packages/node/test/production/stack.test.mjs) | The RPC suite encodes a key-status call to check gas accounting. The watchtower test verifies mined batch and input signatures, then changes the batch ID or input owner. |
+| [Film payment verifier](../vendor/fhish/docs/film/tools/verify-payment.mjs), [batch audit](../vendor/fhish/scripts/privacy/attach.mjs), [chain audit](../vendor/fhish/scripts/privacy/chain.mjs) and [threshold audit](../vendor/fhish/scripts/privacy/threshold.mjs) | The evidence scripts call `pqcVerify` and assert their results for recorded payment inputs, coprocessor attestations and committee replies. The browser checkout does not invoke these tools. |
+
 ## Other signature checks
 
 The owner wallet verifies its hybrid ADR-36 and ML-DSA-87 message using QoreSign and the native REST registry. The separate agent provisioning scripts use the same REST registry for registration status. The hosted receipt relay verifies node signatures off-chain before the oracle performs its on-chain quorum check. The native CosmWasm mandate uses Rust verification. [Owner file verification](../scripts/kits/owner-limit.mjs) · [Agent registration](../scripts/diana-accounts.mjs) · [Hosted registration](../live/identity.mjs) · [Receipt relay](../live/relay.mjs) · [Native mandate](../cosmos/src/lib.rs)
