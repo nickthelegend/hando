@@ -1,0 +1,17 @@
+<template>
+  <div id="root" class="page" data-composition-id="scene-seal" data-width="1920" data-height="1080">
+    <div class="masthead"><span class="brand">Blind Buyer</span><span class="program">QoreChain   /   Post-Quantum AI Agents</span></div>
+    <section class="copy">
+      <p class="kicker">Inside the original mandate</p>
+      <h1 id="seal-title">The owner <em>seals the terms.</em></h1>
+      <p class="description">The ceiling and supplier permissions are encrypted before buying begins.</p>
+    </section>
+    <div class="plate"></div>
+    <p class="creditline">Original Diana checkout   /   Owner mandate</p>
+  </div>
+  <script>
+    const tl = gsap.timeline({paused:true});
+    tl.fromTo("#seal-title", {y:12}, {y:0,duration:.4,ease:"power2.out"},0);
+    window.__timelines["scene-seal"] = tl;
+  </script>
+</template>

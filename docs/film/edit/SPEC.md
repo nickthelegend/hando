@@ -1,12 +1,13 @@
 # The paper order
 
-Follow one ream of ivory stock through the signed Diana record. The buying desk appears in the opening frame. The footage shows the hosted transcript replay and the two receipts on the explorer’s Testnet. No new financial action is part of the recording.
+The opening follows a fresh premium-stock checkout on the public desk. At 15 seconds the film switches to the earlier signed single-use mandate for a closer look at its transcript and encrypted batch.
 
 | Frames at 30 fps | Evidence on screen |
 | --- | --- |
-| 0–239 | Read-only desk, injection verdict and negotiation. The opening caption states the ordinary buying agent’s problem. |
-| 240–449 | The sealed mandate and the desk’s three steps. |
-| 450–749 | Replay the buyer’s requests and the signed opening quotes. |
+| 0–239 | A judge clicks the public desk and Haiku collects fresh signed quotes. |
+| 240–449 | Cut past the finality wait to the same order’s committee-confirmed rejection. |
+| 450–599 | The original single-use mandate and its sealed terms. |
+| 600–749 | Thirteen ML-DSA-87 buyer and supplier messages verified through pqcVerify. |
 | 750–959 | Open Margin Supply’s original listing metadata. |
 | 960–1169 | Hold the block verdict and the typed discount request in the same recording. |
 | 1170–1409 | The last tool call selects Ochre. Scroll to its final quote of 28 units. |

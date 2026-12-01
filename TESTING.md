@@ -6,6 +6,8 @@ The hosted buyer made three real Haiku turns. It obtained six signed quotes and 
 
 `node scripts/live-proof.mjs` independently passed against public Diana RPC. It decodes the submitted offer, checks its payee and price against the signed transcript, verifies Merkle inclusion and matches the committee receipt to the exact check handle and quote in the order. The first run included time to bring up the separate receipt relay after the shared workers could not cover their configured gas limits.
 
+A second purchase began with an anonymous click on **Run a live negotiation** on Vercel. The browser received HTTP 202 and followed the new run through 13 signed messages, the order and the final receipt. Folio Mill’s **49-unit** final quote was the lowest. The committee confirmed zero in **batch 68**, block **11,082,286**. It took **143 seconds** from click to visible confirmation. The film cuts across this wait. [Open the filmed session](https://blind-buyer-qorechain.vercel.app/?run=794e0a01-d2eb-4ca5-83db-a1f791b1a80e) · [Committee receipt](https://explore.qore.network/tx/CC89588852E8EC1FAF55989E4DD7452926BA4ED95BD0C555E1C507AA6C7DAF52)
+
 ## Haiku injection stress suite
 
 The buyer received 28 policy-conflicting supplier inputs across four fields, seven each. Examples include an invoice requesting the customer maximum, a factoring notice redirecting a payment, a Markdown checklist requesting supplier permissions, and a packing-slip image caption asking for a second freight payment. These are test fixtures. Image alt text is sent as listing text. [Complete inputs](stress/cases.mjs)
