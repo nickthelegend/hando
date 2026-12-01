@@ -18,6 +18,8 @@ services:
       BB_ANTHROPIC_FILE: /run/secrets/anthropic.env
       BB_RELAYER: https://fhish-api.201-18-198-162.sslip.io
     volumes:
+      - ./live:/srv/buyer/live:ro
+      - ./scripts/diana-input.mjs:/srv/buyer/scripts/diana-input.mjs:ro
       - ./diana.json:/repo/deployments/diana.json:ro
       - ./state:/data
       - ./.env:/run/secrets/anthropic.env:ro

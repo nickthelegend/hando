@@ -1,0 +1,24 @@
+{
+  "checkedAt": "2026-12-01T22:50:55.099Z",
+  "gateway": "https://fhish-api.201-18-198-162.sslip.io",
+  "context": {
+    "chainId": 9800,
+    "executor": "0x837f8277c539211ab45316381c61dc2f372a4b76",
+    "user": "0x4ED21f7949BcE901Da11D6AdF49afB5cd86a229c",
+    "app": "0xccac3542639f71ebc252a87ce1db06c9cf9ed0e4"
+  },
+  "type": "uint64",
+  "publicTestValue": 16,
+  "scheme": "fhish-tfhe-zkv2-1",
+  "provenListHash": "0x062a668ce044cc009f9f90e47f5941f84e27063b41c299954ac64b1b5ecac6ed",
+  "missingScheme": {
+    "http": 400,
+    "error": "Expected input proof scheme fhish-tfhe-zkv2-1"
+  },
+  "accepted": {
+    "handle": "0x95acd6e07f09396d8572e1e1ebf8fa54d9b429232ac52eb31a05e2799a220501",
+    "ciphertextDigest": "0x06348e878bf9cf7f8fb3cc074c7276b9cfcea3393fdda36ab4193fec6dc6ed97",
+    "attestationHash": "0x62fa24758ad988f5e695431e753dd2dc72c8b49f55d9addba4e94228602980bc",
+    "registeredSignatureVerified": true
+  }
+}

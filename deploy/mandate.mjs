@@ -4,11 +4,7 @@ import assert from "node:assert/strict";
 import * as wasm from "node-tfhe";
 import { parseAbi } from "viem";
 import { clients, loadDeployment } from "@fhish/node/src/lib.mjs";
-import {
-  encryptWasm,
-  fetchPublicKey,
-  submitInput,
-} from "@fhish/node/src/client.mjs";
+import { attestDianaInput, dianaProofKeys, inputScheme, proveDianaInput } from "../scripts/diana-input.mjs";
 import { openWindow } from "../scripts/window.mjs";
 import { checkoutJournal, sendEvm } from "../scripts/diana-session.mjs";
 
@@ -40,7 +36,8 @@ const relayer =
   process.env.BB_RELAYER || "https://fhish-api.201-18-198-162.sslip.io";
 const state = await (await fetch(relayer + "/status")).json();
 assert.equal(state.executor.toLowerCase(), dep.executor.toLowerCase());
-const netKey = await fetchPublicKey(relayer);
+assert.equal(state.inputProofScheme, inputScheme);
+const keys = await dianaProofKeys(relayer + "/keys/public", relayer + "/keys/crs");
 const { once } = checkoutJournal(".diana/host-mandate.json");
 async function mined(hash) {
   const r = await pub.waitForTransactionReceipt({ hash });
@@ -62,12 +59,8 @@ await once("configurationWindow", () =>
   openWindow(owner, account.address, [address, cash], 2, 480),
 );
 async function seal(ty, value) {
-  return submitInput(relayer, {
-    ty,
-    list: await encryptWasm(wasm, netKey, ty, value),
-    user: account.address,
-    app: address,
-  });
+  const input = proveDianaInput(wasm, keys, {chainId: dep.chainId, executor: dep.executor, user: account.address, app: address}, ty, value);
+  return attestDianaInput(pub, relayer, dep.executor, input);
 }
 const limit = await once("limit", () => seal(5, ceiling));
 const roster = [];

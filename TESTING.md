@@ -37,6 +37,12 @@ The hosted buyer made three real Haiku turns. It obtained six signed quotes and 
 
 A second purchase began with an anonymous click on **Run a live negotiation** on Vercel. The browser received HTTP 202 and followed the new run through 13 signed messages, the order and the final receipt. Folio Mill’s **49-unit** final quote was the lowest. The committee confirmed zero in **batch 68**, block **11,082,286**. It took **143 seconds** from click to visible confirmation. The film cuts across this wait. [Open the filmed session](https://blind-buyer-qorechain.vercel.app/?run=794e0a01-d2eb-4ca5-83db-a1f791b1a80e) · [Committee receipt](https://explore.qore.network/tx/CC89588852E8EC1FAF55989E4DD7452926BA4ED95BD0C555E1C507AA6C7DAF52)
 
+## Public Diana input gateway
+
+Run `scripts/heavy.sh node scripts/check-diana-input.mjs` on the workstation. The check proves the public value 16 for the hosted agent and JudgeDesk. It sends the same proven list twice. The gateway returns HTTP 400 when the scheme is omitted and issues an attestation when the request includes `fhish-tfhe-zkv2-1`. The client checks the returned ciphertext digest, domain-bound handle, registered signing-key hash and ML-DSA-87 signature against Diana. Both the Node provisioner and the owner form use this proof builder. [Live ingress evidence](docs/proof/diana-input-ingress.json) · [Shared client](scripts/diana-input.mjs) · [Fhish input protocol](https://github.com/nickthelegend/fhish-qorechain/blob/a0058a1d3aa6ba6dbbd7922de7e3ae234bdc4305/packages/node/src/client.mjs)
+
+Hosted negotiations reuse the encrypted ceiling and membership installed at configuration block 11,079,725. The receipt verifier reads that transaction and follows both executor input handles into the order’s comparison and selections. This proves which attested policy the order used. The gateway’s current proof scheme applies to newly issued inputs. [Order trace](live/policy-inputs.mjs) · [Hosted configuration](docs/proof/hosted-mandate.json)
+
 ## Denied-supplier orders and canary matches
 
 28 orders to a denied supplier moved zero; the ceiling is never given to the model. The observations below cover the isolated chain and the recorded provider requests.

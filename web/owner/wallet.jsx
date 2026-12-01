@@ -73,7 +73,7 @@ function Owner() {
     await verifyOwnerLimit(sealed, addresses.evm);
     await checkAccount(provider.current, owner);
     setDownload(URL.createObjectURL(new Blob([JSON.stringify(sealed) + "\n"], { type: "application/json" })));
-    setStatus("Limit sealed. Diana’s registered key verified the owner signature. Save the signed file for your operator.");
+    setStatus("Limit sealed. Diana’s registered key verified the owner signature. Save this signed record. Use the configuration form for a new Diana mandate.");
   }
   async function prepare(form) {
     setTransaction(null);

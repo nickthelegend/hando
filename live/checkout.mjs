@@ -6,6 +6,7 @@ import { keccak256, stringToHex, parseAbi, parseEventLogs } from "viem";
 import { abi, clients, loadDeployment } from "@fhish/node/src/lib.mjs";
 import { negotiate, signed } from "../agent/negotiate.mjs";
 import { identity, role, stateDir } from "./identity.mjs";
+import { tracePolicyInputs } from "./policy-inputs.mjs";
 import { relayCheck, receiptSigner } from "./relay.mjs";
 import { evmMax, nativeMax, maxGoods, relayReserve } from "./budget.mjs";
 import { openWindow } from "../scripts/window.mjs";
@@ -181,7 +182,9 @@ export async function settle(log, { mandate, client, relay }, admissions) {
   const check = events(order, deskAbi, desk.address, "CheckRequested")[0]?.args;
   assert.equal(movement?.quote, submission.quote);
   assert.equal(check?.quote, submission.quote);
+  const policyInputs = await tracePolicyInputs(pub, mandate, dep.executor, order);
   run.receipt = {
+    policyInputs,
     tx: submission.tx,
     block: Number(order.blockNumber),
     movement: movement.encryptedMovement,

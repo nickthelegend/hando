@@ -4,6 +4,8 @@ Movement batch 61 · block 11079839 · 0x0ece851adfa4e8993c684669be4a1677f574499
   https://explore.qore.network/tx/3EE989AC0623C0F2781FF8D5535CC66872401F7501F8277FA2F9DD73E0AD4870
 Committee receipt 20 · block 11080186 · 0xe401e62b5f91968ff1a218db2121ac9b2f0799c20737812a511c640c6090e7c8
   https://explore.qore.network/tx/D958C7877606683F4A01A933D0637DE3017DFD17E9A5D3E83BB5F5CC016D043F
+Attested policy inputs consumed · configure 0x5c057afa041a9558beb37e78b0d7c59a5afaae52a68c0aeb15f999380803ff89 · block 11079725
+Ceiling handle 0xe4b473503b8ec5b91338e04c136d6c6824d731ff2fc3b82cadf67a94381e0501 · membership handle 0x5b68be7ccbf4cb31d80fc5dc69df399518c21abfbb391148c971e3bdeb0f0001
 ML-DSA-87 batch signature verified by pqcVerify eth_call at block 11079839 · digest 0x2f62eae35c471ab986f4233fa037d712cc0f835e1759e45ff77f1bbe85733aeb
 Coprocessor signing key (Keccak-256) 0xa5554bd7907a596866a21190ac675f8aeae95c233dcd5b784eba2e9a43bca57e
 TFHE evaluation key (SHA3-256, deployment manifest) 7765a313ed29741345c0991f8c90f83eedca87672b3d2c561a75fe9149297e4e

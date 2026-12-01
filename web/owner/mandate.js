@@ -1,6 +1,6 @@
 import { createPublicClient, encodeFunctionData, getAddress, http, parseAbi } from "viem";
 import { qorechainTestnet } from "@qorechain/evm";
-import { attestInput, verifyInput } from "../../vendor/fhish/packages/sdk/src/browser.js";
+import { attestDianaInput } from "../../scripts/diana-input.mjs";
 import archive from "../../docs/proof/hosted-mandate.json";
 import deployment from "../../vendor/fhish/deployments/diana.json";
 import { proveInputs } from "./input-proof.js";
@@ -24,8 +24,7 @@ export async function prepareMandate(address, ceiling, members) {
     throw Error("Enter a Diana HandoMandate using the released Fhish executor and paper token.");
   const inputs = await proveInputs(chainId, executor, owner, app, [ceiling, ...members]);
   async function attest(input) {
-    const sealed = await attestInput(location.origin + "/owner/relay", input);
-    if (!await verifyInput(pub, executor, input, sealed)) throw Error("Invalid Diana input attestation.");
+    const sealed = await attestDianaInput(pub, location.origin + "/owner/relay", executor, input);
     return { handle: sealed.handle, proof: sealed.proof };
   }
   const limit = await attest(inputs[0]);

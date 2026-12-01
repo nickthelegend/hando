@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import { createPublicClient, decodeFunctionData, http, isAddressEqual, keccak256, parseAbi, parseEventLogs } from "viem";
 import { IQORE_PQC_ABI, PRECOMPILE_ADDRESSES } from "@qorechain/evm";
 import { leaf, merkleProof, merkleRoot } from "@fhish/node/src/shared.mjs";
+import { tracePolicyInputs } from "../live/policy-inputs.mjs";
 import mandate from "../docs/proof/hosted-mandate.json" with { type: "json" };
 import keys from "../docs/proof/diana-key-fingerprints.json" with { type: "json" };
 import deployment from "../vendor/fhish/deployments/diana.json" with { type: "json" };
@@ -109,6 +110,8 @@ async function verify(input) {
   const [orderReceipt, [offer]] = await Promise.all([
     pub.getTransactionReceipt({hash: order.evmHash}), callArgs(order.evmHash, mandate.address, "accept"),
   ]);
+  const policy = await tracePolicyInputs(pub, mandate, deployment.executor, orderReceipt);
+  assert(isAddressEqual(policy.payee, offer.payee), "Selected payee differs from the attested membership used");
   assert.equal(orderReceipt.blockNumber, order.height, "Order height mismatch");
   assert(isAddressEqual(orderReceipt.from, mandate.agent), "Unexpected purchasing agent");
   const {quote, encryptedMovement} = receiptEvent(orderReceipt, "Processed", mandate.address);
@@ -150,6 +153,8 @@ async function verify(input) {
   for (const [label, tx] of [["Order", order], ["Movement batch " + batch.batchId, batchIndex], ["Committee receipt " + id, checkIndex]]) {
     console.log(label + " · block " + tx.height + " · " + tx.evmHash + "\n  https://explore.qore.network/tx/" + tx.nativeHash);
   }
+  console.log("Attested policy inputs consumed · configure " + policy.configuration + " · block " + policy.configurationBlock);
+  console.log("Ceiling handle " + policy.ceiling.handle + " · membership handle " + policy.membership.handle);
   console.log("ML-DSA-87 batch signature verified by pqcVerify eth_call at block " + batch.height + " · digest " + batch.digest);
   console.log("Coprocessor signing key (Keccak-256) " + keys.coprocessorKeyHash);
   console.log("TFHE evaluation key (SHA3-256, deployment manifest) " + keys.evaluationKey.digest);

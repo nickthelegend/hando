@@ -32,6 +32,7 @@ import {
   userDecrypt,
 } from "@fhish/node/src/client.mjs";
 import { checkoutJournal, persistentKey, sendEvm } from "./diana-session.mjs";
+import { attestDianaInput, dianaProofKeys, inputScheme, proveDianaInput } from "./diana-input.mjs";
 import { openWindow } from "./window.mjs";
 import { verifyOwnerLimit, publicKeyHash } from "./kits/owner-limit.mjs";
 import { verifyMessages } from "./verify.mjs";
@@ -49,7 +50,7 @@ const local = network === "local";
 const stress = process.argv.includes("--stress");
 assert(!stress || (local && process.argv.includes("--isolated")));
 const relayer =
-  process.env.BB_RELAYER ?? "http://127.0.0.1:" + (local ? 8701 : 8820);
+  process.env.BB_RELAYER ?? (local ? "http://127.0.0.1:8701" : "https://fhish-api.201-18-198-162.sslip.io");
 const nodeUrls = [0, 1, 2].map(
   (i) => "http://127.0.0.1:" + ((local ? 8710 : 8821) + i),
 );
@@ -164,8 +165,11 @@ async function main() {
   if (sealFile) {
     ownerList = await verifyOwnerLimit(json(sealFile), owner.account.address);
     assert.equal(keccak256(await fetchPublicKey(relayer)), publicKeyHash, "Diana encryption key changed");
+    assert(checkpoint.state.limitInput, "Fresh Diana configuration requires a mandate-bound proof. Use the owner configuration form or the owner policy file. Portable v1 seals can resume an already attested input.");
   }
+  const proofKeys = !local && await dianaProofKeys(relayer + "/keys/public", relayer + "/keys/crs");
   if (!local) {
+    assert.equal(st.inputProofScheme, inputScheme, "Diana requires a proof-enabled gateway");
     const fingerprint = ownerList ? keccak256(ownerList) : null;
     if (checkpoint.state.limitInput && !Object.hasOwn(checkpoint.state, "ownerSeal"))
       assert(!fingerprint, "Use a fresh mandate for a new owner seal");
@@ -295,23 +299,13 @@ async function main() {
   };
   log?.save();
   const base = { address, abi: contract.abi };
-  const networkKey = await fetchPublicKey(relayer);
-  async function seal(label, ty, value, sealedList) {
-    const input = {
-      ty,
-      list: sealedList ?? await encryptWasm(wasm, networkKey, ty, value),
-      user: owner.account.address,
-      app: address,
-    };
-    if (!local) {
-      // Keep the randomized encrypted input for a gateway that rejoins after this checkout.
-      fs.writeFileSync(
-        path.join(checkoutDir, label + ".sealed.json"),
-        JSON.stringify(input),
-        { mode: 0o600 },
-      );
-    }
-    return submitInput(relayer, input);
+  const networkKey = local && await fetchPublicKey(relayer);
+  async function seal(label, ty, value) {
+    const user = owner.account.address;
+    if (local) return submitInput(relayer, {ty, user, app: address, list: await encryptWasm(wasm, networkKey, ty, value)});
+    const input = proveDianaInput(wasm, proofKeys, {chainId: dep.chainId, executor: dep.executor, user, app: address}, ty, value);
+    fs.writeFileSync(path.join(checkoutDir, label + ".sealed.json"), JSON.stringify(input), { mode: 0o600 });
+    return attestDianaInput(pub, relayer, dep.executor, input);
   }
   const sampleMembership = local ? randomInt(1, 1 << names.length) : 0;
   const policyFile = local
@@ -330,7 +324,7 @@ async function main() {
       policy.members.length === names.length &&
       policy.members.every((x) => typeof x === "boolean"),
   );
-  const limit = await once("limitInput", () => seal("limit", 5, ceiling, ownerList)),
+  const limit = await once("limitInput", () => seal("limit", 5, ceiling)),
     candidates = [];
   for (let i = 0; i < names.length; i++) {
     const { handle, proof } = await once("membershipInput" + i, () =>
