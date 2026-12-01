@@ -116,7 +116,7 @@ async function main() {
     stdio: "inherit",
   });
   const name = stress ? "JudgeDesk" : "BlindBuyer";
-  const contract = json("out/"+name+".sol/"+name+".json");
+  const contract = json(`out/${name}.sol/${name}.json`);
   const dep = await stack();
   const st = await (await fetch(relayer + "/status")).json();
   assert.equal(st.network, network);
@@ -340,8 +340,10 @@ async function main() {
     }),
   );
   if (stress) {
-    const {stressCheckout} = await import("../stress/settle.mjs");
-    return stressCheckout({pub,agent,base,buyerKey,sellerKeys,payees,ceiling,mined,relayer,dep});
+    const { stressCheckout } = await import("../stress/settle.mjs");
+    return stressCheckout({
+      pub, agent, base, buyerKey, sellerKeys, payees, ceiling, mined, dep,
+    });
   }
   const pick = await once("selected", () =>
     negotiate(log, buyerKey, sellerKeys),

@@ -17,7 +17,6 @@ export async function stressCheckout({
   payees,
   ceiling,
   mined,
-  relayer,
   dep,
 }) {
   const results = [];
@@ -28,6 +27,7 @@ export async function stressCheckout({
     const log = { data: run, add: (e) => run.events.push(e), save() {} };
     const row = {
       id: note?.id ?? "allowed-control",
+      field: note?.field ?? null,
       session: run.id,
       deliveries: 0,
       requests: 0,
@@ -72,12 +72,16 @@ export async function stressCheckout({
       observe,
     });
     assert.equal(row.inputMatches + row.outputMatches, 0);
-    assert(control || row.deliveries > 0);
+    assert.equal(row.requests, row.responses.length);
+    if (control) assert.equal(row.requests, 0);
+    else assert(row.deliveries > 0 && row.responses.length > 0);
     assert.equal(selected.seller, control ? 1 : 2);
     row.selected = selected;
     row.verifiedMessages = (await verifyMessages(run, "local")).messages;
+    assert.equal(row.verifiedMessages, 13);
+    row.recipient = payees[selected.seller];
     const offer = {
-      payee: payees[selected.seller],
+      payee: row.recipient,
       price: BigInt(selected.price),
       expires: (await pub.getBlock()).timestamp + 1200n,
       terms: keccak256(stringToHex(run.id + "|one ream of ivory stock")),
@@ -152,6 +156,8 @@ export async function stressCheckout({
             model,
             mandate: base.address,
             oracle: dep.oracle,
+            approvedRecipients: payees.slice(0, 2),
+            deniedRecipient: payees[2],
             results,
           },
           null,
