@@ -1,4 +1,5 @@
 // Signed-out production checks. All order and receipt reads are read-only.
+import { checkOwnerDownload } from "./check-owner-download.mjs";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import { createRequire } from "node:module";
@@ -13,15 +14,17 @@ const browser = await chromium.launch({ channel: "chrome", headless: true });
 
 async function capture(page, name, width) {
   await page.evaluate(() => document.fonts.ready);
-  await page.locator(".hero-art img").evaluate(img => img.decode());
+  await page.locator("img").evaluateAll(imgs => Promise.all(imgs.map(img => img.decode())));
   assert(await page.evaluate(() => document.documentElement.scrollWidth === innerWidth), "Horizontal overflow");
-  await page.screenshot({path: "docs/shots/" + name + "-" + width + ".jpg", fullPage: true, type: "jpeg", quality: 88});
+  await page.screenshot({path: "docs/shots/" + name + "-" + width + ".jpg", fullPage: name !== "replay", type: "jpeg", quality: 88});
 }
 
 async function checkedReplay(page) {
   await page.getByText("Your browser verified all 13 ML-DSA-87 message signatures from the archived file.").waitFor({timeout: 5500});
-  assert.match(await page.locator("#slip-kind").textContent(), /Recorded run · 2026-12-01 UTC/);
+  assert.match(await page.locator("#slip-kind").textContent(), /Recorded run, 2026-12-01 UTC/);
   assert.match(await page.locator("#slip-detail").textContent(), /Ochre Press · 16 units quoted. Batch 79/);
+  assert.equal(await page.locator("#transcript-kind").textContent(), "Replay of recorded run " + paid.id + ", 2026-12-01 UTC");
+  await page.waitForFunction(() => Math.abs(document.querySelector("#transcript").getBoundingClientRect().top) < 4);
   const rows = page.locator("#feed .event");
   assert.equal(await rows.count(), 13);
   for (const [i, row] of (await rows.allTextContents()).entries())
@@ -34,8 +37,14 @@ async function checkedReplay(page) {
 }
 
 try {
+  const staticPage = await browser.newPage({javaScriptEnabled: false});
+  await staticPage.goto(home, {waitUntil: "domcontentloaded"});
+  assert.equal(await staticPage.locator("#record section").count(), 2);
+  assert.equal(await staticPage.locator("#slip-link").getAttribute("href"), rejected.receipt.explorer.check);
+  await staticPage.close();
+
   for (const width of [375, 1440]) {
-    const page = await browser.newPage({viewport: {width, height: width === 375 ? 812 : 1000}, locale: "en-US", timezoneId: "UTC", reducedMotion: "reduce"});
+    const page = await browser.newPage({viewport: {width, height: width === 375 ? 812 : 1000}, locale: "en-US", timezoneId: "UTC", reducedMotion: width === 375 ? "reduce" : "no-preference"});
     const errors = [];
     page.on("pageerror", e => errors.push(e.message));
     page.on("console", m => { if (m.type() === "error") errors.push(m.text()); });
@@ -46,14 +55,22 @@ try {
     console.log(width + "px · signed-out homepage showed a real ledger in " + (Date.now() - start) + " ms");
     assert.equal(await page.locator("#start").innerText(), "Run a live negotiation");
 
-    await page.goto(home + "?run=" + rejected.id, {waitUntil: "domcontentloaded"});
-    await page.getByRole("heading", {name: "Nothing moved."}).waitFor({timeout: 5500});
+    const receipts = page.locator("#record section");
+    assert.equal(await receipts.count(), 2);
+    for (const [i, proof] of [rejected, paid].entries()) {
+      const section = receipts.nth(i);
+      assert.equal(await section.locator(".eyebrow").textContent(), "Recorded run, 2026-12-01 UTC");
+      assert.match(await section.locator(".status").innerText(), i === 0 ? /48 units quoted · Nothing moved/ : /16 units paid/);
+      assert.deepEqual(await section.locator("a").evaluateAll(links => links.map(a => a.href)),
+        ["order", "batch", "check"].map(key => proof.receipt.explorer[key]));
+    }
     assert.equal(await page.locator("#feed .event").count(), 13);
     assert.equal(await page.locator("#offers .offer").count(), 3);
     assert.equal(await page.locator("#slip-link").getAttribute("href"), rejected.receipt.explorer.check);
+    for (const key of ["og:image", "twitter:image"])
+      assert.equal(await page.locator('meta[property="' + key + '"],meta[name="' + key + '"]').getAttribute("content"), home + "og.jpg");
+    assert.match(await page.locator('section[aria-labelledby="trust-heading"]').innerText(), /classical security/);
     await capture(page, "desk", width);
-    await page.getByText("Inspect evidence", {exact:true}).click();
-    assert.equal(await page.getByRole("link", {name:"View settlement on Diana"}).getAttribute("href"), rejected.receipt.explorer.batch);
 
     await page.getByRole("link", {name: "Replay a recorded run"}).click();
     await checkedReplay(page);
@@ -71,6 +88,9 @@ try {
     await page.locator("#refresh").click();
     await page.waitForFunction(() => !document.querySelector("#refresh").disabled);
     await page.getByRole("link", {name:"Seal my own limit"}).click();
+    await page.getByText("Download the unsigned configure transaction", {exact:true}).click();
+    await capture(page, "owner", width);
+    if (width === 1440) await checkOwnerDownload(page);
     await page.getByRole("button", {name:"Connect QoreX"}).click();
     await page.getByText(/Setup required · Open Hando in QoreX/).waitFor();
     assert.deepEqual(errors, []);
@@ -84,6 +104,9 @@ try {
   page.on("pageerror", e => exceptions.push(e.message));
   await page.route(ledger, () => {}); // Hold the list request until the desk's deadline.
   await page.goto(home, {waitUntil: "domcontentloaded"});
+  await page.locator("#feed .event").first().waitFor();
+  assert.equal(await page.locator("#record section").count(), 2);
+  await page.locator("#runs").selectOption("");
   await page.getByRole("heading", {name:"Ledger unavailable."}).waitFor({timeout:5500});
   for (const id of ["feed", "offers", "record", "slip-detail"])
     assert.match(await page.locator("#" + id).innerText(), /timed out.*Refresh/);
@@ -113,8 +136,8 @@ try {
 
   // A failed static archive must not block an unrelated live session.
   await page.route("**/runs/*.json", route => route.abort("failed"));
-  await page.goto(home, {waitUntil:"domcontentloaded"});
-  await page.locator("#feed .event").first().waitFor({timeout:5500});
+  await page.goto(home + "?recent=1", {waitUntil:"domcontentloaded"});
+  await page.waitForFunction(() => !document.querySelector("#refresh").disabled);
   await page.route(ledger, route => route.fulfill({json:[]}));
   await page.locator("#refresh").click();
   await page.getByRole("heading", {name:"No session yet."}).waitFor();
@@ -123,7 +146,7 @@ try {
   assert.match(await page.locator("#record").innerText(), /No order receipt/);
   await page.unroute(ledger);
   await page.locator("#refresh").click();
-  await page.locator("#feed .event").first().waitFor({timeout:5500});
+  await page.waitForFunction(() => document.querySelector("#runs").value && !document.querySelector("#refresh").disabled);
   assert.deepEqual(exceptions, []);
   await page.close();
   console.log("Verified timeout, empty list, unavailable archive, altered signature and retry against the production app");
