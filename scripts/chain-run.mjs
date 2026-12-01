@@ -159,7 +159,7 @@ async function main() {
     : checkoutJournal(path.join(checkoutDir, "checkout.json"));
   const once = (label, fn) => (checkpoint ? checkpoint.once(label, fn) : fn());
   // Verify the portable wallet seal before opening a window or spending QOR.
-  const sealFile = diana?.owner.sealedLimitFile;
+  const sealFile = !local && diana.owner.sealedLimitFile;
   let ownerList;
   if (sealFile) {
     ownerList = await verifyOwnerLimit(json(sealFile), owner.account.address);
