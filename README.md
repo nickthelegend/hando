@@ -6,6 +6,8 @@ Let a purchasing agent bargain for you while your maximum price stays sealed. Th
 
 [Run a live negotiation](https://hando-qorechain.vercel.app) · [Watch the submission film](docs/film/blind-buyer.mp4)
 
+[Judge guide](docs/guide/index.mdx) · [Protocol paper](docs/HANDO-PAPER.md) · [Privacy audit](docs/PRIVACY.md) · [Test evidence](TESTING.md) · [Native mandate](docs/guide/native.mdx)
+
 ![Hando purchasing desk](docs/shots/desk-1440.jpg)
 
 ## Try the judge checkout
@@ -24,13 +26,12 @@ In Claude mode Anthropic receives the system instructions, tool schemas, paper o
 
 Choose **No LLM** to have a local price comparison request all quotes and discounts and select the cheapest. The same signing protocol, recipient binding, scoped purchase and encrypted settlement run on Diana. This mode makes zero Anthropic requests. For both modes, the published zero bit plus the public quote reveals how much was paid. Repeated decisions can bound a reused ceiling. Fhish uses an off-chain TFHE coprocessor, a trusted dealer and a two-of-three committee hosted by one operator. [AI usage](AI_USAGE.md) · [Fhish threat model](https://github.com/nickthelegend/fhish-qorechain/blob/6f01d0d8912a9f88b0e856d0315786d536bd80a9/docs/THREAT_MODEL.md)
 
-## Run from a public clone
+## Run from a source checkout
 
-Use Node 22+, pnpm 10 and Foundry with solc 0.8.28.
+Use Node 22+, pnpm 10 and Foundry with solc 0.8.28. At 11:56 UTC on December 1 the public Hando branch at `42e97b1` contained only CI files. **BLOCKED for public-clone reproduction** until the project owner publishes the application source. These commands work from a checkout containing `package.json` and `vendor/fhish`. [Public tree at inspection](https://github.com/nickthelegend/hando/tree/42e97b14003ac01b94920aa5c9750a8724b34cca)
 
 ```sh
-git clone --recursive https://github.com/nickthelegend/hando.git
-cd hando
+git submodule update --init --recursive
 pnpm --dir vendor/fhish install --frozen-lockfile
 npm run link
 npm run web
@@ -60,7 +61,11 @@ The public roster is the set of candidates. Membership bits and the ceiling are 
 
 An owner or paid supplier with decryption rights can learn the actual movement. A paid supplier can infer its price fit the policy and can share that inference. New mandates with reused limits can reveal further bounds. The UI displays a finalized **encrypted result** only after verifying its Merkle inclusion in a final batch. Anyone can verify the public evidence independently. Fhish’s trusted dealer, committee threshold and input-attestation assumptions also apply. [Fhish threat model](https://github.com/nickthelegend/fhish-qorechain/blob/6f01d0d8912a9f88b0e856d0315786d536bd80a9/docs/THREAT_MODEL.md)
 
-## Live deployment on Diana
+## Release status
+
+The Hando Vercel desk is public. It uses the existing hosted JudgeDesk and Fhish relayer. The new single-use Solidity contract, process-isolated buyer and native CosmWasm release are available in this checkout. **Pending operator release** are a fresh HandoMandate Diana creation and purchase, deployment of the isolated worker and activation of TLS for the Hando API alias. The original funding transactions debited 4.949171 test QOR including fees. The native code upload requires its own governance vote. [Operator details](docs/NICK.md) · [Native proposal](cosmos/proposal.json)
+
+## Original live deployment on Diana
 
 BlindBuyer at `0xf4f82bd9e49d1eb7600bdd126a1e470050bb2c48` uses the existing Fhish token, executor, ceremony and settlement service. The new owner received 2 test QOR and the new agent received 1 test QOR. The three supplier bots use registered test wallets as payout endpoints. Every explorer URL below points to the corresponding native transaction hash. [Machine-readable proof](docs/proof/diana-checkout.json) · [Funding and registrations](docs/proof/diana-accounts.json)
 

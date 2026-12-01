@@ -1,5 +1,12 @@
 # Operator handoff
 
+## December 1 release handoff
+
+- **Public source BLOCKED.** The public [Hando tree at 11:56 UTC](https://github.com/nickthelegend/hando/tree/42e97b14003ac01b94920aa5c9750a8724b34cca) contained only CI files. The project owner must reconcile the remote history and publish the intended source before a judge can reproduce the checkout from GitHub.
+- The [Hando desk](https://hando-qorechain.vercel.app/) uses the [existing API](https://blind-buyer-api.201-18-198-162.sslip.io/health). The local Compose configuration serves both names from a single service so they share reservations. The Hando API alias needs the Traefik release and a valid certificate. Its TLS handshake failed during this check. Keep the existing persistent state and Compose project identity when releasing. Check fresh TLS, CORS, API health and both aliases before directing clients to the new name.
+- The single-use HandoMandate needs a funded operator-authorized Diana release. From a configured source checkout, use `scripts/heavy.sh scripts/run-diana.sh --hando`. This uses the hosted Fhish relayer, the existing signer paths, a new private journal in `.diana/hando-mandate/` and a distinct public proof in `docs/proof/hando-checkout.json`. An unflagged run retains the original journal. At block 11,085,314 the owner held 0.5933748 QOR and the original dedicated agent held 0.10958205 QOR. Simulate fees against those balances before funding. Prior aggregate deployer debit was 4.949171 QOR. A signed public rollout and an additional transfer require the operator's authorization within the remaining cap.
+- The [native proposal](../cosmos/proposal.json) embeds Hando's Wasm release. Fhish proposal 62 had already entered voting. Its submitted messages contain only the Fhish release. Hando needs a separate proposal and governance deposit of 10 test QOR. This deposit exceeds the remaining Hando funding allowance. [Fhish proposal](https://api-testnet.qore.host/cosmos/gov/v1/proposals/62) · [Cosmos governance messages](https://docs.cosmos.network/sdk/latest/modules/gov/README)
+
 ## Hosted judge service
 
 Production uses Vercel for the desk and Traefik on the VPS for the API. The service root is `/opt/hk/blind-buyer`. The single Docker Compose replica runs as uid 1000 with a read-only root filesystem, a private persistent `state/` directory and a mode-600 `.env` mounted read-only. Only the Anthropic credential line from the approved local file belongs there. The owner and deployer credentials stay on the operator machine.
@@ -23,7 +30,7 @@ The `deploy/` provisioning scripts were used once for this owned installation. R
 
 ## Local
 
-Use `git clone --recursive`, then `pnpm --dir vendor/fhish install --frozen-lockfile` and `npm run link`. Build Fhish contract ABIs with `(cd vendor/fhish/packages/contracts && forge build)`. Heavy steps use `scripts/heavy.sh`, which takes the shared lock and checks the PID before releasing it. The chain runner builds the current BlindBuyer artifact under that same lock with the installed compiler. Run scripts from this repository root. Fhish’s existing compiled contracts and native engine must be available.
+Use `git clone --recursive`, then `pnpm --dir vendor/fhish install --frozen-lockfile` and `npm run link`. Build Fhish contract ABIs with `(cd vendor/fhish/packages/contracts && forge build)`. Heavy steps use `scripts/heavy.sh`, which takes the shared lock and checks the PID before releasing it. The chain runner builds the current HandoMandate artifact under that same lock with the installed compiler. Run scripts from this repository root. Fhish’s existing compiled contracts and native engine must be available.
 
 The default e2e uses the running devchain on 8645, gateway on 8701 and decryption nodes on 8710–8712. If the stack is down and the ports are free, `npm run e2e -- local --isolated` uses the installed Fhish devchain, engine and three nodes with temporary state in this repository. This mode reads the existing ceremony, including the three worker-specific sealed share bundles. It closes its own services and removes its scratch directory. The local encrypted token and test purchases use devchain funds.
 

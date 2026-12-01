@@ -1,0 +1,22 @@
+# Verify a Diana receipt
+
+Use Node 22 or later, pnpm 10 and a checkout containing the Hando source. See the current public-source status in the [README](../../README.md). The public verifier reads Diana and the signed archive. It needs no wallet, Anthropic key or test QOR.
+
+```sh
+git submodule update --init --recursive
+pnpm --dir vendor/fhish install --frozen-lockfile
+npm run link
+node scripts/live-proof.mjs
+```
+
+The recorded purchase selected Folio Mill at 48 units. The verifier checks all 13 messages, binds their keys to the mandate, decodes the submitted quote and compares its recipient, price and terms. It then checks the encrypted movement against the batch and matches the public zero result to the same quote and oracle request. [Verifier source](../../scripts/live-proof.mjs) · [Signed transcript](../runs/51af31c8-d146-4f6a-8c34-a0817b722348.json)
+
+| Evidence | What you can read |
+| --- | --- |
+| Order | Agent, recipient, price, expiry, signed terms and encrypted movement handle. [Diana order](https://explore.qore.network/tx/5D975FD403E826D8D05CA542AEE1F77608331A3C47C8E5B9D56594B565260888) |
+| Batch 61 | Commitment to the ciphertext digest. An inclusion path ties this movement to that batch. [Batch transaction](https://explore.qore.network/tx/3EE989AC0623C0F2781FF8D5535CC66872401F7501F8277FA2F9DD73E0AD4870) |
+| Committee and callback | Two distinct signers confirmed that zero moved. The public outcome alone cannot distinguish a price violation, ineligible recipient or insufficient balance. [Oracle receipt](https://explore.qore.network/tx/D958C7877606683F4A01A933D0637DE3017DFD17E9A5D3E83BB5F5CC016D043F) |
+
+Pass a session UUID to verify another completed hosted run. The filmed run `794e0a01-d2eb-4ca5-83db-a1f791b1a80e` settled a 49-unit order to zero at block 11,082,286.
+
+For the block-by-block privacy scan, run `node scripts/privacy/audit.mjs`. For local process permissions, run `node scripts/privacy/process.mjs`. Both print JSON. [Audit method](../PRIVACY.md) · [Measurements](../../TESTING.md)

@@ -1,0 +1,18 @@
+# Run the native mandate
+
+The CosmWasm contract accepts one positive escrow deposit in `uqor`. It checks ML-DSA-87 signatures over length-prefixed, chain- and contract-bound offer and order digests. Fhish Native supplies the operation journal, input attestations, batch settlement and two-member payout oracle. The native bank payout and change are public. [Contract](../../cosmos/src/lib.rs) · [Wasm checksum](../../cosmos/artifacts/checksums.txt)
+
+1. Instantiate the Fhish settlement and oracle, then instantiate Hando with the oracle address, a separate agent account, the agent signing key and the escrow deposit.
+2. As owner, configure one attested encrypted ceiling and an attested encrypted uint64 membership value per payee. Exactly one grants eligibility.
+3. As agent, submit the signed supplier offer and signed order. A valid order creates a single pending movement handle. The owner can cancel before acceptance.
+4. Have the evaluator settle the operation journal and two committee members vote on the pending handle. The oracle callback pays the supplier and returns the escrow remainder. Check the native bank balances against the receipt.
+
+The Rust integration test creates a fresh TFHE test key set and ML-DSA identities and exercises five purchases. Point `FHISH_ENGINE` at the Fhish engine executable. On the shared workstation use the lock wrappers.
+
+```sh
+scripts/heavy.sh cargo test --manifest-path cosmos/Cargo.toml --locked
+CARGO_TARGET_DIR="$PWD/.data/hando-build" scripts/heavy.sh cosmos/scripts/build.sh
+node cosmos/scripts/proposal.mjs > /tmp/hando-store-proposal.json
+```
+
+The private-validator runner also needs the official Linux QoreChain binary, its shipped libraries, Fhish’s existing local ceremony and its Cosmos Node dependencies. Run `npm ci --prefix vendor/fhish/cosmos` first. `QORECHAIND` can point to a wrapper around the binary in a Linux guest. If the test directory must be shared with the guest, set `FHISH_NATIVE_TEST_TMP` to its mounted path. Run `scripts/heavy.sh scripts/chain-lock.sh node cosmos/scripts/validator.mjs`. The runner creates a fresh local genesis and checks two bank deltas. [Runner](../../cosmos/scripts/validator.mjs) · [Release manifest](https://download.qore.host/testnet/latest.json) · [Governance proposal file](../../cosmos/proposal.json)
