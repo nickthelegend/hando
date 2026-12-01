@@ -27,6 +27,21 @@ Use `git clone --recursive`, then `pnpm --dir vendor/fhish install --frozen-lock
 
 The default e2e uses the running devchain on 8645, gateway on 8701 and decryption nodes on 8710–8712. If the stack is down and the ports are free, `npm run e2e -- local --isolated` uses the installed Fhish devchain, engine and three nodes with temporary state in this repository. This mode reads the existing ceremony, including the three worker-specific sealed share bundles. It closes its own services and removes its scratch directory. The local encrypted token and test purchases use devchain funds.
 
+## Reproduce the stress tests
+
+`npm run stress` sends the 28 public fixtures through the real Haiku buyer and stores the response IDs and selected quotes. The audit compares each canary locally against the full request and response payloads. Anonymous readers can inspect the committed measurements without an API key.
+
+For the encrypted settlement suite, build Fhish’s native engine and contract ABIs and provision an isolated **local** ceremony. The worker-specific bundles must match the installed engine. Use its existing ceremony if already initialized.
+
+```sh
+(cd vendor/fhish/packages/engine && cargo build --release)
+(cd vendor/fhish/packages/contracts && forge build)
+node vendor/fhish/packages/node/src/setup.mjs --network local
+npm run stress:chain
+```
+
+The chain suite runs the buyer with the 28 fixtures against a funded mandate with sealed membership and a private random ceiling. The no-LLM positive control orders from an approved mill. The temporary chain ID is 98000. Results are keyed by session, quote, transaction and committee request.
+
 ## Archived single-use Diana checkout
 
 The app has dedicated owner and agent signers. Each EVM and ML-DSA credential is read by path. Keep the ignored `.diana` directory private and backed up. It contains the funded accounts, private policy, signed checkout journal and the ciphertexts required by this checkout. The public [funding and registration record](proof/diana-accounts.json) identifies both accounts.
