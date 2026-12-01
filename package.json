@@ -3,12 +3,12 @@
   "private": true,
   "type": "module",
   "dependencies": {
-    "@fhish/node": "link:../fhish-qore/packages/node",
-    "viem": "link:../fhish-qore/packages/node/node_modules/viem",
-    "@qorechain/pqc": "link:../fhish-qore/packages/node/node_modules/@qorechain/pqc",
-    "node-tfhe": "link:../fhish-qore/packages/node/node_modules/node-tfhe",
-    "@qorechain/qoreseal": "link:../fhish-qore/packages/node/node_modules/@qorechain/qoreseal",
-    "@qorechain/qoresign": "link:../fhish-qore/node_modules/.pnpm/@qorechain+qoresign@0.1.0/node_modules/@qorechain/qoresign"
+    "@fhish/node": "link:vendor/fhish/packages/node",
+    "viem": "link:vendor/fhish/packages/node/node_modules/viem",
+    "@qorechain/pqc": "link:vendor/fhish/packages/node/node_modules/@qorechain/pqc",
+    "node-tfhe": "link:vendor/fhish/packages/node/node_modules/node-tfhe",
+    "@qorechain/qoreseal": "link:vendor/fhish/packages/node/node_modules/@qorechain/qoreseal",
+    "@qorechain/qoresign": "link:vendor/fhish/node_modules/.pnpm/@qorechain+qoresign@0.1.0/node_modules/@qorechain/qoresign"
   },
   "scripts": {
     "link": "node scripts/link.mjs",

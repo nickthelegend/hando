@@ -8,9 +8,12 @@ A buying agent can ask for a better price without knowing how high its owner wil
 
 [Open the public purchasing desk](https://blind-buyer-qorechain.vercel.app). This read-only view replays the 13 signed messages from the Diana checkout. Open **Inspect evidence** to follow the order and settlement receipts. Choose **Testnet** in the QoreChain explorer.
 
-Use Node 22+, Foundry with solc 0.8.28, and the existing sibling checkout of **Fhish on QoreChain** with its dependencies and compiled contract artifacts. This app imports the published Fhish library through relative pnpm links and Foundry remappings. The stack, ceremony, token and encrypted arithmetic belong to Fhish. Blind Buyer contributes the mandate, signed negotiation protocol and purchasing desk.
+Clone with Node 22+, pnpm 10 and Foundry (solc 0.8.28). The pinned Fhish submodule supplies the executor contracts, client and test harness.
 
 ```sh
+git clone --recursive https://github.com/nickthelegend/blind-buyer.git
+cd blind-buyer
+pnpm --dir vendor/fhish install --frozen-lockfile
 npm run link
 npm run web
 ```
@@ -39,7 +42,7 @@ On **qorechain-diana** (EVM chain 9800), Haiku selected Ochre Press at 28 quoted
 
 The public roster is the set of candidates. Membership bits and the ceiling are owner inputs encrypted locally with Fhish’s public key. Everyone can see the quoted price, chosen supplier and transaction timing. A valid order consumes the mandate even if it moves zero. The agent gets the same event and a ciphertext handle for either outcome. Invalid signatures, expired offers and repeated calls may revert publicly.
 
-An owner or paid supplier with decryption rights can learn the actual movement. A paid supplier can infer its price fit the policy and can share that inference. New mandates with reused limits can reveal further bounds. The UI displays a finalized **encrypted result** only after verifying its Merkle inclusion in a final batch. Anyone can verify the public evidence independently. Fhish’s trusted dealer, committee threshold and input-attestation assumptions also apply. [Fhish threat model](../fhish-qore/docs/THREAT_MODEL.md)
+An owner or paid supplier with decryption rights can learn the actual movement. A paid supplier can infer its price fit the policy and can share that inference. New mandates with reused limits can reveal further bounds. The UI displays a finalized **encrypted result** only after verifying its Merkle inclusion in a final batch. Anyone can verify the public evidence independently. Fhish’s trusted dealer, committee threshold and input-attestation assumptions also apply. [Fhish threat model](vendor/fhish/docs/THREAT_MODEL.md)
 
 ## Live deployment on Diana
 

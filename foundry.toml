@@ -5,5 +5,5 @@ optimizer = true
 via_ir = true
 ffi = true
 libs = []
-allow_paths = ["../fhish-qore/packages/contracts"]
-remappings = ["fhish/=../fhish-qore/packages/contracts/", "forge-std/=../fhish-qore/packages/contracts/lib/forge-std/src/"]
+allow_paths = ["vendor/fhish/packages/contracts"]
+remappings = ["fhish/=vendor/fhish/packages/contracts/", "forge-std/=vendor/fhish/packages/contracts/lib/forge-std/src/"]

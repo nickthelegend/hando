@@ -70,7 +70,7 @@ async function stack() {
     // The published package accepts independent deployment and state directories.
     // Existing shares must be present before starting nodes (otherwise Fhish materializes them).
     const { startDevchain } = await import(
-      "../../fhish-qore/packages/devchain/src/server.mjs"
+      "../vendor/fhish/packages/devchain/src/server.mjs"
     );
     const { startCoprocessor } = await import(
       "@fhish/node/src/coprocessor.mjs"

@@ -1,5 +1,5 @@
 // Materialize the declared pnpm links without allocating a package store.
-import { access, mkdir, readFile, symlink, realpath } from "node:fs/promises";
+import { access, mkdir, readFile, symlink, realpath, lstat, unlink } from "node:fs/promises";
 import path from "node:path";
 const { dependencies } = JSON.parse(await readFile("package.json"));
 for (const [name, spec] of Object.entries(dependencies)) {
@@ -10,10 +10,10 @@ for (const [name, spec] of Object.entries(dependencies)) {
   try {
     await symlink(path.relative(path.dirname(target), source), target, "dir");
   } catch (e) {
-    if (
-      e.code !== "EEXIST" ||
-      (await realpath(target)) !== (await realpath(source))
-    )
-      throw e;
+    if (e.code !== "EEXIST" || !(await lstat(target)).isSymbolicLink()) throw e;
+    if ((await realpath(target).catch(() => null)) !== (await realpath(source))) {
+      await unlink(target);
+      await symlink(path.relative(path.dirname(target), source), target, "dir");
+    }
   }
 }

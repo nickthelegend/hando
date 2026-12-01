@@ -6,7 +6,7 @@ gateway=${BB_RELAYER:-http://127.0.0.1:8820}
 if ! curl -fsS --max-time 3 "$gateway/status" >/dev/null; then
   test "$gateway" = 'http://127.0.0.1:8820'
   # Fhish's Diana runtime batches RPC reads and prices the native relayer's calls.
-  runtime="$PWD/../fhish-qore/.data/diana/ops/runtime.mjs"
+  runtime="$PWD/vendor/fhish/.data/diana/ops/runtime.mjs"
   opts=()
   if test -f "$runtime"; then
     mkdir -p .data/diana/ops

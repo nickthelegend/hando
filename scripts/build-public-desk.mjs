@@ -23,7 +23,7 @@ await copyFile("docs/" + record, output + "/" + record);
 await copyFile(proofPath, output + "/diana-checkout.json");
 for (const name of ["geist-latin-wght-normal.woff2", "geist-OFL.txt",
   "instrument-serif-latin-400-italic.woff2", "instrument-serif-OFL.txt"])
-  await copyFile("../fhish-qore/packages/dashboard/public/fonts/" + name, output + "/fonts/" + name);
+  await copyFile("vendor/fhish/packages/dashboard/public/fonts/" + name, output + "/fonts/" + name);
 const html = await readFile("web/index.html", "utf8");
 assert(html.includes('data-record=""'));
 await writeFile(output + "/index.html", html.replace('data-record=""', 'data-record="/' + record + '"'));

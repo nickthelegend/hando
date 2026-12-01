@@ -1,0 +1,3 @@
+[submodule "vendor/fhish"]
+	path = vendor/fhish
+	url = https://github.com/nickthelegend/fhish-qorechain

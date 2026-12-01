@@ -1,1 +1,1 @@
-../../../fhish-qore/packages/contracts/test/ffi/pqc.mjs
+../../vendor/fhish/packages/contracts/test/ffi/pqc.mjs

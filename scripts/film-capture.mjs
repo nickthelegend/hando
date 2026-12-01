@@ -5,7 +5,7 @@ import { mkdir, mkdtemp, readFile, rm } from "node:fs/promises";
 import { createRequire } from "node:module";
 import { setTimeout as wait } from "node:timers/promises";
 
-const { chromium } = createRequire(new URL("../../fhish-qore/packages/dashboard/package.json", import.meta.url))("playwright");
+const { chromium } = createRequire(new URL("../vendor/fhish/packages/dashboard/package.json", import.meta.url))("playwright");
 const desk = "https://blind-buyer-qorechain.vercel.app";
 const proof = JSON.parse(await readFile("docs/proof/diana-checkout.json"));
 const output = "docs/film/edit/assets";

@@ -6,7 +6,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 const checkout = JSON.parse(readFileSync("docs/proof/diana-checkout.json"));
 const { chromium } = createRequire(
-  new URL("../../fhish-qore/packages/dashboard/package.json", import.meta.url),
+  new URL("../vendor/fhish/packages/dashboard/package.json", import.meta.url),
 )("playwright");
 const port = 4183;
 const server = spawn(process.execPath, ["web/server.mjs"], {
