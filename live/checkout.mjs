@@ -3,7 +3,7 @@ import path from "node:path";
 import assert from "node:assert/strict";
 import {setTimeout as wait} from "node:timers/promises";
 import {keccak256,stringToHex,parseAbi,parseEventLogs} from "viem";
-import {clients,loadDeployment} from "@fhish/node/src/lib.mjs";
+import {abi,clients,loadDeployment} from "@fhish/node/src/lib.mjs";
 import {negotiate,signed} from "../agent/negotiate.mjs";
 import {identity,role,stateDir} from "./identity.mjs";
 import {relayCheck,receiptSigner} from "./relay.mjs";
@@ -101,8 +101,10 @@ export async function settle(log,{mandate,client,relay},admissions) {
        const info=await get("/handle/"+r.movement);
        if (info.batchId!=null && await pub.readContract({address:dep.settlement,abi:settlementAbi,functionName:"verifyResult",args:[BigInt(info.batchId),BigInt(info.seq),r.movement,info.postedDigest,info.proof]})) {
          const batch=await get("/batch/"+info.batchId);
+         const settled=await pub.readContract({address:dep.settlement,abi:abi("FhishSettlement"),functionName:"batches",args:[BigInt(info.batchId)]});
+         assert.equal(settled[3],batch.root);
          r.explorer.batch=await nativeExplorer(batch.tx);
-         r.batch={...info,root:batch.root,tx:batch.tx,block:batch.block};
+         r.batch={...info,root:batch.root,tx:batch.tx,block:batch.block,finalAt:Number(settled[5])};
          run.status="Batch finalized · waiting for committee confirmation";
          log.save();
        }

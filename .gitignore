@@ -9,3 +9,7 @@ dist/
 .bb-state-*/
 .diana/
 .data/
+state/
+*.evm
+*.pq
+*.seed
