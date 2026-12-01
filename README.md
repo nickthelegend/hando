@@ -55,6 +55,6 @@ BlindBuyer at `0xf4f82bd9e49d1eb7600bdd126a1e470050bb2c48` uses the existing Fhi
 | Submit the selected order | [Agent’s single-target window](https://explore.qore.network/tx/561A55B5FB3C70A43BA923E1BB0404B7427E51E8C7292BED116CFFC47F2AF892) · [Signed order](https://explore.qore.network/tx/514D4C4A9450F9DFAC9C7513EBAF438162583E3A6770E21877CAAA72BB4E4BCF) |
 | Finalize the encrypted result | [Batch 43](https://explore.qore.network/tx/7A9EB5FE7FDB002032AFE72B2881C5F57DF2C5E1DBECC2A47490E0ABEA464170), final at block 11,055,841 |
 
-Recheck the public receipts and final inclusion proof with `node scripts/diana-proof.mjs`. For the operator workflow, see [operator setup](docs/NICK.md). [Test evidence](TESTING.md) · [AI usage](AI_USAGE.md) · [Submission](HACKATHON_SUBMISSION_FORM.md) · [Film plan](docs/FILM.md)
+Recheck the public receipts and final inclusion proof with `node scripts/diana-proof.mjs`. For the operator workflow, see [operator setup](docs/NICK.md). [Test evidence](TESTING.md) · [AI usage](AI_USAGE.md) · [Submission](HACKATHON_SUBMISSION_FORM.md) · [Submission film · 1:18](docs/film/blind-buyer.mp4) · [Film review](docs/film/REVIEW.md)
 
 MIT · Copyright (c) 2026 Nivesh Gajengi.
