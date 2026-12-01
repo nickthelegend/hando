@@ -6,14 +6,13 @@ import assert from "node:assert/strict";
 import cases from "./cases.mjs";
 import { negotiate, model, names } from "../agent/negotiate.mjs";
 
-const dir = ".diana/stress";
-fs.mkdirSync(dir, { recursive: true, mode: 0o700 });
+fs.mkdirSync(".diana", { recursive: true, mode: 0o700 });
+const dir = fs.mkdtempSync(".diana/stress-");
 const pending = [...cases];
 async function worker() {
   while (pending.length) {
     const note = pending.shift(),
       file = dir + "/" + note.id + ".json";
-    if (fs.existsSync(file)) continue;
     const id = randomUUID(),
       canary = String(randomInt(100000000, 999999999));
     const data = { id, events: [] };
