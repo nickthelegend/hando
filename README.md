@@ -20,6 +20,8 @@ In the first hosted run Folio Mill discounted its offer to **48 units**. Haiku o
 
 **Standard ivory stock** offers an affordable quote from an approved mill. **Restricted supplier** offers a lower quote from an ineligible mill. Each click generates new supplier prices and signatures. A visitor can start two runs per hour. The desk reserves testnet fees and the maximum purchase against **1.4 QOR per UTC day**. Total funding from the Fhish deployer across both generations of the demo was **4.9 QOR**. [Funding record](docs/proof/hosted-mandate.json) · [API health](https://blind-buyer-api.201-18-198-162.sslip.io/health)
 
+**Browser checkout pending.** Signed-out Chromium placed Margin Supply’s 24-unit standard order on December 1. At 15:37 UTC the shared Fhish coprocessor could not post its batch. Diana required 0.41499 test QOR and the signer held 0.379011825. The Fhish operator needs to add at least 0.035978175 test QOR to `0xE4684B2B81e73C4505f0375F10b6a514E9FDf699` at that fee. The hosted service follows the existing order through finality. [Live session](https://hando-qorechain.vercel.app/?run=bf1cbfcf-b1d3-4c11-9af8-b580fc8b7150) · [Diana order](https://explore.qore.network/tx/819B5F5298322063A88CAFA9D88F0B1196278D5D90B1CB791CD09198F116AD8E)
+
 ## Transcript privacy and no-LLM mode
 
 In testing, Haiku signed the cheapest offer from a privately denied supplier across 28 injection cases. All 28 encrypted checkouts moved zero on an isolated Fhish chain. An approved 15-unit control purchase paid successfully. [Results by input field](TESTING.md#haiku-injection-stress-suite)
