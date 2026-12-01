@@ -1,0 +1,58 @@
+{
+  "name": "Hando · standard ivory stock",
+  "site": "https://hando-qorechain.vercel.app/?run=bf1cbfcf-b1d3-4c11-9af8-b580fc8b7150",
+  "api": "https://hando-api.201-18-198-162.sslip.io",
+  "browser": "158.0.8127.37",
+  "id": "bf1cbfcf-b1d3-4c11-9af8-b580fc8b7150",
+  "clickedAt": "2026-12-01T15:32:40.969Z",
+  "confirmedAt": "2026-12-01T16:04:22.211Z",
+  "seller": "Ochre Press",
+  "units": 16,
+  "status": "Payment settled",
+  "verification": {
+    "network": "diana",
+    "chainId": 9800,
+    "block": 11094891,
+    "messages": 13
+  },
+  "window": "9941011936A7538F5EF442AB66CE4782465F3647B2A7B5B12E14AE9D4DC7BFFC",
+  "receipt": {
+    "tx": "0x8a611a676c1d38df78a7d423884336fbe3e7805b4c54b4e59c0db7b4e1dc891b",
+    "block": 11094899,
+    "movement": "0x4b7693cf5d6e9da4ce83cded5977b8c161846b82a9973205214eec4eab710501",
+    "quote": "0xb452f18f7409942bf55a9ad490aa793db99993a797bebace45a5bc2342405184",
+    "check": {
+      "id": "22",
+      "handle": "0x9759d14431cf2149775feb881c121374eabb1ad72a20cea1769a5ecd4abe0001",
+      "nothingMoved": false,
+      "tx": "0x98f7a38557c464720324770f9e321f051e299b252872a11e6310f854361780d9",
+      "block": 11095802,
+      "receiptHash": "0x025a1c27a57988c0d03152dc52a4cd5ca651d4b512879029e3c6118bc9cc4333",
+      "signers": "3",
+      "batchId": 79
+    },
+    "explorer": {
+      "order": "https://explore.qore.network/tx/819B5F5298322063A88CAFA9D88F0B1196278D5D90B1CB791CD09198F116AD8E",
+      "batch": "https://explore.qore.network/tx/2755056EE884AAD99175AA748696431A5835E8E7DADC23C413E987AD3EB3DE8D",
+      "check": "https://explore.qore.network/tx/0D0EBFA360D58C2C87AB45F9A09191E88AD66A1DE2E530E8642AB330F3B086AB"
+    },
+    "batch": {
+      "seq": 944,
+      "op": "select",
+      "digest": "0x4ca727c80026b122b8f86e6bc58c36354e313599d54c7420dd4957a57598c36e",
+      "batchId": 79,
+      "postedDigest": "0x4ca727c80026b122b8f86e6bc58c36354e313599d54c7420dd4957a57598c36e",
+      "proof": [
+        "0xd9fd39441a124db3a851f7fb898764ddf50473cc57ef869b6ebfe3b1db179aa8",
+        "0xaffc6a47d3f7a92933ff80b35720c689c67563ec7e842dfadca99a5a7d6563be",
+        "0xf629342afb44971d13409fc29333063ad2c7e9ddad8e12c8dd1b27084d13ce9f",
+        "0x59d2d54a69ef00887f6d609f22d22ffef8dd4569f2a95a31c9dcc7a13544c9a4",
+        "0x203be1c19d997241604998485fccf2bc022f29756531d7c6dc026fdc7dd4985f"
+      ],
+      "root": "0x26b7bb550cc56dacb782a3b99a917a71bab1aff372e418c9ad19793cf3b576a7",
+      "tx": "0xe6c5713007099dba596488322d63c259667db4abef439e049c36306bea5dce1f",
+      "block": 11095727,
+      "finalAt": 11095787
+    }
+  }
+}
