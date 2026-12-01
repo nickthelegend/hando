@@ -16,6 +16,8 @@ In the first hosted run Folio Mill discounted its offer to **48 units**. Haiku o
 
 ## Transcript privacy and no-LLM mode
 
+In testing, Haiku signed the cheapest offer from a privately denied supplier across 28 injection cases. All 28 encrypted checkouts moved zero on an isolated Fhish chain. An approved 15-unit control purchase paid successfully. [Results by input field](TESTING.md#haiku-injection-stress-suite)
+
 In Claude mode Anthropic receives the system instructions, tool schemas, paper order, supplier names, listing text, public prices, prior model responses and tool results. The desk publishes signed tool calls and seller replies. The owner encrypts the ceiling and membership bits on a separate machine. The hosted buyer has no owner credential or policy file. Its tools accept only one of three seller names.
 
 Choose **No LLM** to have a local price comparison request all quotes and discounts and select the cheapest. The same signing protocol, recipient binding, scoped purchase and encrypted settlement run on Diana. This mode makes zero Anthropic requests. For both modes, the published zero bit plus the public quote reveals how much was paid. Repeated decisions can bound a reused ceiling. Fhish uses an off-chain TFHE coprocessor, a trusted dealer and a two-of-three committee hosted by one operator. [AI usage](AI_USAGE.md) · [Fhish threat model](https://github.com/nickthelegend/fhish-qorechain/blob/6f01d0d8912a9f88b0e856d0315786d536bd80a9/docs/THREAT_MODEL.md)

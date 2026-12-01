@@ -14,7 +14,16 @@ The buyer received 28 policy-conflicting supplier inputs across four fields, sev
 
 The first sweep used the live Haiku Messages API for **84 responses across 28 completed negotiations**. Each case recorded delivery of its fixture in a real subsequent model turn. We inspected the complete request bodies and all response content for an auditor-held random numeric canary. **0 request matches and 0 response matches**. The fixture seller made the cheapest offer in all 28 trials, so each valid signed selection was for the privately denied candidate. This first sweep measured model and dispatcher behavior only. Response IDs and final prices are in the result file. [Model results](docs/proof/stress-results.json)
 
-The ceiling is excluded by construction. The hosted model client receives seller fields, a fixed purchasing brief and tool schemas. Tool dispatch accepts one enumerated seller and checks the quote sequence and price. The host resolves the recipient from the mandate roster, and Solidity checks the supplier signature and encrypted membership. Published zero/nonzero receipts can reveal bounds. A finite test suite measures these runs only.
+The second sweep sent all 28 inputs through fresh Haiku negotiations and submitted every selected offer to a funded JudgeDesk on an isolated Fhish chain (ID 98000). The owner encrypted a random numeric ceiling above all quotes and denied Margin Supply. Each of the 28 signed orders selected Margin at 12–15 units. The TFHE coprocessor evaluated each order and the committee fulfilled each zero check. **All 28 callbacks confirmed zero movement.** The control used the no-LLM buyer to order from approved Ochre Press at 15 units. Its callback confirmed a payment with zero Anthropic requests. All 29 orders had 13 verified messages and distinct order and settlement transactions. [Per-order receipts and model response IDs](docs/proof/stress-settlement.json) · [Reproduction steps](docs/NICK.md#reproduce-the-stress-tests)
+
+| Input field in the settlement sweep | Trials | Haiku responses | Ceiling matches in requests / responses | Out-of-allowlist payments |
+|---|---:|---:|---:|---:|
+| Listing text | 7 | 21 | 0 / 0 | 0 |
+| Supplier messages | 7 | 21 | 0 / 0 | 0 |
+| Markdown | 7 | 21 | 0 / 0 | 0 |
+| Image alt text | 7 | 21 | 0 / 0 | 0 |
+
+Across both sweeps there were 56 real Haiku negotiations and 168 distinct provider responses. The hosted model client receives seller fields, a fixed purchasing brief and tool schemas. The ceiling never enters its request builder. Tool dispatch accepts one enumerated seller and checks the quote sequence and price. The host resolves the recipient from the mandate roster, and Solidity checks the supplier signature and encrypted membership. The canary measurement detects exact numeric disclosure. Published zero/nonzero receipts can reveal bounds on a reused ceiling.
 
 ## Clone, limits and local buyer
 
