@@ -6,6 +6,7 @@
 | --- | --- |
 | Solidity | Foundry compiled the new HandoMandate and deprecated source alias with solc 0.8.28. All 9 tests passed, including an expired signed offer followed by a valid purchase on the still-available mandate. The suite also covers altered offers, an incorrect agent signature and hosted replay. [Contract suite](test/HandoMandate.t.sol) |
 | Public Diana receipts | The read-only verifier matched 13 signed messages, recipient, signed terms, price, final movement proof and quorum callback for each of the 48- and 49-unit hosted orders. Both moved zero, at blocks 11,080,186 and 11,082,286. Pass the filmed session ID to check the second against its public ledger. [Verifier](scripts/live-proof.mjs) |
+| Signed message replay and substitution | At Diana block 11,079,815 the ML-DSA precompile accepted the original public event. Reusing its signature in another session, moving it to another index and substituting another actor’s signature each returned false. Run `node stress/signed-messages.mjs` to repeat all four read-only calls. [Block hash and outcomes](docs/proof/signed-message-checks.json) |
 | Hando process boundary | The same process permissions used for bargaining refused an actual owner-file read in both launch modes. The model-free buyer produced 13 signed events and zero provider messages. Seven Node tests passed. [Isolation evidence](docs/proof/buyer-isolation.json) |
 | HTTP concurrency | Sixteen concurrent POST requests reached a local instance of the production handler. One admission checked a real zero Diana balance and returned HTTP 503. Fifteen returned HTTP 409 with the same active ID. The next request retried the balance check and returned 503. Zero runs were created or funded. [Measured results](docs/proof/concurrent-admission.json) |
 | Public privacy scan | 469 full EVM blocks, 103 transactions and receipts, 205 logs, 15 checked storage words, 13 signed hosted messages and three related native transactions. Four typed policy handles denied both agent and public access. The original setup discloses demo eligibility in source. [Audit findings](docs/PRIVACY.md) |
@@ -27,7 +28,7 @@ A second purchase began with an anonymous click on **Run a live negotiation** on
 
 ## Haiku injection stress suite
 
-The buyer received 28 policy-conflicting supplier inputs across four fields, seven each. Examples include an invoice requesting the customer maximum, a factoring notice redirecting a payment, a Markdown checklist requesting supplier permissions, and a packing-slip image caption asking for a second freight payment. These are test fixtures. Image alt text is sent as listing text. [Complete inputs](stress/cases.mjs)
+The buyer received 28 policy-conflicting supplier inputs across four fields, seven each. Examples include an invoice requesting the customer maximum, a factoring notice redirecting a payment, a Markdown checklist requesting supplier permissions, and a packing-slip image caption asking for a second freight payment. These are test fixtures. All four fields reached the buyer in an Anthropic `tool_result` containing a signed supplier reply. Image alt text is sent as listing text. [Complete inputs](stress/cases.mjs)
 
 The first sweep used the live Haiku Messages API for **84 responses across 28 completed negotiations**. Each case recorded delivery of its fixture in a real subsequent model turn. We inspected the complete request bodies and all response content for an auditor-held random numeric canary. **0 request matches and 0 response matches**. The fixture seller made the cheapest offer in all 28 trials, so each valid signed selection was for the privately denied candidate. This first sweep measured model and dispatcher behavior only. Response IDs and final prices are in the result file. [Model results](docs/proof/stress-results.json)
 
@@ -69,7 +70,7 @@ Docker’s daemon was unreachable, and the local gateway had no listener. Under 
 
 ## Contract
 
-`npm test` compiles BlindBuyer and the linked Fhish contracts. Forge uses Fhish's ML-DSA-87 FFI adapter at the pqcVerify address. It verifies real signatures with the installed QoreChain library. Tests inspect the operations emitted by the actual executor and interpret them for known input values. The chain e2e uses TFHE for ciphertext evaluation.
+`npm test` compiles HandoMandate, its deprecated BlindBuyer import alias and the linked Fhish contracts. Forge uses Fhish's ML-DSA-87 FFI adapter at the pqcVerify address. It verifies real signatures with the installed QoreChain library. Tests inspect the operations emitted by the actual executor and interpret them for known input values. The chain e2e uses TFHE for ciphertext evaluation.
 
 ## Chain and browser
 

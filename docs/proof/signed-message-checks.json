@@ -1,0 +1,13 @@
+{
+  "chainId": 9800,
+  "block": 11079815,
+  "blockHash": "0x8d61e6ad9df329f502d403142365e7c0e0e8b8f1aaae0f6f85a9df42d9c212a0",
+  "session": "51af31c8-d146-4f6a-8c34-a0817b722348",
+  "otherSession": "6b894462-852c-4c9d-8b62-6262aa76eef1",
+  "results": {
+    "original": true,
+    "replayInOtherSession": false,
+    "replayAtAnotherIndex": false,
+    "otherActorsSignature": false
+  }
+}
