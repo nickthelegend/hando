@@ -82,12 +82,9 @@ function Owner() {
     const mandate = fields.mandate.value.trim();
     const ceiling = takeCeiling(fields.configureCeiling);
     const members = ["folio", "ochre", "margin"].map(name => fields[name].checked);
-    const address = addresses.evm;
-    if (address) await checkAccount(provider.current, toQorAddress(address));
     setStatus("Checking your mandate and proving the encrypted inputs…");
     const { prepareMandate } = await import("./mandate.js");
-    const tx = await prepareMandate(mandate, ceiling, members, address);
-    if (address) await checkAccount(provider.current, toQorAddress(address));
+    const tx = await prepareMandate(mandate, ceiling, members);
     setTransaction(tx);
     setStatus("Diana accepted the configuration in simulation. Review and sign to apply it.");
   }
@@ -114,7 +111,7 @@ function Owner() {
     {download && <a href={download} download="hando-owner-limit.json">Download signed, encrypted limit</a>}
     <details><summary>{addresses.evm ? "Configure an existing mandate" : "Download the unsigned configure transaction"}</summary>
       <p>Enter your unconfigured Diana HandoMandate and the ceiling to apply. Your browser reads the owner address from Diana and encrypts the ceiling and supplier choices on this device.</p>
-      <form onChange={() => setTransaction(null)} onSubmit={event => { event.preventDefault(); const form = event.currentTarget; void act(() => prepare(form)); }}>
+      <form onChange={() => { setTransaction(null); setStatus(""); }} onSubmit={event => { event.preventDefault(); const form = event.currentTarget; void act(() => prepare(form)); }}>
         <label>Mandate address<input name="mandate" pattern="0x[0-9a-fA-F]{40}" required disabled={busy || !!submitted} /></label>
         <label>Mandate ceiling in paper units<input type="password" name="configureCeiling" inputMode="numeric" maxLength="20" autoComplete="off" required disabled={busy || !!submitted} /></label>
         <fieldset disabled={busy || !!submitted}><legend>Approved suppliers</legend>
@@ -125,7 +122,7 @@ function Owner() {
       {transaction && <><p>Diana chain {transaction.chainId} · Owner {transaction.from} · Mandate {transaction.to}</p>
         <p>Open a scoped Diana EVM window for this mandate. Use the owner account in your wallet or CLI to sign the downloaded call.</p>
         <a download="hando-configure.json" href={"data:application/json," + encodeURIComponent(JSON.stringify(transaction, null, 2))}>Download the unsigned configure transaction</a>
-        {addresses.evm && <button className="pill-btn" disabled={busy || !!submitted} onClick={() => act(submit)}>Sign configuration in QoreX</button>}</>}
+        {addresses.evm?.toLowerCase() === transaction.from.toLowerCase() && <button className="pill-btn" disabled={busy || !!submitted} onClick={() => act(submit)}>Sign configuration in QoreX</button>}</>}
       {submitted && <p>Transaction {submitted}</p>}
     </details>
   </>;

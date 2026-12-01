@@ -13,7 +13,7 @@ const abi = parseAbi([
   "function configure((bytes32 handle,bytes proof) limit,(address payee,bytes32 signingKeyHash,bytes32 member,bytes proof)[] candidates)",
 ]);
 export const pub = createPublicClient({ chain: qorechainTestnet, transport: http() });
-export async function prepareMandate(address, ceiling, members, connectedOwner) {
+export async function prepareMandate(address, ceiling, members) {
   const app = getAddress(address);
   const read = (address, functionName, args) => pub.readContract({ address, abi, functionName, args });
   const [chainId, owner, executor, cash] = await Promise.all([
@@ -22,8 +22,6 @@ export async function prepareMandate(address, ceiling, members, connectedOwner) 
   if (chainId !== 9800 || getAddress(executor) !== getAddress(deployment.executor) ||
       getAddress(cash) !== getAddress(archive.cash))
     throw Error("Enter a Diana HandoMandate using the released Fhish executor and paper token.");
-  if (connectedOwner && getAddress(connectedOwner) !== getAddress(owner))
-    throw Error("The connected account does not own this mandate.");
   const inputs = await proveInputs(chainId, executor, owner, app, [ceiling, ...members]);
   async function attest(input) {
     const sealed = await attestInput(location.origin + "/owner/relay", input);
