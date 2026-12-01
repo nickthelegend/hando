@@ -1,4 +1,4 @@
-# Blind Buyer submission film
+# Hando submission film
 
 The first 15 seconds follow one fresh Haiku purchase on the production desk. At 15 seconds, “Earlier, the owner sealed the terms” introduces the original single-use checkout. [Watch the film](blind-buyer.mp4) · [Open the live desk](https://blind-buyer-qorechain.vercel.app) · [Editable HyperFrames project](edit/index.html)
 

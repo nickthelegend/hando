@@ -1,4 +1,4 @@
-# Blind Buyer
+# Hando
 
 **Track** · Post-Quantum AI Agents, QoreChain Build Before Q-Day
 

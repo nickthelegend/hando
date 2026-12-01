@@ -1,10 +1,12 @@
-# Blind Buyer
+# Hando
+
+**Your agent never sees your limit.** Hando (한도, Korean for "limit") was called Blind Buyer until Dec 1 2026; the contracts and deployments below keep their original names.
 
 Let a purchasing agent bargain for you while your maximum price stays sealed. Three supplier bots quote for a ream of ivory paper. Claude Haiku selects a signed offer and QoreChain Diana settles it against the encrypted mandate.
 
 [Run a live negotiation](https://blind-buyer-qorechain.vercel.app) · [Watch the submission film](docs/film/blind-buyer.mp4)
 
-![Blind Buyer purchasing desk](docs/shots/desk-1440.jpg)
+![Hando purchasing desk](docs/shots/desk-1440.jpg)
 
 ## Try the judge checkout
 

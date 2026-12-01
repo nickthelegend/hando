@@ -8,4 +8,4 @@ Codex implemented the app, tests, deployment adapter and evidence capture. Fhish
 
 The hero is a generated illustration of the sealed mandate. Codex used the built-in OpenAI image generation tool with this prompt and exported the result as WebP.
 
-> Editorial product photograph for Blind Buyer. A thick ivory paper envelope sealed with an oxblood wax seal rests on an offset stack of fine paper, beside a small brushed brass lock. Warm parchment backdrop, raking morning light, tactile fibers, subtle shadows, oblique camera angle, refined stationery still life, wide landscape crop, central composition. No fish, people, lettering, digits, logos or watermark.
+> Editorial product photograph for Hando. A thick ivory paper envelope sealed with an oxblood wax seal rests on an offset stack of fine paper, beside a small brushed brass lock. Warm parchment backdrop, raking morning light, tactile fibers, subtle shadows, oblique camera angle, refined stationery still life, wide landscape crop, central composition. No fish, people, lettering, digits, logos or watermark.
