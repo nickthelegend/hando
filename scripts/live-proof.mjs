@@ -1,7 +1,13 @@
 // Read-only. Recheck the signed selection, encrypted movement proof and committee callback.
 import fs from "node:fs";
 import assert from "node:assert/strict";
-import { parseAbi, parseEventLogs, decodeFunctionData } from "viem";
+import {
+  parseAbi,
+  parseEventLogs,
+  decodeFunctionData,
+  keccak256,
+  stringToHex,
+} from "viem";
 import { clients } from "@fhish/node/src/lib.mjs";
 import { verifyMessages } from "./verify.mjs";
 import { names } from "../agent/negotiate.mjs";
@@ -11,10 +17,12 @@ const proof = read("docs/proof/live-rejection.json");
 const { pub } = clients("diana");
 assert.equal(await pub.getChainId(), 9800);
 const r = proof.receipt;
-const run = read("docs/runs/"+proof.id+".json");
-assert.equal(run.receipt.check.tx,r.check.tx);
+const run = read("docs/runs/" + proof.id + ".json");
+assert.equal(run.receipt.check.tx, r.check.tx);
 assert.equal((await verifyMessages(run)).messages, 13);
 const abi = parseAbi([
+  "function agentKeyHash() view returns(bytes32)",
+  "function supplierKey(address) view returns(bytes32)",
   "function accept((address payee,uint64 price,uint64 expires,bytes32 terms),bytes,bytes,bytes,bytes)",
   "event Processed(bytes32 indexed quote,bytes32 encryptedMovement)",
   "event CheckRequested(uint256 indexed id,bytes32 indexed quote,bytes32 zeroCheck)",
@@ -31,6 +39,34 @@ const offer = decodeFunctionData({ abi, data: order.input }).args[0];
 assert.equal(order.to.toLowerCase(), mandate.address.toLowerCase());
 assert.equal(order.from.toLowerCase(), mandate.agent.toLowerCase());
 assert.equal(offer.price, BigInt(selected.price));
+assert.equal(
+  offer.price,
+  BigInt(
+    Math.min(
+      ...run.events.filter((e) => e.round === "Final").map((e) => e.price),
+    ),
+  ),
+);
+assert.equal(
+  offer.terms,
+  keccak256(stringToHex(run.id + "|one ream of ivory stock")),
+);
+const desk = { address: mandate.address, abi };
+assert.equal(
+  keccak256(buyer.auth.publicKey),
+  await pub.readContract({ ...desk, functionName: "agentKeyHash" }),
+);
+for (const [i, name] of names.entries()) {
+  const reply = run.events.find((e) => e.kind === "offer" && e.actor === name);
+  assert.equal(
+    keccak256(reply.auth.publicKey),
+    await pub.readContract({
+      ...desk,
+      functionName: "supplierKey",
+      args: [mandate.payees[i]],
+    }),
+  );
+}
 assert.equal(
   offer.payee.toLowerCase(),
   mandate.payees[names.indexOf(buyer.seller)].toLowerCase(),
