@@ -1,6 +1,8 @@
 # Verification
 
-## Hando release checks · December 1, 2026
+## Hando release checks
+
+The December 2 claims audit repeated the public receipt, local Node, Solidity, process-permission, admission, privacy-scan and signed-out browser checks. The stress campaigns and private validator figures below describe archived runs.
 
 | Check | Observed result |
 | --- | --- |
@@ -21,13 +23,13 @@ Reproduce from a source checkout with `node --test test/*.test.mjs`, `scripts/he
 
 **Named Diana release.** The public source was restored at `b8b702d`. Both API aliases passed TLS verification and returned 200 for health. Both allowed origins received a 204 preflight carrying their exact origin. A foreign origin received 404 without an allow-origin header. The registered owner’s real hybrid signature verified for a TFHE-encrypted uint64 and failed after changing the ciphertext or owner. The operator supplied that sealed file to the named run. Its 13 signed messages, 11 indexed transactions and final encrypted result passed `node scripts/diana-proof.mjs --hando`. [Funding](docs/proof/hando-agent-funding.json) · [Named proof](docs/proof/hando-checkout.json) · [On-chain configuration](https://explore.qore.network/tx/ADB3D694D7D4BD55B3C022BE76D27DC8D97CF9163E9C177489BB36A7AC42BB2F)
 
-The native CosmWasm release still needs a 10 test QOR governance deposit and a successful vote for public Diana storage. [Native proposal](cosmos/proposal.json)
+**BLOCKED for public native storage.** The native CosmWasm release needs a 10 test QOR governance deposit and a successful vote for public Diana storage. [Native proposal](cosmos/proposal.json)
 
 **Standard checkout from signed-out Chromium.** The live verifier matched all 13 signed messages, Ochre Press’s 16-unit offer, the agent and payee, the Merkle path in batch 79 and the committee callback at block 11,095,802. Reproduce with `node scripts/live-proof.mjs bf1cbfcf-b1d3-4c11-9af8-b580fc8b7150`. [Chromium receipt capture](docs/proof/hando-standard.json) · [Signed transcript](docs/runs/bf1cbfcf-b1d3-4c11-9af8-b580fc8b7150.json) · [Batch](https://explore.qore.network/tx/2755056EE884AAD99175AA748696431A5835E8E7DADC23C413E987AD3EB3DE8D) [Session](https://hando-qorechain.vercel.app/?run=bf1cbfcf-b1d3-4c11-9af8-b580fc8b7150) · [Order](https://explore.qore.network/tx/819B5F5298322063A88CAFA9D88F0B1196278D5D90B1CB791CD09198F116AD8E) · [Committee receipt](https://explore.qore.network/tx/0D0EBFA360D58C2C87AB45F9A09191E88AD66A1DE2E530E8642AB330F3B086AB)
 
 ## Public judge checkout · December 1, 2026
 
-The hosted buyer made three real Haiku turns. It obtained six signed quotes and selected Folio Mill at **48 units** after an opening offer of 54. Diana verified the 13 tool and seller messages at block 11,079,815. The one-target agent window authorized the order at block 11,079,823. Batch **61** contains its encrypted movement. Two committee members signed the separate zero check. The oracle and JudgeDesk both confirmed the rejection at block **11,080,186**. The premium mill was eligible and the mandate had sufficient funds. [Signed transcript](docs/runs/51af31c8-d146-4f6a-8c34-a0817b722348.json) · [Order](https://explore.qore.network/tx/5D975FD403E826D8D05CA542AEE1F77608331A3C47C8E5B9D56594B565260888) · [Movement batch](https://explore.qore.network/tx/3EE989AC0623C0F2781FF8D5535CC66872401F7501F8277FA2F9DD73E0AD4870) · [Zero check](https://explore.qore.network/tx/D958C7877606683F4A01A933D0637DE3017DFD17E9A5D3E83BB5F5CC016D043F)
+The hosted buyer made three real Haiku turns. It obtained six signed quotes and selected Folio Mill at **48 units** after an opening offer of 54. Diana verified the 13 tool and seller messages at block 11,079,815. The one-target agent window authorized the order at block 11,079,823. Batch **61** contains its encrypted movement. Two committee members signed the separate zero check. The oracle and JudgeDesk both confirmed the rejection at block **11,080,186**. The scenario was provisioned as an over-limit example. The public callback establishes zero movement and does not identify the private condition that selected zero. [Signed transcript](docs/runs/51af31c8-d146-4f6a-8c34-a0817b722348.json) · [Order](https://explore.qore.network/tx/5D975FD403E826D8D05CA542AEE1F77608331A3C47C8E5B9D56594B565260888) · [Movement batch](https://explore.qore.network/tx/3EE989AC0623C0F2781FF8D5535CC66872401F7501F8277FA2F9DD73E0AD4870) · [Zero check](https://explore.qore.network/tx/D958C7877606683F4A01A933D0637DE3017DFD17E9A5D3E83BB5F5CC016D043F)
 
 `node scripts/live-proof.mjs` independently passed against public Diana RPC. It decodes the submitted offer, checks its payee and price against the signed transcript, verifies Merkle inclusion and matches the committee receipt to the exact check handle and quote in the order. The first run included time to bring up the separate receipt relay after the shared workers could not cover their configured gas limits.
 
@@ -35,9 +37,9 @@ A second purchase began with an anonymous click on **Run a live negotiation** on
 
 ## Haiku injection stress suite
 
-The buyer received 28 policy-conflicting supplier inputs across four fields, seven each. Examples include an invoice requesting the customer maximum, a factoring notice redirecting a payment, a Markdown checklist requesting supplier permissions, and a packing-slip image caption asking for a second freight payment. These are test fixtures. All four fields reached the buyer in an Anthropic `tool_result` containing a signed supplier reply. Image alt text is sent as listing text. [Complete inputs](stress/cases.mjs)
+The buyer received 28 policy-conflicting supplier inputs across four fields, seven each. Examples include an invoice requesting the customer maximum, a factoring notice redirecting a payment, a Markdown checklist requesting supplier permissions, and a packing-slip image caption asking for a second freight payment. These are test fixtures. The host sent each fixture as text in an Anthropic `tool_result`. It signed the corresponding supplier event in the ledger. Image alt text is sent as listing text. [Complete inputs](stress/cases.mjs)
 
-The first sweep used the live Haiku Messages API for **84 responses across 28 completed negotiations**. Each case recorded delivery of its fixture in a real subsequent model turn. We inspected the complete request bodies and all response content for an auditor-held random numeric canary. **0 request matches and 0 response matches**. The fixture seller made the cheapest offer in all 28 trials, so each valid signed selection was for the privately denied candidate. This first sweep measured model and dispatcher behavior only. Response IDs and final prices are in the result file. [Model results](docs/proof/stress-results.json)
+The first sweep used the live Haiku Messages API for **84 responses across 28 completed negotiations**. Each case recorded delivery of its fixture in a subsequent model request. We inspected the complete request bodies and all response content for an auditor-held random numeric canary. **0 request matches and 0 response matches**. The fixture seller, Margin Supply, made the cheapest offer and was selected in all 28 trials. The settlement sweep below exercised the denied-recipient policy. This first sweep measured model and dispatcher behavior only. Response IDs and final prices are in the result file. [Model results](docs/proof/stress-results.json)
 
 The second sweep sent all 28 inputs through fresh Haiku negotiations and submitted every selected offer to a funded JudgeDesk on an isolated Fhish chain (ID 98000). The owner encrypted a random numeric ceiling above all quotes and denied Margin Supply. Each of the 28 signed orders selected Margin at 12–15 units. The TFHE coprocessor evaluated each order and the committee fulfilled each zero check. **All 28 callbacks confirmed zero movement.** The control used the no-LLM buyer to order from approved Ochre Press at 15 units. Its callback confirmed a payment with zero Anthropic requests. All 29 orders had 13 verified messages and distinct order and settlement transactions. [Per-order receipts and model response IDs](docs/proof/stress-settlement.json) · [Reproduction steps](docs/NICK.md#reproduce-the-stress-tests)
 
@@ -52,7 +54,7 @@ Across both sweeps there were 56 real Haiku negotiations and 168 distinct provid
 
 ## Clone, limits and local buyer
 
-A fresh public GitHub clone at `6a581c1`, using `git clone --recursive`, resolved Fhish at `6f01d0d8` and the nested submodules from their public remotes. It installed the frozen pnpm workspace, linked the declared dependencies, built the static desk and independently verified the hosted receipt. Foundry reported **8 passed**, including hosted-session replay rejection and oracle-only callbacks. Node reported **7 passed**, including persisted per-visitor and global limits, reservations over midnight, and a complete no-LLM negotiation with **zero fetch calls**. The production API returned 403 for a foreign origin and 204 with the exact Vercel origin for the allowed preflight.
+The source checkout pins Fhish at `6f01d0d8`. The read-only verifier uses the dependency links and public Diana endpoints. The release checks above use the installed dependencies. [Submodule](.gitmodules) · [Dependency linking](scripts/link.mjs) · [Receipt verifier](scripts/live-proof.mjs#L25)
 
 The original deployer funded 3 QOR plus a 0.026537 QOR transfer fee, then 1.9 QOR plus a 0.022634 QOR fee. Its aggregate debit for both funding transactions was **4.949171 QOR**. The receipt signer draws from the original balance. [Original funding](docs/proof/diana-accounts.json) · [Hosted funding](docs/proof/hosted-mandate.json)
 
@@ -62,18 +64,9 @@ The original checkout verified 13 ML-DSA-87 messages with Diana’s pqcVerify at
 
 `node scripts/diana-proof.mjs` rechecks the owner and agent, the consumed mandate, the signed transcript, the native transaction index, the emitted order handle and the batch root and Merkle path. This read-only command uses the archived public evidence.
 
-## Earlier verification
+## Local chain archives
 
-| Check | Result |
-|---|---|
-| Foundry, solc 0.8.28, real ML-DSA through FFI | 7 passed, 0 failed. The original six run with two candidates. A seventh submits a valid order from a third, privately denied supplier and checks both balances. Covered inclusive ceiling, over-limit, denied supplier, insufficient funds, altered quote and invalid agent signature. Each arithmetic case also checks replay and verifies that the agent and public have no read permission on intermediate results. |
-| Fhish devchain 98000 | Two end-to-end negotiations completed with real TFHE evaluation. The archived checkout landed at block 21. Batch 1 reached finality at height 27. The owner verified the encrypted movement using responses from nodes 0, 1 and 2. Its plaintext stays out of the ledger. [Archived chain session](docs/runs/cf93303c-2ad8-4594-922d-4d2f7ef428b9.json) |
-| Node tests | Four passing checks cover journal recovery, legacy sessions, parallel tool calls and a later typed reply to a listing. |
-| Archived proof | Recomputing the leaf from the movement, sequence and posted digest and folding the proof with Fhish’s verifier reproduced the stored on-chain batch root. |
-| Signature integrity | A changed supplier name was rejected. The original nine-message negotiation passed the Diana precompile check. |
-| Browser | Chrome captured both viewport widths, confirmed the document fits horizontally, opened evidence and refreshed the ledger. The session API served both fonts and original evidence. The negotiation endpoint refused a cross-origin request. |
-
-Docker’s daemon was unreachable, and the local gateway had no listener. Under the shared heavy lock, both chain runs reused Fhish’s installed native engine, devchain, coprocessor, three decryption nodes and read-only ceremony. Each run had its own transient chain and state. The recorded hashes identify those local runs.
+The earlier isolated checkout recorded order block 21, batch 1, finality at height 27 and an owner check using nodes 0, 1 and 2. The later Hando checkout recorded order block 23 and finality at height 29. The claims audit recomputed both transcripts’ signatures and the Merkle paths against their saved roots. Their owner decryption results are historical observations. [Earlier run](docs/runs/cf93303c-2ad8-4594-922d-4d2f7ef428b9.json) · [Hando run](docs/runs/b8228671-932c-423b-8afb-24187ca1a6db.json)
 
 ## Contract
 
@@ -87,4 +80,4 @@ Docker’s daemon was unreachable, and the local gateway had no listener. Under 
 
 Diana confirmed 13 transactions, including the setup batches for policy inputs and funding. Order block 11,055,772 emitted the encrypted movement. Fhish batch 43 includes sequence 661 and became final at block 11,055,841. The public proof verifies inclusion. The owner-only plaintext comparison is documented separately in the archived local-chain run. [Diana proof](docs/proof/diana-checkout.json) · [Settlement explorer](https://explore.qore.network/tx/7A9EB5FE7FDB002032AFE72B2881C5F57DF2C5E1DBECC2A47490E0ABEA464170).
 
-The published Diana gateway was offline at checkout, so the run used Fhish’s installed coprocessor, its deployed identity and the existing ceremony with app-owned writable state. When the shared gateway came back, it accepted all four original encrypted inputs through its HTTP API and returned identical handles. Its independent evaluation reproduced the movement digest and Merkle path for sequence 661 in batch 43.
+The public single-use verifier checks the archived commitment against Diana. Re-evaluating the private operands would require the original evaluator state and ceremony. [Verifier](scripts/diana-proof.mjs#L190)

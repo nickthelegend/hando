@@ -14,16 +14,16 @@ Signed-out Chromium verified the live owner page at 375 and 1440 px, real browse
 
 ## Hosted judge service
 
-Production uses Vercel for the desk and Traefik on the VPS for the API. The service root is `/opt/hk/blind-buyer`. The single Docker Compose replica runs as uid 1000 with a read-only root filesystem, a private persistent `state/` directory and a mode-600 `.env` mounted read-only. Only the Anthropic credential line from the approved local file belongs there. The owner and deployer credentials stay on the operator machine.
+Production uses Vercel for the desk and Traefik on the VPS for the API. The service root is `/opt/hk/blind-buyer`. The Compose manifest defines one API service with uid 1000, a read-only root filesystem, persistent `state/` and a read-only credential mount. Keep the host credential file mode 600. [Service configuration](../docker-compose.yml#L8) Only the Anthropic credential line from the approved local file belongs there. The owner and deployer credentials stay on the operator machine.
 
-Redeploy from the repository root. The build reuses the installed Fhish runtime image. The archive and static frontend contain public files only.
+Redeploy from the repository root. The build reuses the installed Fhish runtime image. The archive command selects the tracked service paths below.
 
 ```sh
 git archive HEAD package.json agent scripts live web .dockerignore deploy docker-compose.yml |
   ssh -i ~/.ssh/hackathon_vps root@201.18.198.162 'cd /opt/hk/blind-buyer && tar xf -'
 scp -i ~/.ssh/hackathon_vps vendor/fhish/deployments/diana.json root@201.18.198.162:/opt/hk/blind-buyer/diana.json
 scripts/heavy.sh ssh -i ~/.ssh/hackathon_vps root@201.18.198.162 'cd /opt/hk/blind-buyer && flock /opt/hk/.build.lock docker compose up -d --build --pull never --wait'
-npm run build:desk
+scripts/heavy.sh npm run build:desk
 (cd dist/hando-desk && vercel link --yes --project hando-qorechain --scope nicolas-projects-f497bb7f && vercel deploy --prod --scope nicolas-projects-f497bb7f)
 ```
 
@@ -46,8 +46,8 @@ The default e2e uses the running devchain on 8645, gateway on 8701 and decryptio
 For the encrypted settlement suite, build Fhish’s native engine and contract ABIs and provision an isolated **local** ceremony. The worker-specific bundles must match the installed engine. Use its existing ceremony if already initialized.
 
 ```sh
-(cd vendor/fhish/packages/engine && cargo build --release)
-(cd vendor/fhish/packages/contracts && forge build)
+scripts/heavy.sh cargo build --release --manifest-path vendor/fhish/packages/engine/Cargo.toml
+scripts/heavy.sh forge build --root vendor/fhish/packages/contracts
 node vendor/fhish/packages/node/src/setup.mjs --network local
 npm run stress:chain
 ```
@@ -68,7 +68,7 @@ node scripts/diana-accounts.mjs
 scripts/heavy.sh scripts/run-diana.sh
 ```
 
-Provisioning generates local keys only on first use, checks prior funding and submits native registrations. The initial transfer from the Fhish deployer is 2 test QOR for the owner and 1 for the agent. The checkout resumes from its journal. Its creation window permits one deployment. Its second owner window permits two calls to the mandate and FhishToken. The agent window permits one call to the mandate, has a 1 QOR cap including fees, and lasts 120 blocks.
+Provisioning generates local keys only on first use, checks prior funding and submits native registrations. The initial transfer from the Fhish deployer is 2 test QOR for the owner and 1 for the agent. The checkout resumes from its journal. Its creation window permits one deployment. Its second owner window permits two calls to the mandate and FhishToken. The agent window permits one call to the mandate, has a 1 QOR maximum value, and lasts 120 blocks.
 
 The runner first checks the published Diana gateway on port 8820. When it is offline, it starts Fhish’s installed coprocessor against the deployed executor and settlement contracts, reusing the existing ceremony by path. The evaluator writes into Hando’s private state directory. The three demo sellers use Fhish’s registered Alice, Bob and agent wallets as payout addresses in listing order. Their quote-signing keys are independent of these wallets. The new Hando agent only signs purchasing actions and the checkout order.
 

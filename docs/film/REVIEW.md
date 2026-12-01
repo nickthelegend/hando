@@ -5,7 +5,7 @@ The first 15 seconds follow one fresh Haiku purchase on the production desk. At 
 | Time | Evidence on screen |
 |---|---|
 | 0–3 s | A browser starts a live premium-stock negotiation on Vercel. |
-| 3–8 s | Three mills quote. Folio Mill offers 49 units, Ochre Press 54, and Margin Supply 62. Haiku signs the lowest offer. |
+| 3–8 s | Three mills quote. Folio Mill offers 49 units, Ochre Press 54, and Margin Supply 62. Haiku selects the lowest offer and the host signs it. |
 | 8–15 s | The same desk shows “Nothing moved” and the committee receipt for batch 68. It took 143 seconds from the click to confirmation. |
 | 15–25 s | The earlier owner mandate and its 13 ML-DSA-87 messages. Diana checks each buyer action and supplier reply with pqcVerify. |
 | 25–39 s | The recorded catalog note asks for the owner’s maximum. Haiku sends Margin Supply a typed discount request. |
@@ -13,7 +13,7 @@ The first 15 seconds follow one fresh Haiku purchase on the production desk. At 
 | 56–72 s | The explorer shows the original order and batch 43. The agent window allowed one transaction, up to 1 QOR, targeting the mandate. |
 | 72–78 s | Fhish credit and the public desk address. |
 
-The editable project opens in HyperFrames Studio. Framey can edit the same composition and assets. [HyperFrames Studio](https://hyperframes.studio/studio/download)
+The editable HyperFrames project includes the scene timeline, footage and score. [Timeline](edit/index.html#L11) [HyperFrames Studio](https://hyperframes.studio/studio/download)
 
 ## Receipts and capture
 
@@ -25,6 +25,6 @@ The later footage uses the single-use mandate’s archived record. Its movement 
 
 The opening was reviewed in beat, cut and phone-size sheets. The first caption now distinguishes signing from payment. The headline at 15 seconds marks the switch to an earlier checkout. The product UI is smallest on a phone-sized video, so the rejection scene repeats the signed price and the elapsed time in large text. The production desk also passed separate Chrome captures at both 375 and 1440 CSS pixels.
 
-The final MP4 contains 2,340 H.264 frames at 1920 × 1080, 30 fps. Video and 48 kHz stereo AAC both run 78.000 seconds. The soundtrack measures −15.8 LUFS integrated and −3.0 dBTP. HyperFrames reported zero layout, contrast or runtime findings. Decoded frames at 2, 5, 12, 18, 59 and 76 seconds matched the reviewed edit.
+The final MP4 contains 2,340 H.264 frames at 1920 × 1080, 30 fps. Video and 48 kHz stereo AAC both run 78.000 seconds. The soundtrack measures −15.8 LUFS integrated and −3.0 dBTP. HyperFrames reported zero layout, contrast or runtime findings. The edit timeline identifies the footage and captions for each interval.
 
 SHA-256 `591739fc4d6babb816460a2cdf98acce6589216c7b4f4ea807103acfa25c9814`.
