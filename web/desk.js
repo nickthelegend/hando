@@ -11,6 +11,7 @@ const api = publicRecord ? "https://blind-buyer-api.201-18-198-162.sslip.io" : "
 const archiveId = publicRecord?.split("/").pop()?.replace(".json","");
 let selectedId = new URLSearchParams(location.search).get("run") || "";
 let followed, timer, archive;
+let namedArchive;
 let replayTimer;
 function stopReplay() {
   clearTimeout(replayTimer);
@@ -211,9 +212,9 @@ function paint() {
   a.target = "_blank";
   a.rel = "noopener";
   details.append(a);
-  if (run.id === archiveId) {
+  if (run.id === archiveId || run.id === namedArchive?.id) {
     const proof = make("a", "Open settlement proof ↗");
-    Object.assign(proof, { href: "/diana-checkout.json", target: "_blank", rel: "noopener" });
+    Object.assign(proof, { href: run.id === archiveId ? "/diana-checkout.json" : "/hando-checkout.json", target: "_blank", rel: "noopener" });
     details.append(proof);
   }
   r.append(details);
@@ -240,13 +241,15 @@ async function load() {
   el("refresh").disabled=true;
   try {
     if(publicRecord && !archive) archive=await read(publicRecord);
+    if(document.body.dataset.hando && !namedArchive) namedArchive=await read(document.body.dataset.hando);
     const list=await read(api+"/api/sessions");
+    if(namedArchive) list.push(namedArchive);
     if(archive) list.push(archive);
     show(list,selectedId);
     const current=runs.find(r=>r.id===selectedId);
     if(current?.mode==="Live Diana" && !current.done && !followed) follow(current.id);
   } catch {
-    if(archive && !runs.length) show([archive],archive.id);
+    if(archive && !runs.length) show([namedArchive,archive].filter(Boolean),selectedId || namedArchive?.id || archive.id);
     el("action-status").textContent="Live ledger unavailable. Refresh to reconnect.";
   } finally {el("refresh").disabled=false;}
 }
