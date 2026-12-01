@@ -6,11 +6,19 @@
     <meta name="theme-color" content="#120f19" />
     <title>Hando · Your agent never sees your limit</title>
     <meta name="description" content="Hando (한도, Korean for limit): an AI purchasing agent bargains with suppliers while your spending limit stays sealed. Fhish settles the order on QoreChain against the encrypted rules." />
+    <meta property="og:type" content="website" />
     <meta property="og:title" content="Hando · Your agent never sees your limit" />
     <meta property="og:description" content="An AI buyer bargains for you. Your ceiling stays encrypted, and QoreChain decides whether the order gets paid." />
     <meta property="og:image" content="https://hando-qorechain.vercel.app/og.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Hando’s purchasing desk with a price tag inside a locked glass envelope." />
     <meta property="og:url" content="https://hando-qorechain.vercel.app/" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Hando · Your agent never sees your limit" />
+    <meta name="twitter:description" content="An AI buyer bargains for you. Your ceiling stays encrypted, and QoreChain decides whether the order gets paid." />
+    <meta name="twitter:image" content="https://hando-qorechain.vercel.app/og.jpg" />
+    <meta name="twitter:image:alt" content="Hando’s purchasing desk with a price tag inside a locked glass envelope." />
     <link rel="icon" href="/favicon.png" type="image/png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -108,7 +116,7 @@
       </div>
       <section class="panel" aria-labelledby="trust-heading">
         <div class="heading"><h2 id="trust-heading">Trust assumptions</h2></div>
-        <p class="notice">The ceiling is hidden from the agent, the model and the EVM contract. On this testnet one operator runs the Fhish coprocessor and all three committee nodes. Two nodes can decrypt, so that operator could recover the ceiling. The available TFHE plaintext-knowledge proof is pairing-based. This deployment uses signed input attestations and omits that proof. <a href="https://github.com/nickthelegend/fhish-qorechain/blob/6f01d0d8912a9f88b0e856d0315786d536bd80a9/docs/THREAT_MODEL.md">Fhish threat model ↗</a></p>
+        <p class="notice">The ceiling is hidden from the agent, the model and the EVM contract. On this testnet one operator runs the Fhish coprocessor and all three committee nodes. Two nodes can decrypt, so that operator could recover the ceiling. For new inputs, the Diana gateway checks a pairing-based proof of plaintext knowledge with classical security. The executor checks the gateway’s ML-DSA-87 signature. Earlier attestations remain valid for their original owner and mandate. <a href="https://github.com/nickthelegend/fhish-qorechain/blob/7515f6775031c5f316d30891b58c172dd6ccd3ba/docs/THREAT_MODEL.md">Fhish threat model ↗</a> · <a href="https://github.com/nickthelegend/fhish-qorechain/blob/7515f6775031c5f316d30891b58c172dd6ccd3ba/docs/COMPAT.md#hosted-diana-input-verification">Fhish compatibility notes ↗</a></p>
       </section>
       <details class="privacy" id="privacy"><summary>Transcript privacy and receipt visibility</summary>
         <p>Haiku receives the paper order, supplier text, prices, tool definitions and prior turns. Signed actions and seller replies are public. The owner seals the ceiling and supplier permissions before the buyer starts. Choose <b>No LLM</b> to compare live signed quotes locally on the server with the same Diana checkout.</p>

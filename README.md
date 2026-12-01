@@ -55,7 +55,7 @@ Choose **No LLM** to have a local price comparison request all quotes and discou
 
 > **Trust assumptions**
 >
-> The ceiling is hidden from the agent, the model and the EVM contract. On this testnet one operator runs the Fhish coprocessor and all three committee nodes. Two nodes can decrypt, so that operator could recover the ceiling. The available TFHE plaintext-knowledge proof is pairing-based. This deployment uses signed input attestations and omits that proof. [Fhish threat model](https://github.com/nickthelegend/fhish-qorechain/blob/6f01d0d8912a9f88b0e856d0315786d536bd80a9/docs/THREAT_MODEL.md)
+> The ceiling is hidden from the agent, the model and the EVM contract. On this testnet one operator runs the Fhish coprocessor and all three committee nodes. Two nodes can decrypt, so that operator could recover the ceiling. For new inputs, the Diana gateway checks a pairing-based proof of plaintext knowledge with classical security. The executor checks the gateway’s ML-DSA-87 signature. Earlier attestations remain valid for their original owner and mandate. [Fhish threat model](https://github.com/nickthelegend/fhish-qorechain/blob/7515f6775031c5f316d30891b58c172dd6ccd3ba/docs/THREAT_MODEL.md) · [Fhish compatibility notes](https://github.com/nickthelegend/fhish-qorechain/blob/7515f6775031c5f316d30891b58c172dd6ccd3ba/docs/COMPAT.md#hosted-diana-input-verification)
 
 ## Run from a source checkout
 
