@@ -10,14 +10,9 @@ const mandate = read("docs/proof/hosted-mandate.json");
 const proof = read("docs/proof/live-rejection.json");
 const { pub } = clients("diana");
 assert.equal(await pub.getChainId(), 9800);
-const r = proof.receipt,
-  run = await (
-    await fetch(
-      "https://blind-buyer-api.201-18-198-162.sslip.io/runs/" +
-        proof.id +
-        ".json",
-    )
-  ).json();
+const r = proof.receipt;
+const run = read("docs/runs/"+proof.id+".json");
+assert.equal(run.receipt.check.tx,r.check.tx);
 assert.equal((await verifyMessages(run)).messages, 13);
 const abi = parseAbi([
   "function accept((address payee,uint64 price,uint64 expires,bytes32 terms),bytes,bytes,bytes,bytes)",
