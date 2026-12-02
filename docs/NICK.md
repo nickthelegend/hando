@@ -1,5 +1,11 @@
 # Operator handoff
 
+## December 2 public Diana run
+
+The public desk submitted three denied Margin Supply orders. Batches 91–93 and committee checks 24–26 confirmed zero movement. The verified matrix also includes the December 1 premium and standard controls. **Fresh premium and standard orders are blocked until the December 3 00:00 UTC allowance reset.** The December 2 ledger reconciled 0.917628025 QOR and has 0.482371975 QOR left. Admission requires 0.5951 QOR, a shortfall of 0.112728025 QOR in daily capacity. Both controls returned HTTP 429. [Public Diana matrix](../README.md#public-diana-matrix) · [Admissions](proof/diana-matrix/admissions.json)
+
+The hosted API was redeployed with its existing image, 256 MiB limit and read-only root. The first public desk order followed the original attested ceiling and Margin membership into the executor's order operations. The public Node ingress check independently verified a freshly proven input against the registered attestor. [Desk receipt](proof/diana-matrix/public-desk.json) · [Fresh input verification](proof/diana-input-ingress.json)
+
 ## December 1 release handoff
 
 - The public source was restored at `b8b702d`. Fetch and compare `origin/main` to recognized commits before touching the remote. Stop on unfamiliar history. The existing fast-forward loop publishes reviewed local commits. [Restored tree](https://github.com/nickthelegend/hando/tree/b8b702db83108a85121c478c4730a97901ba590c)
@@ -21,7 +27,7 @@ Redeploy the API JavaScript from the repository root using the installed image. 
 ```sh
 git archive HEAD docker-compose.yml live scripts/diana-input.mjs |
   ssh -i ~/.ssh/hackathon_vps root@201.18.198.162 'cd /opt/hk/blind-buyer && tar xf -'
-ssh -i ~/.ssh/hackathon_vps root@201.18.198.162 'cd /opt/hk/blind-buyer && docker compose up -d --no-build --pull never --wait api'
+scripts/heavy.sh ssh -i ~/.ssh/hackathon_vps root@201.18.198.162 'cd /opt/hk/blind-buyer && docker compose up -d --no-build --pull never --wait api'
 scripts/heavy.sh npm run build:desk
 (cd dist/hando-desk && vercel link --yes --project hando-qorechain --scope nicolas-projects-f497bb7f && vercel deploy --prod --scope nicolas-projects-f497bb7f)
 ```

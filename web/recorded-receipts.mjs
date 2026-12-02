@@ -51,10 +51,13 @@ function renderMatrix(receipts) {
       '<td>' + (r.nothingMoved ? 'Moved zero' : 'Paid') + '</td></tr>';
   });
   return '<details id="diana-matrix"><summary>Public Diana matrix</summary>' +
-    '<p>These orders ran on public Diana (9800). The 28-order denied-supplier study ran on isolated chain 98000. The committee receipts report movement. The case labels come from the hosted policy.</p>' +
+    '<p>All ' + rows.length + ' orders in this matrix ran on public Diana (9800). The 28-order denied-supplier study ran on isolated chain 98000. The receipts report movement. The case labels describe the hosted policy.</p>' +
     '<table aria-label="Public Diana matrix"><thead><tr><th scope="col">Case</th><th scope="col">Order tx</th>' +
     '<th scope="col">Batch</th><th scope="col">Committee receipt</th><th scope="col">Result</th>' +
-    '</tr></thead><tbody>' + rows.join("\n") + '</tbody></table></details>';
+    '</tr></thead><tbody>' + rows.join("\n") + '</tbody></table>' +
+    '<p><a href="/proof/diana-matrix/public-desk.json">First public desk order and attested policy inputs ↗</a></p>' +
+    (matrix.some(entry => entry.prior) ? '<p>Prior controls ran on December 1 UTC. The December 2 daily cap declined fresh controls. <a href="/proof/diana-matrix/admissions.json">View admission record ↗</a></p>' : '') +
+    '</details>';
 }
 
 export function renderRecordedReceipts(html, receipts) {

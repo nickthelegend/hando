@@ -1,0 +1,39 @@
+{
+  "dayUTC": "2026-12-02",
+  "chainId": 9800,
+  "capQor": "1.4",
+  "reservationPerRunQor": "0.5951",
+  "freshOrders": [
+    {
+      "session": "9d2bd40b-ea91-44b4-bd60-990765fa39b0",
+      "order": "0xedfe7b90b7c75068cb63eac48ea09c265c5f822b084633c621b4e7abce4ead23",
+      "chargeQor": "0.312375075"
+    },
+    {
+      "session": "d8bc0857-fb73-482b-baf9-6ba48d9a0aff",
+      "order": "0xfc8e6c08c9360087656e588af8b51708f80481a774dc0521a5486ce2d9152fbe",
+      "chargeQor": "0.30261235"
+    },
+    {
+      "session": "d466a2d7-3de2-43ba-9c3a-1a9aebbbd703",
+      "order": "0x49e474a1997058d3454853036cccdd11bec3f31397bd4f86968740d3bdd9562b",
+      "chargeQor": "0.3026406"
+    }
+  ],
+  "usedQor": "0.917628025",
+  "remainingQor": "0.482371975",
+  "shortOfOneReservationQor": "0.112728025",
+  "declined": [
+    {
+      "market": "premium",
+      "http": 429,
+      "reason": "The 1.4 QOR daily allowance is reserved. It resets at 00:00 UTC."
+    },
+    {
+      "market": "standard",
+      "http": 429,
+      "reason": "The 1.4 QOR daily allowance is reserved. It resets at 00:00 UTC."
+    }
+  ],
+  "nextResetUTC": "2026-12-03T00:00:00Z"
+}

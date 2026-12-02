@@ -10,6 +10,8 @@ let active = null;
 const ownerDir = "dist/local-owner";
 let ownerBuild, deskBuild;
 const files = new Map([
+  ...["public-desk.json", "admissions.json"].map(file =>
+    ["/proof/diana-matrix/" + file, ["docs/proof/diana-matrix/" + file, "application/json"]]),
   ...receipts.filter(r => r.entry).map(({entry}) => [
     "/proof/diana-matrix/" + entry.evidence, ["docs/proof/diana-matrix/" + entry.evidence, "text/plain"],
   ]),

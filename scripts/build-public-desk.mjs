@@ -28,8 +28,9 @@ const receipts = await readRecordedReceipts();
 for (const {id} of receipts)
   await copyFile("docs/runs/" + id + ".json", output + "/runs/" + id + ".json");
 await mkdir(output + "/proof/diana-matrix", { recursive: true });
-for (const {entry} of receipts.filter(r => r.entry)) {
-  const file = "/proof/diana-matrix/" + entry.evidence;
+const matrixFiles = receipts.filter(r => r.entry).map(r => r.entry.evidence);
+for (const name of [...matrixFiles, "public-desk.json", "admissions.json"]) {
+  const file = "/proof/diana-matrix/" + name;
   await copyFile("docs" + file, output + file);
 }
 for (const file of ["native-validator.json", "diana-key-fingerprints.json", "verify-16-units.txt", "verify-48-units.txt"])
