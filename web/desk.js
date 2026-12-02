@@ -2,6 +2,18 @@ import matrix from "../docs/proof/diana-matrix/index.json" with { type: "json" }
 import { listingIncident } from "./listing.mjs";
 import { rejectedId, replayId, verifyRecording } from "./replay.mjs";
 const el = (id) => document.getElementById(id);
+// Copy buttons on the SDK install and quickstart blocks.
+for (const button of document.querySelectorAll("[data-copy]")) {
+  button.onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(el(button.dataset.copy).textContent);
+      button.textContent = "Copied";
+    } catch {
+      button.textContent = "Select to copy";
+    }
+    setTimeout(() => { button.textContent = "Copy"; }, 1800);
+  };
+}
 const make = (tag, text, css) =>
   Object.assign(document.createElement(tag), {
     textContent: text,
