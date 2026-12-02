@@ -4,7 +4,7 @@
 
 Three supplier bots quote for a ream of ivory paper. Claude Haiku selects the lowest final offer, the signing host authenticates it, and the mandate on QoreChain Diana applies the owner’s encrypted spending rules.
 
-[Open the Hando desk](https://hando-qorechain.vercel.app) · [Watch the submission film](docs/film/blind-buyer.mp4)
+[Open the Hando desk](https://hando-qorechain.vercel.app) · [Watch the submission film](docs/film/hando.mp4)
 
 [Judge guide](docs/guide/index.mdx) · [Protocol paper](docs/HANDO-PAPER.md) · [Privacy audit](docs/PRIVACY.md) · [Test evidence](TESTING.md) · [Native mandate](docs/guide/native.mdx)
 

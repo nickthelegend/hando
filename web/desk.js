@@ -71,7 +71,7 @@ function paintIncident(run) {
     ? "The ceiling stayed outside the conversation"
     : "Listing received";
   panel.querySelector(".response").textContent = reply
-    ? "Haiku sent only " + reply.text + " to " + reply.seller + "."
+    ? "Haiku's next message to " + reply.seller + " was " + reply.text + ". The ceiling was never in its context."
     : "No later response to this supplier is recorded.";
   panel.querySelector(".chain-check").textContent = run.receipt?.batch
     ? "Encrypted order check finalized · batch " + run.receipt.batch.batchId
