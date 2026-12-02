@@ -1,0 +1,24 @@
+{
+  "chainId": 9800,
+  "beforeBlock": 11144338,
+  "from": "0x3Bbd1B4B1E0A867893B01720718Ac02cd65C1eFE",
+  "beforeQor": "58.10658125",
+  "sums": [
+    {
+      "role": "owner",
+      "address": "0x9664E57cCe1e1990ec7aD611D388AE4906112014",
+      "beforeQor": "0.3014299625",
+      "amountUqor": "428611"
+    },
+    {
+      "role": "agent",
+      "address": "0x6e13487Ca35C657eb89a5Be5bf9E1117cece0422",
+      "beforeQor": "0.9500005875",
+      "amountUqor": "540000"
+    }
+  ],
+  "hash": "BCE238A6FAE65F6F2BB25E081422A2432C22737FEDB94B6D10A6F7BA661BD409",
+  "block": 11144341,
+  "feeUqor": "23513",
+  "gasUsed": "209206"
+}
