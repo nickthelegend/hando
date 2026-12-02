@@ -117,6 +117,24 @@ The verifier discovers the transactions through both public Diana indexes. It re
 
 The precompile inventory maps the application and Fhish checks to named tests. [PQC audit](docs/AUDIT.md)
 
+### QoreChain addresses
+
+Each EVM address and its qor1 form encode the same 20 bytes (bech32, prefix `qor`). All five contracts returned bytecode from `eth_getCode` on Diana on December 2, 2026. The supplier payout and funding accounts are listed in the [submission form](HACKATHON_SUBMISSION_FORM.md#qorechain-addresses).
+
+| Contract or account | EVM address (0x) | Native address (qor1) |
+|---|---|---|
+| JudgeDesk (live desk) | `0xccac3542639f71ebc252a87ce1db06c9cf9ed0e4` | `qor1ejkr2snrnac7hsjj4p7wrkcxe88ea58y5fuwwm` |
+| HandoMandate (named release) | `0xace96d0921bdafb8a27c6c9b949e51b723264a64` | `qor14n5k6zfphkhm3gnudjdef8j3ku3jvjnygtd2u7` |
+| BlindBuyer (December 1) | `0xf4f82bd9e49d1eb7600bdd126a1e470050bb2c48` | `qor17nuzhk0yn50twcqtm5fx58j8qpgtktzgxgtkm0` |
+| Fhish confidential cash (Native) | `0xf2a07dad02f95c18eba09f84c6ad7b76b651150a` | `qor172s8mtgzl9wp36aqn7zvdttmw6m9z9g2hmlvq7` |
+| Fhish decryption oracle | `0x02e87d3209d935260d02701a1f1809ae9c0dfae5` | `qor1qt586vsfmy6jvrgzwqdp7xqf46wqm7h9ta6867` |
+| Owner | `0x9664E57cCe1e1990ec7aD611D388AE4906112014` | `qor1jejw2lxwrcvepmr66cga8z9wfyrpzgq5xddlsx` |
+| JudgeDesk agent | `0x4ED21f7949BcE901Da11D6AdF49afB5cd86a229c` | `qor1fmfp772fhn5srks366klfxhmtnvx5g5u3c8egs` |
+| Receipt relay | `0x4A6aC770e74763b7a7BAB6A2b7FB1f819976555F` | `qor1ff4vwu88ga3m0fa6k63t07clsxvhv42leu86yd` |
+| HandoMandate and BlindBuyer agent | `0x6e13487Ca35C657eb89a5Be5bf9E1117cece0422` | `qor1dcf5sl9rt3jhawy6t0jml8s3zl8vuppzfdqtx5` |
+
+Hando also calls the shared Fhish executor `0x837f8277c539211ab45316381c61dc2f372a4b76`, settlement `0xc0f79c4479cc3926334d4a836080e1daade2f1aa` and committee `0x9e14ce235494f7c313265bc889d5f3719f4455b8`.
+
 ### Seal your own limit
 
 Open **Seal my own limit** and expand **Download the unsigned configure transaction**. Enter an unconfigured Diana HandoMandate you own, its ceiling in paper units, and the mills it may pay. The browser reads the owner from the contract, encrypts the inputs locally and obtains Fhish attestations bound to that owner and mandate. **Prepare configuration** simulates the exact call on Diana. Save `hando-configure.json` after the simulation succeeds. Preparation requires public Diana RPC and gateway access. [Owner desk](https://hando-qorechain.vercel.app/owner/)
@@ -167,6 +185,6 @@ BlindBuyer at `0xf4f82bd9e49d1eb7600bdd126a1e470050bb2c48` uses the existing Fhi
 | Submit the selected order | [Agent’s single-target window](https://explore.qore.network/tx/561A55B5FB3C70A43BA923E1BB0404B7427E51E8C7292BED116CFFC47F2AF892) · [Signed order](https://explore.qore.network/tx/514D4C4A9450F9DFAC9C7513EBAF438162583E3A6770E21877CAAA72BB4E4BCF) |
 | Finalize the encrypted result | [Batch 43](https://explore.qore.network/tx/7A9EB5FE7FDB002032AFE72B2881C5F57DF2C5E1DBECC2A47490E0ABEA464170), final at block 11,055,841 |
 
-Recheck the public receipts and final inclusion proof with `node scripts/diana-proof.mjs`. For the operator workflow, see [operator setup](docs/NICK.md). [Test evidence](TESTING.md) · [AI usage](AI_USAGE.md) · [Submission](HACKATHON_SUBMISSION_FORM.md) · [Submission film · 1:18](docs/film/blind-buyer.mp4) · [Film review](docs/film/REVIEW.md)
+Recheck the public receipts and final inclusion proof with `node scripts/diana-proof.mjs`. For the operator workflow, see [operator setup](docs/NICK.md). [Test evidence](TESTING.md) · [AI usage](AI_USAGE.md) · [Submission](HACKATHON_SUBMISSION_FORM.md) · [Submission film · 2:55](docs/film/hando.mp4) · [Film review](docs/film/REVIEW.md)
 
 MIT · Copyright (c) 2026 Nivesh Gajengi.
