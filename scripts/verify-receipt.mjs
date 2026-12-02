@@ -20,6 +20,9 @@ const abi = parseAbi([
   "function agent() view returns(address)",
   "function owner() view returns(address)",
   "function agentKeyHash() view returns(bytes32)",
+  "function token() view returns(address)",
+  "function confidentialTotalSupply() view returns(bytes32)",
+  "function confidentialBalanceOf(address) view returns(bytes32)",
   "function supplierKey(address) view returns(bytes32)",
   "function offerDigest(Offer) view returns(bytes32)",
   "event Processed(bytes32 indexed quote,bytes32 encryptedMovement)",
@@ -258,7 +261,23 @@ try {
       assert.deepEqual(link.permissions,["evm"]);
       assert(rule.rules[0].allowed_evm_calls[0].startsWith(run.mandate.toLowerCase()+"/"));
       console.log("Owner configuration and linked-key rule confirmed · selected "+chosen.seller+" at "+final.price+" units");
-      console.log("PENDING · "+run.status+" · no verified committee receipt in this journal");
+      if(run.missingOperands){
+        const at=BigInt(run.missingOperands.block);
+        const token=await read(run.mandate,"token",[],at);
+        assert(isAddressEqual(token,run.deployment.cash),"Unexpected payment token");
+        const payee=run.deployment.payees[["Folio Mill","Ochre Press","Margin Supply"].indexOf(chosen.seller)];
+        const expected=new Set([run.deployment.ceilingHandle,...await Promise.all([
+          read(token,"confidentialTotalSupply",[],at),read(token,"confidentialBalanceOf",[payee],at),
+          read(token,"confidentialBalanceOf",[run.mandate],at)])]);
+        const {DIANA}=await import("../packages/sdk/src/owner.mjs");
+        for(const handle of run.missingOperands.handles){
+          assert(expected.has(handle),"Reported dependency is not a purchase operand");
+          const result=await fetch(DIANA.gateway+"/handle/"+handle,{signal:AbortSignal.timeout(12_000)});
+          const seq=await read(deployment.executor,"producedBy",[handle],at);
+          assert(seq>0n);console.log("Required FHE sequence "+seq+" · current gateway HTTP "+result.status);
+        }
+      }
+      console.log((run.error ? "BLOCKED" : "PENDING")+" · "+(run.error || run.status)+" · no verified committee receipt");
       process.exitCode=2;
     }
   } else await verify(process.argv[2]);

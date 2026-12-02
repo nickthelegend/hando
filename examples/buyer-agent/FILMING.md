@@ -13,7 +13,7 @@ examples/buyer-agent/run.sh check demo
 
 On December 2 at 11:36 UTC the owner held 0.7300409625 test QOR and the signing agent held 1.4900005875. Reserving the remaining fees for the active purchase leaves **one additional fully funded fresh run**, including worst-case fees for creating and retiring another mandate and relaying a committee callback. The per-run caps are 0.670020 QOR for the owner and 0.745 QOR for the signing agent. The check re-reads both wallets. [Refill receipt](../../docs/proof/native-spending-rule/recorder-funding.json)
 
-At this check the shared settlement contract still expected FHE operation 1792. The original nested EVM call committed operations 1792–1806 without Ethereum-indexed events. The fresh purchase needs two of those ciphertexts. The operator must backfill the shared Fhish evaluator and settle the missing range before a paid recording can finish. After recovery, start the relay and signing host with session name `demo` to continue this first signed purchase. The host verifies the seven existing calls and six supplier replies before resuming. A restart during the pre-signing wait sends no additional model prompt. The buyer displays this wait before reserving the quote. [Public evidence](../../docs/proof/native-spending-rule/README.md)
+At this check the shared settlement contract still expected FHE operation 1792. The original nested EVM call committed operations 1792–1806 without Ethereum-indexed events. The fresh purchase needs two of those ciphertexts. The operator must backfill the shared Fhish evaluator and settle the missing range before a paid recording can finish. After recovery, start the relay and signing host with session name `demo` to continue this first signed purchase. The host verifies the seven existing calls and six supplier replies before resuming. A restart during the pre-signing wait sends no additional model prompt. The first run stopped at 12:15 UTC after 40 minutes. It retained the signed purchase and spent no order funds. Start the same session again after the service recovers. [Public evidence](../../docs/proof/native-spending-rule/README.md)
 
 ## Prepare and run
 
@@ -51,7 +51,7 @@ Open the local buyer and type “Buy one ream of ivory stock. Start with Margin 
 | --- | --- |
 | Owner setup | Allow about a minute plus any workstation lock wait. Sealing four inputs took about 30 seconds. The owner must finish before opening chat. |
 | Model and supplier calls | The first tool card appeared in 1 second. Haiku reached `place_order` after 6 seconds in the December 2 run. |
-| Native reservation and EVM signing | Two indexed authorizations and an order follow the tool call. Allow several blocks. Each order quote expires after 10 minutes. |
+| Native reservation and EVM signing | Two indexed authorizations and an order follow the tool call. Allow roughly 5–10 seconds per confirmed transaction as a planning estimate. In this setup the creation and configuration EVM transactions landed 4 and 5 seconds after their respective windows. Each order quote expires after 10 minutes. |
 | Evaluation and committee | Timing depends on settlement finality, two real node signatures and a funded relay. Historical public sessions took roughly 2½ to 32 minutes from click to confirmation. The app polls every 3 seconds for up to 40 minutes after submission. An unavailable token ciphertext has its own visible wait. |
 
 ## Credentials and evidence

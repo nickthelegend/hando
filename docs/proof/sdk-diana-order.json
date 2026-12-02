@@ -50,7 +50,8 @@
   "network": "public QoreChain Diana",
   "configuration": "0x92a7618fb5ca678c20c9fdcda9b41cde977561e839309e6b0901fcf812350838",
   "receiptCheck": {
-    "atBlock": 11143072,
+    "atBlock": 11145980,
+    "checkedAt": "2026-12-02T12:16:11.491Z",
     "requestId": 32,
     "fulfilled": false,
     "callbacks": 0,

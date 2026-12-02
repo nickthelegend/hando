@@ -242,6 +242,18 @@
     {
       "at": "2026-12-02T11:35:12.041Z",
       "label": "Waiting for Fhish to index the token ciphertexts"
+    },
+    {
+      "at": "2026-12-02T11:57:40.825Z",
+      "label": "Resuming the signed purchase before authorization"
+    },
+    {
+      "at": "2026-12-02T11:57:41.890Z",
+      "label": "Waiting for Fhish to index the token ciphertexts"
+    },
+    {
+      "at": "2026-12-02T12:15:14.325Z",
+      "label": "Checkout stopped"
     }
   ],
   "toolCalls": [
@@ -312,12 +324,14 @@
     "msg_011Chcq3V1aMssVxn3A1SDPy",
     "msg_011Chcq3YbsTo1X9tCdSTVpu"
   ],
-  "status": "Waiting for Fhish to index the token ciphertexts",
+  "status": "Checkout stopped",
   "missingOperands": {
-    "block": 11144298,
+    "block": 11145224,
     "handles": [
       "0x774cb6afc12a4dc67dc239fdba05b8d44663f8dfb06735604b529148f5280501",
       "0x29c461f110bc5cda4c386b096e63f81c859b7fa894fe474080be6cd5888e0501"
     ]
-  }
+  },
+  "error": "Fhish still lacks a required token ciphertext. The signing host did not reserve funds.",
+  "finished": "2026-12-02T12:15:14.339Z"
 }
