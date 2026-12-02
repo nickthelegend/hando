@@ -1,0 +1,33 @@
+{
+  "name": "@hando/sdk",
+  "version": "0.1.0",
+  "description": "Give any AI agent a spending limit it never knows. FHE-sealed ceiling and supplier allowlist on QoreChain, ML-DSA-87 signed tool calls, MCP server.",
+  "license": "MIT",
+  "author": "Nivesh Gajengi",
+  "repository": { "type": "git", "url": "git+https://github.com/nickthelegend/hando.git", "directory": "packages/sdk" },
+  "homepage": "https://github.com/nickthelegend/hando/blob/main/docs/SDK.md",
+  "keywords": ["ai-agent", "mcp", "fhe", "qorechain", "post-quantum", "ml-dsa", "spending-limit", "prompt-injection"],
+  "type": "module",
+  "exports": {
+    ".": { "types": "./index.d.ts", "default": "./dist/index.mjs" },
+    "./package.json": "./package.json"
+  },
+  "types": "./index.d.ts",
+  "bin": { "hando-mcp": "dist/hando-mcp.mjs" },
+  "files": ["dist", "index.d.ts", "examples/*.mjs", "examples/claude_desktop_config.json", "README.md", "LICENSE"],
+  "engines": { "node": ">=20.10" },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "test": "node --test test/*.test.mjs",
+    "test:chain": "node test/chain.integration.mjs",
+    "test:live": "node scripts/live-check.mjs"
+  },
+  "dependencies": {
+    "@qorechain/evm": "0.14.0",
+    "@qorechain/pqc": "0.2.3",
+    "@qorechain/qoreseal": "0.1.0",
+    "@qorechain/qoresign": "0.1.0",
+    "node-tfhe": "1.8.2",
+    "viem": "^2.37.9"
+  }
+}

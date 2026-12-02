@@ -1,0 +1,27 @@
+{
+  "checkedAt": "2026-12-02T10:33:48.268Z",
+  "chainId": 9800,
+  "freshSession": {
+    "id": "c925a900-2acd-482e-bd8c-23027c775ea1",
+    "chainId": 9800,
+    "block": 11141777,
+    "messages": 13
+  },
+  "haikuSession": {
+    "id": "655c49b0-18d4-4d12-8274-dffad0e0b09a",
+    "chainId": 9800,
+    "block": 11141779,
+    "messages": 13
+  },
+  "sealBudget": {
+    "mandate": "0xcCAC3542639f71Ebc252A87cE1dB06c9CF9ED0e4",
+    "owner": "0x9664E57cCe1e1990ec7aD611D388AE4906112014",
+    "scheme": "fhish-tfhe-zkv2-1",
+    "inputs": 4,
+    "publicTestCeiling": 16,
+    "calldataBytes": 30340,
+    "calldataHash": "0xb3bf9c98f4d0719cc14e7172d94082b9d80c71e453d992189dea4a53c1090fa5",
+    "seconds": 26,
+    "ownerSimulation": "reverted: owner or configured (the hosted desk is already configured)"
+  }
+}

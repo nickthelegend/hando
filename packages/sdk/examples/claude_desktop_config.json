@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "hando": {
+      "command": "npx",
+      "args": ["-y", "--package=https://github.com/nickthelegend/hando/releases/download/v0.1.0/hando-sdk-0.1.0.tgz", "hando-mcp"],
+      "env": { "HANDO_SCENARIO": "standard" }
+    }
+  }
+}
