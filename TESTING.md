@@ -1,5 +1,13 @@
 # Verification
 
+## SDK
+
+From the repository root, `npm test` runs the Node and Forge suites. `npm --prefix packages/sdk test` runs the SDK subset. `npm run sdk:native` re-queries Diana’s linked-key registration, actual inner execution response, cap rejection, revocation and oracle state. It requires no credentials or transaction fees. [Native verification](scripts/verify-native-spending.mjs)
+
+`npm run sdk:chain` runs real paid and zero orders on an isolated Fhish devchain. The operator can point `FHISH_LOCAL_KEYS` to the existing devchain ceremony. `npm run sdk:live` checks published Diana inputs, a fresh signed session and an archived Haiku transcript. [Devchain receipts](docs/proof/sdk-devchain.json) · [Haiku run](docs/proof/sdk-devchain-haiku.json) · [Diana checks](docs/proof/sdk-live.json)
+
+The GitHub v0.1.0 tarball installed in a clean temporary directory. Running the exact ten README lines generated the owner’s unsigned configuration and printed Margin’s real signed listing text. [Install integrity and output](docs/proof/sdk-release-install.json)
+
 ## Hando release checks
 
 **Judging refill verified on December 2.** Both Diana bank transfers returned code 0. Balance changes across blocks 11,118,819 and 11,118,823 matched the two credits and the deployer’s debits including fees. Verification used read-only queries and consumed no checkout allowance. [Receipts and block balances](docs/proof/judging-funding.json)

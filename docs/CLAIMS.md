@@ -10,6 +10,15 @@ The original recheck ran on December 2, 2026 (IST). The Public Diana matrix belo
 
 The first native SDK order reserved 16 uqor and produced an encrypted movement. Its committee receipt is pending. [Native order](https://explore.qore.network/tx/CCFA6F81309140A5645312A31095D9ACAFD2E3154333C6A4AE16857D40404DC2) · [Read-only verifier and indexing evidence](proof/native-spending-rule/)
 
+## SDK
+
+| Claim | Evidence |
+| --- | --- |
+| The v0.1.0 release tarball installs in an empty npm project. The README sample prepared four Diana-attested inputs and received the injection in a signed quote. | [Clean install and sample output](proof/sdk-release-install.json) · [SDK guide](SDK.md) |
+| Haiku used the SDK’s three tools on a funded isolated Fhish chain. Approved Ochre at 16 paid, while denied Margin at 14 moved zero. Each session had 13 signed events. | [Haiku order results](proof/sdk-devchain-haiku.json) · [Signed SDK sessions](proof/sdk-sessions/) · [Model-free controls](proof/sdk-devchain.json) |
+| Diana’s PQ precompile verified 13 fresh SDK events and 13 archived Haiku events. The public gateway attested the SDK’s TFHE inputs. | [Diana check](proof/sdk-live.json) |
+| The first public Diana SDK `place_order` submitted an ML-DSA-signed 16-unit Ochre quote through `MsgExecuteEVM`. The contract recorded an encrypted movement and request 32. | [SDK order and callback status](proof/sdk-diana-order.json) · [Native response](proof/native-spending-rule/inside.json) |
+
 ## Buying paper and authenticating the order
 
 | Claim | Evidence and verification |
