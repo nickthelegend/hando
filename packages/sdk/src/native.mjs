@@ -2,7 +2,8 @@
 import { bech32ToHex, evmToQor, evmAuthSignBytesV2, executeEvmMsg, fetchAuthNonce,
   linkAuthenticatorMsgs, assertAuthenticatorExecutionsSucceeded } from "@qorechain/sdk";
 import { TxMsgData } from "cosmjs-types/cosmos/base/abci/v1beta1/abci";
-import { encodeFunctionData, getAddress, hexToBytes, parseAbi, toFunctionSelector } from "viem";
+import { DIANA } from "./owner.mjs";
+import { toHex, encodeFunctionData, getAddress, hexToBytes, parseAbi, toFunctionSelector } from "viem";
 
 export const DIANA_REST = "https://api-testnet.qore.host";
 const chainId = "qorechain-diana";
@@ -14,6 +15,12 @@ const nativeAbi = parseAbi([
   "function reserve((address payee,uint64 price,uint64 expires,bytes32 terms) offer) payable",
 ]);
 const reserve = toFunctionSelector("reserve((address,uint64,uint64,bytes32))");
+
+function assertPlainReservation(mandate, data) {
+  if (getAddress(mandate).toLowerCase() === DIANA.executor || typeof data !== "string" ||
+      data.length !== 10 + 4 * 64 || data.slice(0, 10).toLowerCase() !== reserve)
+    throw Error("Hando native execution only supports plain QOR reserve(Offer). Use an indexed EVM transaction for FHE.");
+}
 
 /** Builds a rule and link for a dedicated canonical owner. Both messages must be owner-signed together. */
 export async function nativeCapMessages({ owner, mandate, dailyUqor, perOrderUqor, expiryUnix, proof, replaceInactiveRule = false }) {
@@ -47,6 +54,7 @@ export function nativeExecutionOutcome(raw) {
 }
 
 export async function signNativePurchase({ owner, mandate, data, value, relayer, authenticator, gasLimit = 120_000 }) {
+  assertPlainReservation(mandate, data);
   const account = evmToQor(getAddress(owner));
   const pubkey = hexToBytes(authenticator.address);
   const { nonce } = await fetchAuthNonce({ rest: DIANA_REST, address: account, pubkey });
@@ -87,6 +95,9 @@ export async function reserveNativePurchase({ pub, mandate, offer, quote, native
 // Operator adapter for a hybrid-signed Diana envelope. Keeps key files out of agent tools.
 export function dianaNativeBroadcast({ evmKeyFile, pqSeedFile, maxFeeUqor = 100_000n }) {
   return async messages => {
+    for (const msg of messages) {
+      if (msg.typeUrl.endsWith(".MsgExecuteEVM")) assertPlainReservation(msg.value.to, toHex(msg.value.data));
+    }
     const [{ readFileSync }, { signerFor, sendNative }, { qorechainRegistry }] = await Promise.all([
       import("node:fs"), import("../../../scripts/window.mjs"), import("@qorechain/sdk"),
     ]);

@@ -10,6 +10,10 @@ import {externalEuint64, externalEbool, euint64} from "fhish/src/FHE.sol";
 import {FhishBase, Vm, FhishExecutor} from "fhish/test/utils/FhishBase.sol";
 import {Pqc} from "fhish/test/utils/PqcHarness.sol";
 
+interface CallCount {
+    function expectCall(address callee, bytes calldata data, uint64 count) external;
+}
+
 contract HandoMandateTest is FhishBase {
     HandoMandate buyer;
     FhishToken cash;
@@ -107,6 +111,17 @@ contract HandoMandateTest is FhishBase {
         desk.accept(offer, sellerKey, supplier, agentKey, order);
         vm.expectRevert(bytes4(keccak256("OnlyOracle()")));
         desk.onCheck(0, 1);
+    }
+
+    function testNativeReservationNeverCallsExecutor() public {
+        NativeJudgeDesk desk = new NativeJudgeDesk(cash, alice, keccak256(agentKey));
+        buyer = desk;
+        configure(true, 12);
+        HandoMandate.Offer memory offer = HandoMandate.Offer(address(this), 9, uint64(block.timestamp + 60), keccak256("reserve only"));
+        // Empty calldata prefix matches every executor method, including nested calls from the token.
+        CallCount(address(vm)).expectCall(address(executor), bytes(""), 0);
+        desk.reserve{value: 9}(offer);
+        assertEq(desk.reservedBacking(desk.offerDigest(offer)), 9);
     }
 
     function testNativeBackingFundsOnlyItsSignedOrder() public {
