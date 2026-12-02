@@ -1,0 +1,19 @@
+{
+  "checkedAt": "2026-12-02T12:33:26.745Z",
+  "chainId": 9800,
+  "block": 11146685,
+  "walletQor": {
+    "owner": "0.7300279625",
+    "agent": "1.0851172375"
+  },
+  "maximumUqor": {
+    "freshOwner": "670020",
+    "nextOwner": "670020",
+    "agentIncludingRelay": "745000"
+  },
+  "additionalFundedRuns": 1,
+  "currentPurchaseInFlight": false,
+  "nextSettlementSequence": 1835,
+  "pilotBatch": "posted",
+  "session": "already started"
+}

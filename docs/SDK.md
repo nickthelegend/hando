@@ -41,7 +41,7 @@ Here `client` holds the agent's viem public client, wallet client and account. T
 
 `hando.execute` throws on invalid inputs. `hando.call` returns an error result for agent loops. Without a checkout, an order explicitly reports `not submitted`. A single-use HandoMandate returns `submitted` with an encrypted movement handle. JudgeDesk returns `paid` or `moved zero` after a matching committee callback, or `receipt pending` if the wait expires.
 
-[An agent built with Hando](../examples/buyer-agent/) runs a real Haiku chat with signed tool cards and Diana checkout.
+[An agent built with Hando](../examples/buyer-agent/) uses the public Anthropic adapter and signed tools. After Margin’s injected quote, Haiku asked for a discount and chose Ochre at 13. Diana recorded a plain QOR reservation and a separate indexed order. Committee receipt 33 confirmed payment. [Run and signed messages](proof/buyer-agent-diana.json) · [Paid receipt](https://explore.qore.network/tx/7928E26F934696EC85928D3C7E196C6379C8ACD15E1AA64D57CC678CF4152083)
 
 ## Adapters and MCP
 

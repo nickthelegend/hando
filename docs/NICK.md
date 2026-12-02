@@ -1,6 +1,6 @@
 # Operator handoff
 
-The loopback buyer and its fresh mandate are ready on the operator workstation. Its first Haiku purchase stopped before native reservation after a 40-minute wait because Fhish returns HTTP 404 for the paper token’s supply and Ochre balance. The operator recovery needs sequences 1792–1806 and real committee processing for request 32. [Recorder commands, funds and times](../examples/buyer-agent/FILMING.md) · [Gateway and Diana readback](proof/native-spending-rule/checkout-index.json)
+The loopback buyer paid Ochre 13 on its fresh Diana mandate. The shared service resumed at batch 173. The buyer’s indexed order settled in batch 174 with committee receipt 33. The owner and agent have enough for one more fresh recording. [Recorder commands, funds and timings](../examples/buyer-agent/FILMING.md) · [Paid receipt](https://explore.qore.network/tx/7928E26F934696EC85928D3C7E196C6379C8ACD15E1AA64D57CC678CF4152083)
 
 
 ## December 2 public Diana run

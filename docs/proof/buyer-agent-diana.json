@@ -254,6 +254,45 @@
     {
       "at": "2026-12-02T12:15:14.325Z",
       "label": "Checkout stopped"
+    },
+    {
+      "at": "2026-12-02T12:29:58.823Z",
+      "label": "Resuming the signed purchase before authorization"
+    },
+    {
+      "at": "2026-12-02T12:30:03.116Z",
+      "label": "Signing the native purchase authorization"
+    },
+    {
+      "at": "2026-12-02T12:30:06.437Z",
+      "label": "Diana indexed the native execution",
+      "authorization": "435DE3888F725FC89531F4C9C46FC4E9F86D608FB505B47A56F639895105A6D2"
+    },
+    {
+      "at": "2026-12-02T12:30:06.975Z",
+      "label": "Opening the agent’s scoped EVM window"
+    },
+    {
+      "at": "2026-12-02T12:30:10.508Z",
+      "label": "Window confirmed",
+      "window": "2900807CC2D3C681A22D0C4766B218871B2A3F397EA748362912326F580C2712"
+    },
+    {
+      "at": "2026-12-02T12:30:10.517Z",
+      "label": "Submitting the signed order"
+    },
+    {
+      "at": "2026-12-02T12:30:11.826Z",
+      "label": "Waiting for Diana",
+      "order": "0xb15516b22a798bdb7b9a0559cc60e17206a2001fcfe414813587d3bbf4b544d9"
+    },
+    {
+      "at": "2026-12-02T12:30:13.100Z",
+      "label": "Waiting for the committee"
+    },
+    {
+      "at": "2026-12-02T12:32:14.455Z",
+      "label": "paid"
     }
   ],
   "toolCalls": [
@@ -324,14 +363,32 @@
     "msg_011Chcq3V1aMssVxn3A1SDPy",
     "msg_011Chcq3YbsTo1X9tCdSTVpu"
   ],
-  "status": "Checkout stopped",
-  "missingOperands": {
-    "block": 11145224,
-    "handles": [
-      "0x774cb6afc12a4dc67dc239fdba05b8d44663f8dfb06735604b529148f5280501",
-      "0x29c461f110bc5cda4c386b096e63f81c859b7fa894fe474080be6cd5888e0501"
-    ]
+  "status": "paid",
+  "check": {
+    "id": "33",
+    "handle": "0xa08674177551524d89e56418560368641af5c3c40f67feb1aa82e0133a690001",
+    "quote": "0x889b0f9ccbdf167f3f5ab54abadec8568a4aae866ad8be89f2aeac22d776347f"
   },
-  "error": "Fhish still lacks a required token ciphertext. The signing host did not reserve funds.",
-  "finished": "2026-12-02T12:15:14.339Z"
+  "result": {
+    "seller": "Ochre Press",
+    "price": 13,
+    "status": "paid",
+    "authorization": "435DE3888F725FC89531F4C9C46FC4E9F86D608FB505B47A56F639895105A6D2",
+    "authorizationBlock": 11146550,
+    "backingWei": "13000000000000",
+    "order": "0xb15516b22a798bdb7b9a0559cc60e17206a2001fcfe414813587d3bbf4b544d9",
+    "block": 11146555,
+    "quote": "0x889b0f9ccbdf167f3f5ab54abadec8568a4aae866ad8be89f2aeac22d776347f",
+    "encryptedMovement": "0x2e383d06be03c61e9ba81472f60f81aff124cfb25fdabe7b4def2c9c2f460501",
+    "window": "2900807CC2D3C681A22D0C4766B218871B2A3F397EA748362912326F580C2712",
+    "committeeReceipt": "0x27bab568757a9f2087125d20aed0a515a195b8611779b782be04ae2dde6172b1",
+    "committeeBlock": 11146636
+  },
+  "verification": {
+    "messages": 13,
+    "actors": 4
+  },
+  "orderExplorer": "https://explore.qore.network/tx/B4554C1C9B719CB40522F9AE2DF78F439C06424ACF5B2DE62DA66F3F48DECF80",
+  "receiptExplorer": "https://explore.qore.network/tx/7928E26F934696EC85928D3C7E196C6379C8ACD15E1AA64D57CC678CF4152083",
+  "finished": "2026-12-02T12:32:14.459Z"
 }

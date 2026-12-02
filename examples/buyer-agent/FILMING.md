@@ -11,9 +11,9 @@ cd "/Volumes/Extreme SSD/Projects/grokbot/projects/blind-buyer"
 examples/buyer-agent/run.sh check demo
 ```
 
-On December 2 at 11:36 UTC the owner held 0.7300409625 test QOR and the signing agent held 1.4900005875. Reserving the remaining fees for the active purchase leaves **one additional fully funded fresh run**, including worst-case fees for creating and retiring another mandate and relaying a committee callback. The per-run caps are 0.670020 QOR for the owner and 0.745 QOR for the signing agent. The check re-reads both wallets. [Refill receipt](../../docs/proof/native-spending-rule/recorder-funding.json)
+At 12:33 UTC on December 2, after the paid run, the owner held 0.7300279625 test QOR and the agent held 1.0851172375. This funds **one more complete fresh run**, allowing for retirement of the existing authenticator, configuration, up to 20 uqor for goods, and callback relay fees. The conservative per-run limits are 0.670020 QOR for the owner and 0.745 QOR for the agent. Re-run the balance check before recording. [Block 11,146,685 balance check](../../docs/proof/native-spending-rule/recorder-capacity.json)
 
-At this check the shared settlement contract still expected FHE operation 1792. The original nested EVM call committed operations 1792–1806 without Ethereum-indexed events. The fresh purchase needs two of those ciphertexts. The operator must backfill the shared Fhish evaluator and settle the missing range before a paid recording can finish. After recovery, start the relay and signing host with session name `demo` to continue this first signed purchase. The host verifies the seven existing calls and six supplier replies before resuming. A restart during the pre-signing wait sends no additional model prompt. The first run stopped at 12:15 UTC after 40 minutes. It retained the signed purchase and spent no order funds. Start the same session again after the service recovers. [Public evidence](../../docs/proof/native-spending-rule/README.md)
+The completed `demo` journal contains the actual December 2 negotiation, an initial 40-minute timeout during the shared outage, and a successful resumption after recovery. It paid Ochre 13. Start the recorder with a new session name and let Haiku negotiate again. [Committee receipt 33](https://explore.qore.network/tx/7928E26F934696EC85928D3C7E196C6379C8ACD15E1AA64D57CC678CF4152083)
 
 ## Prepare and run
 
@@ -26,7 +26,7 @@ npm ci --prefix examples/buyer-agent
 scripts/heavy.sh forge build --offline
 ```
 
-After the current purchase finishes, use this **one command** to retire its authenticator, deploy another mandate, seal the private owner policy, register the replacement rule and confirm configuration. Each mandate has its own private journal. The linked key expires six hours after sealing.
+Use this **one command** to retire its authenticator, deploy another mandate, seal the private owner policy, register the replacement rule and confirm configuration. Each mandate has its own private journal. The linked key expires six hours after sealing.
 
 ```sh
 examples/buyer-agent/run.sh rotate demo recorder
@@ -51,8 +51,8 @@ Open the local buyer and type “Buy one ream of ivory stock. Start with Margin 
 | --- | --- |
 | Owner setup | Allow about a minute plus any workstation lock wait. Sealing four inputs took about 30 seconds. The owner must finish before opening chat. |
 | Model and supplier calls | The first tool card appeared in 1 second. Haiku reached `place_order` after 6 seconds in the December 2 run. |
-| Native reservation and EVM signing | Two indexed authorizations and an order follow the tool call. Allow roughly 5–10 seconds per confirmed transaction as a planning estimate. In this setup the creation and configuration EVM transactions landed 4 and 5 seconds after their respective windows. Each order quote expires after 10 minutes. |
-| Evaluation and committee | Timing depends on settlement finality, two real node signatures and a funded relay. Historical public sessions took roughly 2½ to 32 minutes from click to confirmation. The app polls every 3 seconds for up to 40 minutes after submission. An unavailable token ciphertext has its own visible wait. |
+| Native reservation and EVM signing | In the paid run Diana confirmed the native reservation in 3.3 seconds and the scoped EVM window in 3.5 seconds. The indexed order reached its committee wait 2.6 seconds after submission started. A signed order quote expires after 10 minutes. |
+| Evaluation and committee | Receipt 33 took 121 seconds from the app’s “Waiting for the committee” stage. The screen showed “paid” about 136 seconds after the signing host resumed the purchase. Allow more time for Diana finality and two committee signatures. The app polls for up to 40 minutes. |
 
 ## Credentials and evidence
 

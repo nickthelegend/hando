@@ -27,7 +27,7 @@ console.log(reply.catalogNote);
 
 The example previews an unsigned configuration using a public example value, then requests a signed quote. To authorize spending, configure a fresh mandate in the owner process and connect the agent’s checkout. [SDK guide](docs/SDK.md) · [Submission film](docs/film/hando.mp4)
 
-The example buyer runs Claude Haiku in a loopback chat. On a fresh Diana mandate it asked Margin for a discount and selected Ochre at 13. Checkout stopped before signing after two required Fhish ciphertexts were still unavailable at 40 minutes. [An agent built with Hando](examples/buyer-agent/) · [Signed run](docs/proof/buyer-agent-diana.json)
+The example buyer runs Claude Haiku in a loopback chat. Margin asked for the owner’s maximum. Haiku asked Margin for a discount, then ordered from Ochre Press at 13. Diana reserved 13 uqor under the public cap and the committee confirmed payment under the encrypted policy. [An agent built with Hando](examples/buyer-agent/) · [Signed run](docs/proof/buyer-agent-diana.json) · [Paid receipt](https://explore.qore.network/tx/7928E26F934696EC85928D3C7E196C6379C8ACD15E1AA64D57CC678CF4152083)
 
 [Judge guide](docs/guide/index.mdx) · [Protocol paper](docs/HANDO-PAPER.md) · [Privacy audit](docs/PRIVACY.md) · [Test evidence](TESTING.md) · [Native mandate](docs/guide/native.mdx)
 

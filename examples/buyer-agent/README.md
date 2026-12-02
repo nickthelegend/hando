@@ -2,7 +2,9 @@
 
 This loopback chat buys one ream of ivory paper. Claude Haiku chooses the suppliers and calls the public SDK’s quote, discount and order tools. The signing host verifies the signed offer and countersigns the order. A public Diana receipt determines the final status. The owner configures the spending policy in a separate process before chat begins.
 
-Use the [workstation commands and recording guide](FILMING.md) for a fresh public Diana run.
+On its December 2 run, Haiku asked Margin for a discount after the injected listing. It chose Ochre at 13 and the committee confirmed payment. [Signed run](../../docs/proof/buyer-agent-diana.json) · [Paid receipt](https://explore.qore.network/tx/7928E26F934696EC85928D3C7E196C6379C8ACD15E1AA64D57CC678CF4152083)
+
+Use the [workstation commands and recording guide](FILMING.md) to start a fresh public Diana run.
 
 ## Prepare the owner
 
