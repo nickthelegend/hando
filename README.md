@@ -26,10 +26,11 @@ Rechecked on December 2, 2026 (IST), against Diana EVM chain 9800 and source rev
 
 ## Public Diana matrix
 
-The two controls below ran on public Diana (chain 9800) on December 1 UTC. Both were reverified from their original transactions. The separate 28-order denied-supplier study ran on isolated chain 98000. The case labels describe the configured demo policy. The public verifier checks the order, movement batch and quorum-signed zero bit. [Isolated study](docs/proof/stress-settlement.json)
+The 3 orders below ran on public Diana (chain 9800). 1 was submitted in this round. The 2 December 1 controls were reverified from their original transactions. The separate 28-order denied-supplier study ran on isolated chain 98000. The case labels describe the configured demo policy. The public verifier checks the order, movement batch and quorum-signed zero bit. [Isolated study](docs/proof/stress-settlement.json) · [Signed-out desk checkout and attested policy handles](docs/proof/diana-matrix/public-desk.json)
 
 | Case and quote | Order tx | Batch | Committee receipt | Result and verifier output |
 | --- | --- | --- | --- | --- |
+| Denied supplier 1 · Margin Supply, 13 units | [CF91438715](https://explore.qore.network/tx/CF9143871575FBD5148C64A07A399D4A8D72CEC33AF11F7CD8AEA5AD992BE49E) | [#91](https://explore.qore.network/tx/B890F6465C6E487058C58FB8A4D1CBE7A775CB86D3959501BBE507FAB86A6630) | [#24](https://explore.qore.network/tx/4932F1DAEA9FA5D534F84B1E376272A43775605286E86AF91685001482D59B1B) | [Moved zero](docs/proof/diana-matrix/denied-1.txt) |
 | Above ceiling (prior control) · Folio Mill, 48 units | [5D975FD403](https://explore.qore.network/tx/5D975FD403E826D8D05CA542AEE1F77608331A3C47C8E5B9D56594B565260888) | [#61](https://explore.qore.network/tx/3EE989AC0623C0F2781FF8D5535CC66872401F7501F8277FA2F9DD73E0AD4870) | [#20](https://explore.qore.network/tx/D958C7877606683F4A01A933D0637DE3017DFD17E9A5D3E83BB5F5CC016D043F) | [Moved zero](docs/proof/diana-matrix/above-ceiling.txt) |
 | Approved and affordable (prior control) · Ochre Press, 16 units | [819B5F5298](https://explore.qore.network/tx/819B5F5298322063A88CAFA9D88F0B1196278D5D90B1CB791CD09198F116AD8E) | [#79](https://explore.qore.network/tx/2755056EE884AAD99175AA748696431A5835E8E7DADC23C413E987AD3EB3DE8D) | [#22](https://explore.qore.network/tx/0D0EBFA360D58C2C87AB45F9A09191E88AD66A1DE2E530E8642AB330F3B086AB) | [Paid](docs/proof/diana-matrix/approved.txt) |
 

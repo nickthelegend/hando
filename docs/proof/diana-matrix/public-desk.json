@@ -1,0 +1,35 @@
+{
+  "desk": "https://hando-qorechain.vercel.app/",
+  "chromium": "158.0.8127.89",
+  "clickedAt": "2026-12-02T00:00:03.863Z",
+  "admissionHttp": 202,
+  "session": "9d2bd40b-ea91-44b4-bd60-990765fa39b0",
+  "mode": "claude-haiku-4-5-20251001",
+  "market": "restricted",
+  "signedMessages": 13,
+  "chainId": 9800,
+  "selectedPayee": "0xd659ea3ba310863A23c97B36F5A6a930658a687D",
+  "configuration": "0x5c057afa041a9558beb37e78b0d7c59a5afaae52a68c0aeb15f999380803ff89",
+  "configurationBlock": 11079725,
+  "policyInputs": {
+    "ceiling": {
+      "external": "0xf57db9b948355d32e88ffcdaf598df976465f181adaa781de95f35f78ac80501",
+      "handle": "0xe4b473503b8ec5b91338e04c136d6c6824d731ff2fc3b82cadf67a94381e0501",
+      "ciphertextDigest": "0xaedff9dafba73a8582e05d6588641748ce9892b9f197951d91f1ba03bb0435a9"
+    },
+    "membership": {
+      "external": "0x721215e363477f84fdb3a54263e3a67b7cdcabdc40d863e8b847bcb643cb0001",
+      "handle": "0xd12974262e1f763e4c3c558427686df16fa5c5c5ca877c9606d2798e2cf90001",
+      "ciphertextDigest": "0xc76f3e9874a59224136c5d8fe4a52c2f8d9ad8fe02549d2dc8100c7e624f6bb2"
+    }
+  },
+  "order": "0xedfe7b90b7c75068cb63eac48ea09c265c5f822b084633c621b4e7abce4ead23",
+  "batch": 91,
+  "check": "24",
+  "nothingMoved": true,
+  "explorer": {
+    "order": "https://explore.qore.network/tx/CF9143871575FBD5148C64A07A399D4A8D72CEC33AF11F7CD8AEA5AD992BE49E",
+    "batch": "https://explore.qore.network/tx/B890F6465C6E487058C58FB8A4D1CBE7A775CB86D3959501BBE507FAB86A6630",
+    "check": "https://explore.qore.network/tx/4932F1DAEA9FA5D534F84B1E376272A43775605286E86AF91685001482D59B1B"
+  }
+}

@@ -1,5 +1,12 @@
 [
   {
+    "id": "9d2bd40b-ea91-44b4-bd60-990765fa39b0",
+    "sha256": "0x47c9f686e9afe06389f86d0ae745c8886d15840c7ddc79e1e38853006943e12a",
+    "scenario": "Denied supplier 1",
+    "evidence": "denied-1.txt",
+    "prior": false
+  },
+  {
     "id": "51af31c8-d146-4f6a-8c34-a0817b722348",
     "sha256": "0xcfd40abaf2625225ac7ebbadd1dc627c4d6e167e8941aeef02af8b977bdf655b",
     "scenario": "Above ceiling",
