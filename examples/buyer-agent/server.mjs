@@ -145,7 +145,8 @@ async function waitForOperands(payee) {
     "function confidentialTotalSupply() view returns(bytes32)",
     "function confidentialBalanceOf(address) view returns(bytes32)",
   ]);
-  const end = Date.now() + 40 * 60_000;
+  const firstWait = run.timeline.find(event=>event.label==="Waiting for Fhish to index the token ciphertexts");
+  const end = (firstWait ? Date.parse(firstWait.at) : Date.now()) + 40 * 60_000;
   let previous = "";
   do {
     const blockNumber = await pub.getBlockNumber();

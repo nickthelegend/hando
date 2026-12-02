@@ -13,7 +13,7 @@ examples/buyer-agent/run.sh check demo
 
 On December 2 at 11:36 UTC the owner held 0.7300409625 test QOR and the signing agent held 1.4900005875. Reserving the remaining fees for the active purchase leaves **one additional fully funded fresh run**, including worst-case fees for creating and retiring another mandate and relaying a committee callback. The per-run caps are 0.670020 QOR for the owner and 0.745 QOR for the signing agent. The check re-reads both wallets. [Refill receipt](../../docs/proof/native-spending-rule/recorder-funding.json)
 
-At this check the shared settlement contract still expected FHE operation 1792. The original nested EVM call committed operations 1792–1806 without Ethereum-indexed events. The fresh purchase needs two of those ciphertexts. The operator must backfill the shared Fhish evaluator and settle the missing range before a paid recording can finish. The buyer displays this wait before reserving the quote. [Public evidence](../../docs/proof/native-spending-rule/README.md)
+At this check the shared settlement contract still expected FHE operation 1792. The original nested EVM call committed operations 1792–1806 without Ethereum-indexed events. The fresh purchase needs two of those ciphertexts. The operator must backfill the shared Fhish evaluator and settle the missing range before a paid recording can finish. After recovery, start the relay and signing host with session name `demo` to continue this first signed purchase. The host verifies the seven existing calls and six supplier replies before resuming. A restart during the pre-signing wait sends no additional model prompt. The buyer displays this wait before reserving the quote. [Public evidence](../../docs/proof/native-spending-rule/README.md)
 
 ## Prepare and run
 
