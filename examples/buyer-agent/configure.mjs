@@ -22,6 +22,7 @@ import { mldsa87 } from "@qorechain/pqc";
 import {
   DIANA,
   demoMarket,
+  dianaCreationWindow,
   dianaSender,
   dianaWindow,
   dianaNativeBroadcast,
@@ -122,9 +123,8 @@ async function main() {
   assert(["deploy", "seal", "configure"].includes(flow));
   if (!state.creation) {
     // Contract creation needs an owner window with an empty target list.
-    const { openWindow } = await import("../../scripts/window.mjs");
     await once("deploymentWindow", () =>
-      openWindow(config.owner, owner.address, [], 1, 200, 30_000n),
+      dianaCreationWindow({...config.owner,account:owner.address,maxFeeUqor:30_000n}),
     );
     await once("creation", () =>
       dianaSender(

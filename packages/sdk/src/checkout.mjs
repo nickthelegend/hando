@@ -87,6 +87,12 @@ export function dianaWindow({ evmKeyFile, pqSeedFile, blocks = 120, maxFeeUqor }
   };
 }
 
+// Owner-side contract creation cannot name a mandate that does not yet exist.
+export async function dianaCreationWindow({account, evmKeyFile, pqSeedFile, blocks = 200, maxFeeUqor}) {
+  const {openWindow} = await import("../../../scripts/window.mjs");
+  return openWindow({evmKeyFile, pqSeedFile}, account, [], 1, blocks, maxFeeUqor);
+}
+
 // Diana's fee-capped legacy sender (same as the hosted desk).
 export function dianaSender(client, maxFeeWei) {
   return async (call) => {

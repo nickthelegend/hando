@@ -76,6 +76,7 @@ export function mandateCheckout(options: {
 }): Checkout;
 export function dianaWindow(options: { evmKeyFile: string; pqSeedFile: string; blocks?: number; maxFeeUqor?: bigint }):
   (ctx: { mandate: string; account: string }) => Promise<unknown>;
+export function dianaCreationWindow(options: { account: Hex; evmKeyFile: string; pqSeedFile: string; blocks?: number; maxFeeUqor?: bigint }): Promise<unknown>;
 export function dianaSender(client: ViemClients, maxFeeWei?: bigint): (call: unknown) => Promise<Hex>;
 export const mandateAbi: readonly unknown[];
 
