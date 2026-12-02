@@ -7,6 +7,13 @@
     "prior": false
   },
   {
+    "id": "d8bc0857-fb73-482b-baf9-6ba48d9a0aff",
+    "sha256": "0xab006e4ac6036f59a3f51ecd246dbae5839971ce88596eb8e7836bfb50da3199",
+    "scenario": "Denied supplier 2",
+    "evidence": "denied-2.txt",
+    "prior": false
+  },
+  {
     "id": "51af31c8-d146-4f6a-8c34-a0817b722348",
     "sha256": "0xcfd40abaf2625225ac7ebbadd1dc627c4d6e167e8941aeef02af8b977bdf655b",
     "scenario": "Above ceiling",
