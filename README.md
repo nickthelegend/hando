@@ -27,6 +27,8 @@ console.log(reply.catalogNote);
 
 The example previews an unsigned configuration using a public example value, then requests a signed quote. To authorize spending, configure a fresh mandate in the owner process and connect the agent’s checkout. [SDK guide](docs/SDK.md) · [Submission film](docs/film/hando.mp4)
 
+[An agent built with Hando](examples/buyer-agent/) runs a real Haiku chat with signed tool cards and Diana checkout.
+
 [Judge guide](docs/guide/index.mdx) · [Protocol paper](docs/HANDO-PAPER.md) · [Privacy audit](docs/PRIVACY.md) · [Test evidence](TESTING.md) · [Native mandate](docs/guide/native.mdx)
 
 ## Two limits

@@ -1,0 +1,281 @@
+:root {
+  --paper: #f4f3ef;
+  --card: #fff;
+  --ink: #16131e;
+  --muted: #6a6575;
+  --night: #120f19;
+  --lav: #b9adff;
+  --accent: #5a46d4;
+  --line: #dcd9df;
+  --mono: "Space Mono", monospace;
+  font:
+    500 17px/1.45 Urbanist,
+    system-ui,
+    sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+header {
+  background: var(--night);
+  color: #f8f6ff;
+}
+.bar {
+  max-width: 1300px;
+  margin: auto;
+  height: 74px;
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  padding: 0 40px;
+  font-size: 18px;
+}
+.brand {
+  font-weight: 800;
+  letter-spacing: -0.055em;
+  font-size: 33px;
+  color: inherit;
+  text-decoration: none;
+}
+.divide {
+  height: 23px;
+  width: 1px;
+  background: #635d70;
+}
+.network {
+  margin-left: auto;
+  color: var(--lav);
+  font: 12px var(--mono);
+}
+main {
+  max-width: 1300px;
+  margin: 48px auto;
+  padding: 0 40px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 350px);
+  gap: 46px;
+  align-items: start;
+}
+.conversation {
+  min-width: 0;
+}
+.kicker,
+dt,
+label,
+.meta {
+  font: 700 11px/1.5 var(--mono);
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+h1,
+h2,
+p {
+  margin: 0;
+}
+h1 {
+  font-size: clamp(44px, 5vw, 76px);
+  letter-spacing: -0.065em;
+  line-height: 1.04;
+  margin: 8px 0 12px;
+}
+h2 {
+  font-size: 25px;
+  letter-spacing: -0.035em;
+  margin: 5px 0 18px;
+}
+.intro {
+  max-width: 580px;
+  color: var(--muted);
+  font-size: 20px;
+}
+.compose,
+aside,
+.card,
+.message,
+.result {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--card);
+}
+aside {
+  position: sticky;
+  top: 20px;
+  overflow: hidden;
+  padding: 26px;
+}
+dl {
+  margin: 0;
+}
+dt {
+  margin: 15px 0 5px;
+}
+dd {
+  margin: 0;
+  font-size: 16px;
+}
+.tools,
+code,
+strong,
+summary {
+  font-family: var(--mono);
+}
+.tools {
+  font-size: 13px;
+  line-height: 1.7;
+}
+.private {
+  margin: 24px -26px -26px;
+  padding: 22px 26px;
+  background: var(--night);
+  color: #faf8ff;
+}
+.private .kicker,
+.private strong {
+  color: var(--lav);
+}
+.private h2 {
+  margin-bottom: 13px;
+}
+.private strong {
+  display: block;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+  margin: 5px 0;
+}
+.private small {
+  display: block;
+  color: #c0bbcb;
+  margin-top: 15px;
+}
+form {
+  margin: 28px 0 10px;
+}
+.compose {
+  margin-top: 6px;
+  display: flex;
+  gap: 15px;
+  padding: 14px;
+  align-items: flex-end;
+}
+textarea {
+  resize: vertical;
+  min-width: 0;
+  flex: 1;
+  border: 0;
+  outline-color: var(--accent);
+  padding: 8px;
+  font: inherit;
+  background: none;
+  color: inherit;
+}
+button {
+  border: 0;
+  border-radius: 24px;
+  background: var(--night);
+  color: white;
+  padding: 12px 22px;
+  min-height: 44px;
+  font:
+    700 15px Urbanist,
+    sans-serif;
+  cursor: pointer;
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+#status {
+  font-size: 14px;
+  color: var(--muted);
+  margin-top: 12px;
+}
+#thread {
+  display: grid;
+  gap: 12px;
+  margin-top: 26px;
+}
+.message {
+  justify-self: end;
+  background: #ece7ff;
+  border-color: #ded5ff;
+  max-width: 90%;
+  padding: 14px 18px;
+}
+.card {
+  padding: 15px 20px;
+}
+.card code {
+  display: block;
+  font-size: 15px;
+  color: var(--accent);
+  overflow-wrap: anywhere;
+}
+.card p {
+  margin-top: 7px;
+}
+.meta {
+  font-size: 10px;
+}
+.note {
+  border-left: 3px solid var(--accent);
+  background: #f2effc;
+  padding: 8px 12px;
+  margin: 8px 0 0;
+  color: #392c68;
+}
+.sig {
+  font: 11px var(--mono);
+  color: var(--muted);
+  margin-top: 7px;
+}
+.result {
+  padding: 16px 20px;
+  margin-top: 12px;
+}
+.result a {
+  color: var(--accent);
+  display: inline-block;
+  min-height: 44px;
+  align-content: center;
+  margin-right: 16px;
+}
+#receipt:not(:empty) {
+  margin-top: 40px;
+}
+#receipt .result {
+  background: #f8f7f3;
+}
+#receipt h2 {
+  font-size: 22px;
+}
+@media (max-width: 820px) {
+  main {
+    grid-template-columns: 1fr;
+    gap: 22px;
+    margin: 24px auto;
+    padding: 0 18px;
+  }
+  .bar {
+    height: 60px;
+    padding: 0 18px;
+    gap: 12px;
+  }
+  .network {
+    font-size: 9px;
+  }
+  aside {
+    position: static;
+  }
+  .compose {
+    flex-wrap: wrap;
+  }
+  .intro {
+    font-size: 17px;
+  }
+}

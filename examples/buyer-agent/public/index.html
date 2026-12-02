@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Buyer agent · Hando</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Urbanist:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap"
+    />
+    <link rel="stylesheet" href="/style.css" />
+    <script src="/app.js" type="module"></script>
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <a class="brand" href="https://hando-qorechain.vercel.app/">Hando</a
+        ><span class="divide"></span>Buyer agent<span class="network"
+          >QoreChain Diana · 9800</span
+        >
+      </div>
+    </header>
+    <main>
+      <section class="conversation">
+        <p class="kicker">PURCHASING DESK</p>
+        <h1>Buyer agent</h1>
+        <p class="intro">
+          Ask Claude Haiku to buy a ream of ivory stock. Follow its quotes,
+          signatures and payment.
+        </p>
+        <div id="thread" role="log" aria-label="Purchasing conversation"></div>
+        <form id="chat">
+          <label for="message">Your request</label>
+          <div class="compose">
+            <textarea
+              id="message"
+              rows="2"
+              maxlength="1000"
+              placeholder="Ask the mills for a quote and a discount…"
+              required
+            ></textarea
+            ><button id="send" type="submit">
+              Send request <span aria-hidden="true">↗</span>
+            </button>
+          </div>
+        </form>
+        <p id="status" role="status">Connecting to the signing host…</p>
+      </section>
+      <aside>
+        <p class="kicker">AGENT CONTEXT</p>
+        <h2>What Haiku knows</h2>
+        <dl>
+          <dt>Task</dt>
+          <dd id="task">Purchase one ream of ivory stock.</dd>
+          <dt>Tools</dt>
+          <dd class="tools">
+            request_quote<br />request_discount<br />place_order
+          </dd>
+          <dt>Suppliers</dt>
+          <dd>Folio Mill<br />Ochre Press<br />Margin Supply</dd>
+        </dl>
+        <div class="private">
+          <p class="kicker">OWNER’S MANDATE</p>
+          <h2>What stays private</h2>
+          <p>Spending ceiling</p>
+          <strong id="handle">Waiting for configuration</strong
+          ><small
+            >The model receives the three tools and the supplier replies.</small
+          >
+        </div>
+        <div id="receipt"></div>
+      </aside>
+    </main>
+  </body>
+</html>

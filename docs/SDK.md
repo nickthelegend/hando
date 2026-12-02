@@ -41,6 +41,8 @@ Here `client` holds the agent's viem public client, wallet client and account. T
 
 `hando.execute` throws on invalid inputs. `hando.call` returns an error result for agent loops. Without a checkout, an order explicitly reports `not submitted`. A single-use HandoMandate returns `submitted` with an encrypted movement handle. JudgeDesk returns `paid` or `moved zero` after a matching committee callback, or `receipt pending` if the wait expires.
 
+[An agent built with Hando](../examples/buyer-agent/) runs a real Haiku chat with signed tool cards and Diana checkout.
+
 ## Adapters and MCP
 
 Use the [Anthropic](../packages/sdk/examples/anthropic.mjs), [OpenAI](../packages/sdk/examples/openai.mjs), [LangChain](../packages/sdk/examples/langchain.mjs) or [Vercel AI](../packages/sdk/examples/vercel-ai.mjs) adapter. Each dispatches to the same three tools. For a deterministic buyer, `runLocalBuyer(hando)` collects all final prices and orders the cheapest.

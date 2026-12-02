@@ -36,7 +36,7 @@ export async function relayCheck(log, dep, ctx, info) {
   const signatures = await Promise.all(
     [0, 1, 2]
       .map(async (node) => {
-        const base = "http://node" + node + ":" + (8710 + node);
+        const base = ctx.nodeUrls?.[node] ?? ("http://node" + node + ":" + (8710 + node));
         const get = async (route) => {
           const r = await fetch(base + route, {
             signal: AbortSignal.timeout(4500),
