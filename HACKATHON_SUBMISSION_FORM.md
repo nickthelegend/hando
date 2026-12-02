@@ -20,6 +20,8 @@ Hando is an SDK that gives any AI agent a spending limit the agent never knows. 
 
 Install the [v0.1.0 SDK release](https://github.com/nickthelegend/hando/releases/tag/v0.1.0) for Anthropic, OpenAI, LangChain, Vercel AI or MCP. The owner prepares the encrypted mandate with `sealBudget` and the signing host gives the model `handoTools`. [SDK guide](docs/SDK.md) · [Diana SDK order](docs/proof/sdk-diana-order.json)
 
+On a separate fresh Diana mandate, the example Haiku buyer asked Margin for a discount and selected Ochre at 13. All 13 signatures verified on Diana. The signing host is waiting for two Fhish ciphertexts before submitting this purchase. [Buyer app and signed journal](docs/proof/buyer-agent-diana.json)
+
 ## Description (long)
 
 An AI purchasing agent that knows its owner's budget can be talked into spending it. Hando keeps the maximum out of the conversation. The owner seals a ceiling and the list of approved suppliers with Fhish encryption, and the mandate contract on QoreChain's Diana testnet decides on those encrypted values whether the agent's order gets paid.

@@ -27,7 +27,7 @@ console.log(reply.catalogNote);
 
 The example previews an unsigned configuration using a public example value, then requests a signed quote. To authorize spending, configure a fresh mandate in the owner process and connect the agent’s checkout. [SDK guide](docs/SDK.md) · [Submission film](docs/film/hando.mp4)
 
-[An agent built with Hando](examples/buyer-agent/) runs a real Haiku chat with signed tool cards and Diana checkout.
+The example buyer runs Claude Haiku in a loopback chat. On a fresh Diana mandate it asked Margin for a discount and selected Ochre at 13. Checkout is blocked on two missing Fhish ciphertexts. [An agent built with Hando](examples/buyer-agent/) · [Signed run](docs/proof/buyer-agent-diana.json)
 
 [Judge guide](docs/guide/index.mdx) · [Protocol paper](docs/HANDO-PAPER.md) · [Privacy audit](docs/PRIVACY.md) · [Test evidence](TESTING.md) · [Native mandate](docs/guide/native.mdx)
 
@@ -37,7 +37,7 @@ The example previews an unsigned configuration using a public example value, the
 
 **Hidden FHE ceiling.** The owner encrypts the maximum price and supplier permissions. Hando checks both before paying the supplier. The hosted mandate paid approved Ochre 16 units and moved zero to denied Margin at 13. The public quote and callback reveal the amount paid. [Paid receipt](https://explore.qore.network/tx/0D0EBFA360D58C2C87AB45F9A09191E88AD66A1DE2E530E8642AB330F3B086AB) · [Zero-movement receipt](https://explore.qore.network/tx/4932F1DAEA9FA5D534F84B1E376272A43775605286E86AF91685001482D59B1B)
 
-The first native SDK order reserved 16 uqor and produced an encrypted movement. Its committee receipt is pending. [Native order](https://explore.qore.network/tx/CCFA6F81309140A5645312A31095D9ACAFD2E3154333C6A4AE16857D40404DC2) · [Read-only verifier and indexing evidence](docs/proof/native-spending-rule/)
+The first native SDK order supplied 16 uqor of backing and produced an encrypted movement. Its committee receipt is pending. [Native order](https://explore.qore.network/tx/CCFA6F81309140A5645312A31095D9ACAFD2E3154333C6A4AE16857D40404DC2) · [Read-only verifier and indexing evidence](docs/proof/native-spending-rule/)
 
 ## Claims and evidence
 
@@ -189,7 +189,7 @@ With QoreX, **Connect QoreX** also lets the owner sign a portable v1 encrypted l
 | Post-Quantum AI Agents requirement | Implementation and evidence |
 |---|---|
 | Agent’s scoped EVM window | Diana runner opens a hybrid-signed window for the agent after deployment. It checks the native receipt and reads back **1 transaction, 1 QOR maximum, 120 blocks and the deployed single-use mandate as the sole target**. The devchain has no native window lane. [Window adapter](scripts/window.mjs) |
-| Smart-account spending rules | Owner supplies one sealed uint64 ceiling and a separate encrypted membership bit for every public candidate. The mandate selects the price or zero before transferring through FhishToken. The token also gates on available funds. [HandoMandate](src/HandoMandate.sol) |
+| Smart-account spending rules | Diana enforces a 20-uqor per-order cap and an 80-uqor daily cap on the linked key. The owner separately supplies a sealed uint64 ceiling and an encrypted membership bit for every public candidate. The mandate selects the price or zero before transferring through FhishToken. The token also gates on available funds. [HandoMandate](src/HandoMandate.sol) |
 | Authenticated messaging | Every dispatched tool call and seller reply carries an ML-DSA-87 signature. The Diana checkout has 13 messages verified by the native pqcVerify at block 11,055,764. Checkout verifies separate seller and agent signatures bound to chain, mandate, recipient, price, expiry and terms. [Signed Diana session](docs/runs/6b894462-852c-4c9d-8b62-6262aa76eef1.json) |
 
 ## Original single-use mandate

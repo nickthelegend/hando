@@ -1,5 +1,8 @@
 # Operator handoff
 
+The loopback buyer and its fresh mandate are ready on the operator workstation. Its first Haiku purchase is blocked before native reservation because Fhish returns HTTP 404 for the paper token’s supply and Ochre balance. The operator recovery needs sequences 1792–1806 and real committee processing for request 32. [Recorder commands, funds and times](../examples/buyer-agent/FILMING.md) · [Gateway and Diana readback](proof/native-spending-rule/checkout-index.json)
+
+
 ## December 2 public Diana run
 
 **Judging balances.** At block 11,142,770 the hosted judge agent held 5.4617917 QOR and the relay held 3.30313455 QOR after the SDK allocation. [Allocation](proof/native-spending-rule/allocation.json) · [Balances](proof/native-spending-rule/setup.json)

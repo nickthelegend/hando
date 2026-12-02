@@ -12,6 +12,8 @@ The December 2 round-seven run passed 16 Node tests (including the nine SDK test
 
 The production release was built with `node scripts/build-public-desk.mjs`. Headless Chromium opened the production alias at 375 and 1440 px, found the signed injection response and two-limits panel, and checked four explorer links and document width. Repeat with `scripts/heavy.sh node scripts/check-desk-panels.mjs`. [Production desk](https://hando-qorechain.vercel.app/#two-limits)
 
+The local buyer's fresh Haiku run reached `place_order` in six seconds. At 375 and 1440 px Chromium found all seven tool cards, six signed replies, the injected listing followed by Margin’s discount request, and the sealed handle. Both pages fit the viewport. Run `node scripts/verify-receipt.mjs --run docs/proof/buyer-agent-diana.json`. A pending purchase verifies the signed transcript and owner registration, then exits 2. A completed purchase also verifies the actual native reservation, EVM order, FHE batch and committee receipt. [Buyer evidence](docs/proof/buyer-agent-diana.json)
+
 ## Hando release checks
 
 **Judging refill verified on December 2.** Both Diana bank transfers returned code 0. Balance changes across blocks 11,118,819 and 11,118,823 matched the two credits and the deployer’s debits including fees. Verification used read-only queries and consumed no checkout allowance. [Receipts and block balances](docs/proof/judging-funding.json)

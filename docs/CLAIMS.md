@@ -8,7 +8,7 @@ The original recheck ran on December 2, 2026 (IST). The Public Diana matrix belo
 
 **Hidden FHE ceiling.** The owner encrypts the maximum price and supplier permissions. Hando checks both before paying the supplier. The hosted mandate paid approved Ochre 16 units and moved zero to denied Margin at 13. The public quote and callback reveal the amount paid. [Paid receipt](https://explore.qore.network/tx/0D0EBFA360D58C2C87AB45F9A09191E88AD66A1DE2E530E8642AB330F3B086AB) · [Zero-movement receipt](https://explore.qore.network/tx/4932F1DAEA9FA5D534F84B1E376272A43775605286E86AF91685001482D59B1B)
 
-The first native SDK order reserved 16 uqor and produced an encrypted movement. Its committee receipt is pending. [Native order](https://explore.qore.network/tx/CCFA6F81309140A5645312A31095D9ACAFD2E3154333C6A4AE16857D40404DC2) · [Read-only verifier and indexing evidence](proof/native-spending-rule/)
+The first native SDK order supplied 16 uqor of backing and produced an encrypted movement. Its committee receipt is pending. [Native order](https://explore.qore.network/tx/CCFA6F81309140A5645312A31095D9ACAFD2E3154333C6A4AE16857D40404DC2) · [Read-only verifier and indexing evidence](proof/native-spending-rule/)
 
 ## SDK
 
@@ -18,6 +18,7 @@ The first native SDK order reserved 16 uqor and produced an encrypted movement. 
 | Haiku used the SDK’s three tools on a funded isolated Fhish chain. Approved Ochre at 16 paid, while denied Margin at 14 moved zero. Each session had 13 signed events. | [Haiku order results](proof/sdk-devchain-haiku.json) · [Signed SDK sessions](proof/sdk-sessions/) · [Model-free controls](proof/sdk-devchain.json) |
 | Diana’s PQ precompile verified 13 fresh SDK events and 13 archived Haiku events. The public gateway attested the SDK’s TFHE inputs. | [Diana check](proof/sdk-live.json) |
 | The first public Diana SDK `place_order` submitted an ML-DSA-signed 16-unit Ochre quote through `MsgExecuteEVM`. The contract recorded an encrypted movement and request 32. | [SDK order and callback status](proof/sdk-diana-order.json) · [Native response](proof/native-spending-rule/inside.json) |
+| The loopback buyer used real Haiku on a fresh owner-configured Diana mandate. Margin’s injected opening was followed by a discount request. Haiku chose Ochre at 13. Diana verified all 13 message signatures. Checkout awaits the token supply and payee balance ciphertexts from sequences 1793 and 1805. | [Signed live journal](proof/buyer-agent-diana.json) · [Owner configuration](https://explore.qore.network/tx/B290822C7295804B0B8B95B8757E12AB59A956EC4234398334903E981154656A) · [Fhish readback](proof/native-spending-rule/checkout-index.json) |
 
 ## Buying paper and authenticating the order
 
