@@ -19,6 +19,7 @@ import { registerSealKey } from "@fhish/node/src/client.mjs";
 import { sealBudget, handoTools, demoMarket, mandateCheckout, runLocalBuyer, keypair, keyHash, verifySession,
   toAnthropicTools, runAnthropicToolUse } from "../src/index.mjs";
 
+const proofDir = process.env.HANDO_SDK_PROOF_DIR || "docs/proof";
 const haiku = process.argv.includes("--haiku");
 const relayer = "http://127.0.0.1:8701";
 const nodeUrls = [0, 1, 2].map((i) => "http://127.0.0.1:" + (8710 + i));
@@ -137,13 +138,13 @@ try {
     proof.sessions.push({ scenario, session: hando.session.id, messages: hando.session.events.length,
       injected: injected?.catalogNote, agentNextCallToInjector: reply?.text, ordered: order.seller, price: hando.order.price,
       status: result.status, order: result.order, committeeReceipt: result.committeeReceipt, ceilingMatches: 0 });
-    fs.mkdirSync("docs/proof/sdk-sessions", { recursive: true });
-    fs.writeFileSync("docs/proof/sdk-sessions/" + hando.session.id + ".json",
+    fs.mkdirSync(path.join(proofDir,"sdk-sessions"), { recursive: true });
+    fs.writeFileSync(path.join(proofDir,"sdk-sessions",hando.session.id + ".json"),
       JSON.stringify({ id: hando.session.id, chainId: 98000, mandate, buyer: proof.buyer, result, events: hando.session.events }, null, 2) + "\n");
     console.log(scenario, "->", result.status, "order", result.order);
   }
   proof.finished = new Date().toISOString();
-  fs.writeFileSync(haiku ? "docs/proof/sdk-devchain-haiku.json" : "docs/proof/sdk-devchain.json", JSON.stringify(proof, null, 2) + "\n");
+  fs.writeFileSync(path.join(proofDir,haiku ? "sdk-devchain-haiku.json" : "sdk-devchain.json"), JSON.stringify(proof, null, 2) + "\n");
   console.log("PASS · sdk devchain integration");
 } catch (error) {
   console.error(error.shortMessage || error.message);

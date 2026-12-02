@@ -31,5 +31,5 @@ out.sealBudget = { mandate: tx.to, owner: tx.from, scheme: tx.scheme, inputs: 1 
 await assert.rejects(pub.call({ account: tx.from, to: tx.to, data: tx.data }), /owner or configured/);
 out.sealBudget.ownerSimulation = "reverted: owner or configured (the hosted desk is already configured)";
 console.log("sealBudget", tx.scheme, out.sealBudget.inputs, "attested inputs,", out.sealBudget.calldataBytes, "bytes of configure calldata");
-fs.writeFileSync("docs/proof/sdk-live.json", JSON.stringify(out, null, 2) + "\n");
+fs.writeFileSync((process.env.HANDO_SDK_PROOF_DIR || "docs/proof") + "/sdk-live.json", JSON.stringify(out, null, 2) + "\n");
 console.log("PASS · sdk live Diana checks");

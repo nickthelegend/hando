@@ -2,6 +2,7 @@
 pragma solidity ^0.8.28;
 
 import {BlindBuyer} from "../src/BlindBuyer.sol";
+import {NativeJudgeDesk} from "../src/NativeJudgeDesk.sol";
 import {JudgeDesk} from "../src/JudgeDesk.sol";
 import {HandoMandate} from "../src/HandoMandate.sol";
 import {TokenApp, FhishToken} from "fhish/src/usecases/TokenApp.sol";
@@ -106,6 +107,27 @@ contract HandoMandateTest is FhishBase {
         desk.accept(offer, sellerKey, supplier, agentKey, order);
         vm.expectRevert(bytes4(keccak256("OnlyOracle()")));
         desk.onCheck(0, 1);
+    }
+
+    function testNativeBackingFundsOnlyItsSignedOrder() public {
+        NativeJudgeDesk desk = new NativeJudgeDesk(cash, alice, keccak256(agentKey));
+        buyer = desk;
+        configure(true, 12);
+        HandoMandate.Offer memory offer = HandoMandate.Offer(address(this), 9, uint64(block.timestamp + 60), keccak256("native"));
+        bytes32 quote = desk.offerDigest(offer);
+        bytes memory supplier = Pqc.sign(31, quote);
+        bytes memory agent = Pqc.sign(32, desk.orderDigest(quote));
+        vm.expectRevert("native reservation required");
+        vm.prank(alice);
+        desk.accept(offer, sellerKey, supplier, agentKey, agent);
+
+        desk.reserve{value: 9}(offer);
+        assertEq(desk.reservedBacking(quote), 9);
+        vm.prank(alice);
+        desk.accept(offer, sellerKey, supplier, agentKey, agent);
+        assertEq(desk.reservedBacking(quote), 0);
+        assertEq(desk.requestedQuote(0), quote);
+        assertEq(address(desk).balance, 0);
     }
 
     function testExpiredSignedOfferLeavesMandateUsable() public {

@@ -8,6 +8,10 @@ From the repository root, `npm test` runs the Node and Forge suites. `npm --pref
 
 The GitHub v0.1.0 tarball installed in a clean temporary directory. Running the exact ten README lines generated the owner’s unsigned configuration and printed Margin’s real signed listing text. [Install integrity and output](docs/proof/sdk-release-install.json)
 
+The December 2 round-seven run passed 16 Node tests (including the nine SDK tests), ten Forge tests, and the read-only native Diana test. The isolated Fhish suite settled both expected outcomes. Diana verified 13 new SDK messages and 13 archived Haiku messages, and the gateway attested four new encrypted inputs. Set `HANDO_SDK_PROOF_DIR` to retain a new report without replacing an archive.
+
+The production release was built with `node scripts/build-public-desk.mjs`. Headless Chromium opened the production alias at 375 and 1440 px, found the signed injection response and two-limits panel, and checked four explorer links and document width. Repeat with `scripts/heavy.sh node scripts/check-desk-panels.mjs`. [Production desk](https://hando-qorechain.vercel.app/#two-limits)
+
 ## Hando release checks
 
 **Judging refill verified on December 2.** Both Diana bank transfers returned code 0. Balance changes across blocks 11,118,819 and 11,118,823 matched the two credits and the deployer’s debits including fees. Verification used read-only queries and consumed no checkout allowance. [Receipts and block balances](docs/proof/judging-funding.json)
