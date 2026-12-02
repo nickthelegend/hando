@@ -1,0 +1,35 @@
+{
+  "checkedAt": "2026-12-02T11:47:27.651Z",
+  "block": 11144805,
+  "nextSeq": 1792,
+  "batchCount": 173,
+  "request32": {
+    "handle": "0x0cf3771508f6184409b21fade1c5009aa2827f91a68e5a51ea6a8fa4c88e0001",
+    "origin": "0x0F4082C0c512337861Ab48023B47a6d54A63F6c9",
+    "block": "11142836",
+    "fulfilled": false
+  },
+  "unavailable": [
+    {
+      "handle": "0x774cb6afc12a4dc67dc239fdba05b8d44663f8dfb06735604b529148f5280501",
+      "atExecutorSequence": 1793,
+      "http": 404,
+      "body": {
+        "error": "unknown handle"
+      }
+    },
+    {
+      "handle": "0x29c461f110bc5cda4c386b096e63f81c859b7fa894fe474080be6cd5888e0501",
+      "atExecutorSequence": 1805,
+      "http": 404,
+      "body": {
+        "error": "unknown handle"
+      }
+    }
+  ],
+  "configuration": {
+    "evm": "0x4b60361262e5ec2797c7abbd0daf82f3ea4f77bcc6d61b1c6b0b97cc068ac0b3",
+    "native": "B290822C7295804B0B8B95B8757E12AB59A956EC4234398334903E981154656A",
+    "block": "11144246"
+  }
+}

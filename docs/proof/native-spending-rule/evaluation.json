@@ -4,6 +4,82 @@
   "evaluatorSha256": "a44661cd2a0ff101b7a46c36e0f04a030ed698c8ae800a84fb9abc3114786abb",
   "evaluationKeySha3_256": "7765a313ed29741345c0991f8c90f83eedca87672b3d2c561a75fe9149297e4e",
   "threads": 1,
+  "cpu": "AMD EPYC 9355P (Diana production CPU)",
+  "referenceBlock": 11145164,
+  "controls": [
+    {
+      "seq": 1784,
+      "batchId": 171,
+      "op": "trivial",
+      "digest": "0x9ab22969bd667a9dcf1dfee7f06ef9c77f5f6759ae5e40c6197646c262ba2599",
+      "result": "0x2fe6580a5b1cb983ae994772d591ac0c9c20119fbb4a6abfe9fff5422fb50501",
+      "inclusionProof": [
+        "0x274180eab7c78b34f81c7720886fa1a785c19822439e516b78e999faff2561dd",
+        "0xa9fd4eaaffca9a1a5bc0bf5ebc3b4687ce8d9c4f41b668c4b6203da13532a274",
+        "0x1ac0187f66abbeee327df36db3859a977aee69e846b6601192ff7d72a2cb99bf"
+      ]
+    },
+    {
+      "seq": 1787,
+      "batchId": 171,
+      "op": "add",
+      "digest": "0xca067f337ee7b5fabb86033869df3b26d30af1cac1b12f34c11a00c471ff5592",
+      "result": "0x886a58e39757d52df8a3ebbcaadd33040ad1d40a299b18424c3071e165210501",
+      "inclusionProof": [
+        "0x50f8a88192e4c02f9f8504380bde691584d99d34752526247b6bb654f8e3f593",
+        "0xcd25a6c9f85c27fb9db1f8fc295742e340f5445f093fd1d5c0c8354b97116722"
+      ]
+    },
+    {
+      "seq": 1783,
+      "batchId": 171,
+      "op": "le",
+      "digest": "0x5cb79561df9322c61e8d5d37c797401ccb864c49d36dc3140c85b5bbae108afb",
+      "result": "0x20ca16b6a7081712037391b6e761f8331e4c9e6531da478fbf3fa17bb4f60001",
+      "inclusionProof": [
+        "0x3913e9db3fa4ba5c8e97ddd9bff145ee8d885aacdce7b82c3488d37c10b3f80e",
+        "0x7ad146182a402c80e5c8614707a8d637f629e7c17e52df45ba5faccfd529b5c6",
+        "0x1ac0187f66abbeee327df36db3859a977aee69e846b6601192ff7d72a2cb99bf"
+      ]
+    },
+    {
+      "seq": 1785,
+      "batchId": 171,
+      "op": "select",
+      "digest": "0xf1f00c33e115e4b2cd196fa6b276cfad9510214d41aea8ef5e7e5f021337a28d",
+      "result": "0x9c28da7a6f17a480bf93ffb292dcb89f65375a41a5d8d2bc4f0976cba5080501",
+      "inclusionProof": [
+        "0xef5488cd547ea428980076001bbdc68e0c6c3e94beee188aa2f59ef2562daa7e",
+        "0xa9fd4eaaffca9a1a5bc0bf5ebc3b4687ce8d9c4f41b668c4b6203da13532a274",
+        "0x1ac0187f66abbeee327df36db3859a977aee69e846b6601192ff7d72a2cb99bf"
+      ]
+    },
+    {
+      "seq": 1786,
+      "batchId": 171,
+      "op": "sub",
+      "digest": "0xb6c876cf3259ce2aa177d599c8fcde0eff3d4886073df59a3202538cf20e63e6",
+      "result": "0x99e5d429dc78b486543317ed1ac6f93da472ddba617ac7d32ff4f1301fb00501",
+      "inclusionProof": [
+        "0x0f15ccc618db9c9b783090425b590e45e54eaa179fe8148c77514a05dba9a31c",
+        "0xcd25a6c9f85c27fb9db1f8fc295742e340f5445f093fd1d5c0c8354b97116722"
+      ]
+    },
+    {
+      "seq": 1695,
+      "batchId": 162,
+      "op": "eq",
+      "digest": "0xf7b0126c75d362c99cc86845a848909c69772234ee839736d6c75667e2576ce3",
+      "result": "0x502f8195625f8ae49b8283767bb9784ea64e945c0fff011bf980889cb5750001",
+      "inclusionProof": [
+        "0x2aba8c9b38ffe3ede89103850f48ef72db4f42751c92b7c9c6602e695db60107",
+        "0x54f66ccec75a11384c21cd1e33633311c113f9324801a9c3e7788843d4785a0c",
+        "0xb563222f3d9cb84704ab74b50cca4de19b7c0a904b1f755f615819f54f64b687",
+        "0xe0644850bba466387b6598495661c569fef1f89b534c464b34e58d8e03bd2b0e",
+        "0x20eebb33b05c11af454fa026f466a91f548ad6ae4295acea85a191a68ad75397"
+      ]
+    }
+  ],
   "inputs": {
     "0x8cd5a0da5f9590fd04d940d884c8fc36aace9ab2b2aad820945f20d880a10501": "0x8be8fe781bcbc3fb52ed09a8abb59e41bfcf37cda1110772f93a2e727f833248",
     "0xdec5e11f0d12573f368181da520f0ef604659f0f389aa699a2dbd199ef090501": "0x10c8b30530acb536b0fbd9a18319b19372190b7b6129cb216156618e0b5630f8",
@@ -19,7 +95,7 @@
     {
       "seq": 1793,
       "result": "0x774cb6afc12a4dc67dc239fdba05b8d44663f8dfb06735604b529148f5280501",
-      "digest": "0xad45c93563b0c05e80b5aa0ba8eda7b7041f41eeb06b07b11db86c3426f136e6"
+      "digest": "0xedb3754412008a35121b8c49770b4df26531bfe7fbaf2332fe25919530a32e50"
     },
     {
       "seq": 1794,
@@ -44,22 +120,22 @@
     {
       "seq": 1798,
       "result": "0x7a090fe6cc8557477a51596a1bb293ccf3dce21b57cdbfb3df7a6726092b0001",
-      "digest": "0xfa45938130844d8693dc73c3f4dafb8cbfc430cab828fd2e135b31d01f1fafcd"
+      "digest": "0x92355b5d1db8170af5c584784de82755302efbe673ee5492ea87cf869e44c353"
     },
     {
       "seq": 1799,
       "result": "0xcca3e6af8f8eba45e7e3b8faac531ac2adce8b0caffd538af0455430baaa0501",
-      "digest": "0xb6118a6e821464b09bac38614f4e489c51175f03dca1cd9a71849ff0fac8b7b5"
+      "digest": "0xe45e6222672a5880d5050eb43d1cc6309344f123ed1b55ac5bc609e06cb21baa"
     },
     {
       "seq": 1800,
       "result": "0xa80422497e6412e64757c9fb61c317bc714eb442941280466b292ef2f6830501",
-      "digest": "0x655cc437975e5b44eed81da25c6fad760620f1cab06d5f37feedd1cb11943f93"
+      "digest": "0xffef00b26c51b28944bfcedd474bf62ee8fb659544f12ffe4da95cca9da06243"
     },
     {
       "seq": 1801,
       "result": "0x9753d1dce3264b4b9662f83222a74173ac9b8e8b2944e1d86b11f8d456e50001",
-      "digest": "0xf58a49988a41d8935bd4ce2a10e849f6fb2bb054de4d852399a9f3ec3f6656df"
+      "digest": "0x81e9feeb16651dc560f7bd23125ff8fe84024d00f72447181582e1fde6022091"
     },
     {
       "seq": 1802,
@@ -69,22 +145,28 @@
     {
       "seq": 1803,
       "result": "0x4f5ce930c45042ba6601caf9aaa25e869b88b5e400adb4e3a314a44c7deb0501",
-      "digest": "0x5eb06a5b20e1fe55da77b4f82b587462a4b4e50a9a15ef5374a486d28176de56"
+      "digest": "0x12a4d1068c2d42a445d982d9d5d7ad4454f10699bdb6836bf2f18bf50982d91a"
     },
     {
       "seq": 1804,
       "result": "0xed11be56937e4746c1911614f6cc3689c9c2b644c7d570f07ad562f1bdf20501",
-      "digest": "0xe92643f0ca61ed2ae7327f5cd1aec93be3f992191db6cbe623b5ae6e4ca7bcbf"
+      "digest": "0x81d5e5c7be43907cb74ae8009afec4c79157362ac6c9cfc001afca70bb298ad2"
     },
     {
       "seq": 1805,
       "result": "0x29c461f110bc5cda4c386b096e63f81c859b7fa894fe474080be6cd5888e0501",
-      "digest": "0x9759529587aa5c26ac884f57b7eadad365b7b0372a99f71fdcce77d6ed5e7c49"
+      "digest": "0x3ccb598c14f7b1805d1e0ed85ddaa334f339ad995b17e9f81ea5f2a8265b28b1"
     },
     {
       "seq": 1806,
       "result": "0x0cf3771508f6184409b21fade1c5009aa2827f91a68e5a51ea6a8fa4c88e0001",
-      "digest": "0xe2420c95784d91ecd6063963a8078e67e1db4e8ea7a63ef13ecf3206a01c9786"
+      "digest": "0x8273d752b6317a0dd4b28f71939592a6690104aeb4f48e2b1f8729bd55cf9455"
     }
-  ]
+  ],
+  "localEmulation": {
+    "cpu": "x86-64 emulation on Apple silicon",
+    "matchedControl": 1784,
+    "differentControl": 1787,
+    "matchingOutputs": 6
+  }
 }

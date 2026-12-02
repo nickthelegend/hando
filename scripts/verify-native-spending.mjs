@@ -46,13 +46,17 @@ export async function verifyNativeSpending() {
   const receipt=load("inside-order").result;
   const abi=parseAbi(["function nativeOrder(bytes32) view returns(bytes32,uint256)","function oracle() view returns(address)",
     "function requests(uint256) view returns(bytes32,address,bytes4,uint64,bool)",
-    "event OrderChecked(uint256 indexed id,bytes32 indexed quote,bool nothingMoved)"]);
+    "event OrderChecked(uint256 indexed id,bytes32 indexed quote,bool nothingMoved)",
+    "function receipts(uint256) view returns(bytes32,uint64,bytes32,uint64,uint64,uint256,uint64,bytes32)"]);
   const read=(address,functionName,args)=>pub.readContract({address,abi,functionName,args});
   const [movement,id]=await read(setup.mandate,"nativeOrder",[receipt.quote]);
   assert.equal(movement,receipt.encryptedMovement);
-  const req=await read(await read(setup.mandate,"oracle"),"requests",[id]);
+  const oracle=await read(setup.mandate,"oracle");
+  const req=await read(oracle,"requests",[id]);
   assert.equal(req[0],receipt.zeroCheck);
-  const events=await pub.getLogs({address:setup.mandate,event:abi[3],args:{id,quote:receipt.quote},fromBlock:BigInt(inside.tx_response.height)});
+  const settledAt=(await read(oracle,"receipts",[id]))[6];
+  const events=settledAt===0n?[]:await pub.getLogs({address:setup.mandate,event:abi.find(entry=>entry.name==="OrderChecked"),
+    args:{id,quote:receipt.quote},fromBlock:settledAt,toBlock:settledAt});
   assert.equal(Boolean(events.length),req[4]);
   return {registered:link.tx_response.txhash,inside:inside.tx_response.txhash,
     payment:events.length?(events[0].args.nothingMoved?"moved zero":"paid"):"committee receipt pending",
