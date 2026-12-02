@@ -2,6 +2,14 @@
 
 The original recheck ran on December 2, 2026 (IST). The Public Diana matrix below records the subsequent live runs. The application revision for the original recheck was `01682c2` and its Fhish submodule was `6f01d0d8`. Repeated statements across the README, submission, brief, AI disclosure, testing notes and guides share the entries below. The PQC inventory, privacy counts and film timeline retain their more detailed per-call, per-surface and per-scene tables. [Recheck results](proof/claims-recheck.json) · [PQC calls](AUDIT.md) · [Privacy surfaces](PRIVACY.md#what-diana-revealed) · [Film timeline](film/edit/SPEC.md)
 
+## Two limits
+
+**Public native cap.** The owner linked the agent’s key to a Diana PQC account with a 20-uqor per-purchase cap and an 80-uqor daily cap. Diana refused a 47-uqor purchase, then refused a fresh authorization after the owner revoked the key. The cap bounds what the key can move even if it signs a bad order. [Over-cap execution](https://explore.qore.network/tx/7AD620BF01F30DB3A1D7C644A34005F52FD9A2530CD1A36BE90910095D751F7B) · [Attempt after revocation](https://explore.qore.network/tx/017C424301D11401DD129722AFF972DF11DE2ECEB4DB8445E81EB58B1050FE22)
+
+**Hidden FHE ceiling.** The owner encrypts the maximum price and supplier permissions. Hando checks both before paying the supplier. The hosted mandate paid approved Ochre 16 units and moved zero to denied Margin at 13. The public quote and callback reveal the amount paid. [Paid receipt](https://explore.qore.network/tx/0D0EBFA360D58C2C87AB45F9A09191E88AD66A1DE2E530E8642AB330F3B086AB) · [Zero-movement receipt](https://explore.qore.network/tx/4932F1DAEA9FA5D534F84B1E376272A43775605286E86AF91685001482D59B1B)
+
+The first native SDK order reserved 16 uqor and produced an encrypted movement. Its committee receipt is pending. [Native order](https://explore.qore.network/tx/CCFA6F81309140A5645312A31095D9ACAFD2E3154333C6A4AE16857D40404DC2) · [Read-only verifier and indexing evidence](proof/native-spending-rule/)
+
 ## Buying paper and authenticating the order
 
 | Claim | Evidence and verification |

@@ -253,3 +253,6 @@ footer b { color: var(--ink); font-weight: 800; }
   .sdk-hero .checkout-actions .start, .sdk-hero .checkout-actions .btn { width: 100%; }
 }
 .sdk + .how { margin: 14px 0 0; }
+
+#two-limits p + p { margin-top: 10px; }
+#two-limits .sdk-links a { display: inline-flex; align-items: center; min-height: 44px; }

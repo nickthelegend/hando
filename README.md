@@ -8,6 +8,14 @@ Three supplier bots quote for a ream of ivory paper. Claude Haiku selects the lo
 
 [Judge guide](docs/guide/index.mdx) · [Protocol paper](docs/HANDO-PAPER.md) · [Privacy audit](docs/PRIVACY.md) · [Test evidence](TESTING.md) · [Native mandate](docs/guide/native.mdx)
 
+## Two limits
+
+**Public native cap.** The owner linked the agent’s key to a Diana PQC account with a 20-uqor per-purchase cap and an 80-uqor daily cap. Diana refused a 47-uqor purchase, then refused a fresh authorization after the owner revoked the key. The cap bounds what the key can move even if it signs a bad order. [Over-cap execution](https://explore.qore.network/tx/7AD620BF01F30DB3A1D7C644A34005F52FD9A2530CD1A36BE90910095D751F7B) · [Attempt after revocation](https://explore.qore.network/tx/017C424301D11401DD129722AFF972DF11DE2ECEB4DB8445E81EB58B1050FE22)
+
+**Hidden FHE ceiling.** The owner encrypts the maximum price and supplier permissions. Hando checks both before paying the supplier. The hosted mandate paid approved Ochre 16 units and moved zero to denied Margin at 13. The public quote and callback reveal the amount paid. [Paid receipt](https://explore.qore.network/tx/0D0EBFA360D58C2C87AB45F9A09191E88AD66A1DE2E530E8642AB330F3B086AB) · [Zero-movement receipt](https://explore.qore.network/tx/4932F1DAEA9FA5D534F84B1E376272A43775605286E86AF91685001482D59B1B)
+
+The first native SDK order reserved 16 uqor and produced an encrypted movement. Its committee receipt is pending. [Native order](https://explore.qore.network/tx/CCFA6F81309140A5645312A31095D9ACAFD2E3154333C6A4AE16857D40404DC2) · [Read-only verifier and indexing evidence](docs/proof/native-spending-rule/)
+
 ## Claims and evidence
 
 Rechecked on December 2, 2026 (IST), against Diana EVM chain 9800 and source revision `01682c2`. The archived Diana runs used testnet funds. [Full claims index](docs/CLAIMS.md) · [Dated verification results](docs/proof/claims-recheck.json)
@@ -40,7 +48,7 @@ Three fresh Margin Supply orders on public Diana (chain 9800) each quoted 13 uni
 
 ## Try the judge checkout
 
-Live checkouts reopen December 3 at 00:00 UTC. At the December 2 average charge, the funded wallets cover **two runs per UTC day through December 15** at that pace, or **three per day through December 10** with 30% headroom. [Funding receipts and balances](docs/proof/judging-funding.json)
+Live checkouts reopen December 3 at 00:00 UTC. After allocating test QOR to the dedicated native proof, the hosted agent held 5.4617917 QOR and the relay held 3.30313455 QOR at block 11,142,770. [Funding receipts and balances](docs/proof/judging-funding.json)
 
 The signed-out desk opens with both December 1 receipts and Folio Mill’s signed negotiation. Each receipt links to its Diana order, settlement and committee check. Choose **Replay a recorded run** to jump to the Ochre Press transcript. The browser checks each of the 13 ML-DSA-87 signatures and shows the order, batch 79 and the committee receipt for the 16-unit payment. The replay reads the signed archive directly and needs no wallet. [Open the replay](https://hando-qorechain.vercel.app/?replay=1#transcript)
 

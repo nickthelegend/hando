@@ -2,7 +2,7 @@
 
 ## December 2 public Diana run
 
-**Judging refill confirmed.** The agent holds 6.8352977 QOR, the relay holds 3.30313455 QOR and Fhish retains 8.6055936375 QOR after fees. Starting December 3, the observed costs support two checkouts per UTC day through December 15 at that pace, or three per day through December 10 with 30% headroom. [Transfers and sizing](proof/judging-funding.json)
+**Judging balances.** At block 11,142,770 the hosted judge agent held 5.4617917 QOR and the relay held 3.30313455 QOR after the SDK allocation. [Allocation](proof/native-spending-rule/allocation.json) · [Balances](proof/native-spending-rule/setup.json)
 
 The public desk submitted three denied Margin Supply orders. Batches 91–93 and committee checks 24–26 confirmed zero movement. The verified matrix also includes the December 1 premium and standard controls. **Fresh premium and standard orders are blocked until the December 3 00:00 UTC allowance reset.** The December 2 ledger reconciled 0.917628025 QOR and has 0.482371975 QOR left. Admission requires 0.5951 QOR, a shortfall of 0.112728025 QOR in daily capacity. Both controls returned HTTP 429. [Public Diana matrix](../README.md#public-diana-matrix) · [Admissions](proof/diana-matrix/admissions.json)
 
