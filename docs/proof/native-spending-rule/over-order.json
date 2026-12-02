@@ -1,0 +1,37 @@
+{
+  "chainId": 9800,
+  "mandate": "0x0f4082c0c512337861ab48023b47a6d54a63f6c9",
+  "session": "90b1d353-64a7-4170-a860-974ba4729881",
+  "hash": "7AD620BF01F30DB3A1D7C644A34005F52FD9A2530CD1A36BE90910095D751F7B",
+  "buyer": "Local price comparison",
+  "price": 47,
+  "seller": "Folio Mill",
+  "reason": "authenticator execution failed although the transaction succeeded (tx 7AD620BF01F30DB3A1D7C644A34005F52FD9A2530CD1A36BE90910095D751F7B): message 0 (evm): per-tx limit 20uqor exceeded (attempted 47): spending limit exceeded. The nonce was consumed; sign a new request with the next nonce",
+  "verified": {
+    "messages": 13,
+    "actors": 4
+  },
+  "balances": {
+    "height": "11142940",
+    "owner": {
+      "address": "0x9664E57cCe1e1990ec7aD611D388AE4906112014",
+      "qor": "0.275021425"
+    },
+    "agent": {
+      "address": "0x6e13487Ca35C657eb89a5Be5bf9E1117cece0422",
+      "qor": "0.4235995875"
+    },
+    "judge_agent": {
+      "address": "0x4ED21f7949BcE901Da11D6AdF49afB5cd86a229c",
+      "qor": "5.4617917"
+    },
+    "judge_relay": {
+      "address": "0x4A6aC770e74763b7a7BAB6A2b7FB1f819976555F",
+      "qor": "3.30313455"
+    },
+    "judge_deployer": {
+      "address": "0x3Bbd1B4B1E0A867893B01720718Ac02cd65C1eFE",
+      "qor": "59.24766825"
+    }
+  }
+}

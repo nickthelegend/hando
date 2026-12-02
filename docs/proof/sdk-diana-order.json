@@ -1,0 +1,59 @@
+{
+  "chainId": 9800,
+  "mandate": "0x0f4082c0c512337861ab48023b47a6d54a63f6c9",
+  "session": "6e8b6e68-d020-48dc-9be7-fae66456d27f",
+  "hash": "CCFA6F81309140A5645312A31095D9ACAFD2E3154333C6A4AE16857D40404DC2",
+  "buyer": "Local price comparison",
+  "price": 16,
+  "seller": "Ochre Press",
+  "result": {
+    "seller": "Ochre Press",
+    "price": 16,
+    "status": "receipt pending",
+    "order": "CCFA6F81309140A5645312A31095D9ACAFD2E3154333C6A4AE16857D40404DC2",
+    "orderLane": "MsgExecuteEVM",
+    "block": 11142836,
+    "quote": "0xd39d7dcf227aeb2954feaf27bfbb9ed79d2fdd127b2bf3b4842840165e88cd81",
+    "encryptedMovement": "0x4f5ce930c45042ba6601caf9aaa25e869b88b5e400adb4e3a314a44c7deb0501",
+    "backingWei": "16000000000000",
+    "zeroCheck": "0x0cf3771508f6184409b21fade1c5009aa2827f91a68e5a51ea6a8fa4c88e0001",
+    "note": "The order is on chain; the committee receipt had not arrived when the timeout expired."
+  },
+  "verified": {
+    "messages": 13,
+    "actors": 4
+  },
+  "balances": {
+    "height": "11142832",
+    "owner": {
+      "address": "0x9664E57cCe1e1990ec7aD611D388AE4906112014",
+      "qor": "0.275037425"
+    },
+    "agent": {
+      "address": "0x6e13487Ca35C657eb89a5Be5bf9E1117cece0422",
+      "qor": "0.8351965875"
+    },
+    "judge_agent": {
+      "address": "0x4ED21f7949BcE901Da11D6AdF49afB5cd86a229c",
+      "qor": "5.4617917"
+    },
+    "judge_relay": {
+      "address": "0x4A6aC770e74763b7a7BAB6A2b7FB1f819976555F",
+      "qor": "3.30313455"
+    },
+    "judge_deployer": {
+      "address": "0x3Bbd1B4B1E0A867893B01720718Ac02cd65C1eFE",
+      "qor": "59.24766825"
+    }
+  },
+  "sessionFile": "docs/proof/sdk-sessions/6e8b6e68-d020-48dc-9be7-fae66456d27f.json",
+  "network": "public QoreChain Diana",
+  "configuration": "0x92a7618fb5ca678c20c9fdcda9b41cde977561e839309e6b0901fcf812350838",
+  "receiptCheck": {
+    "atBlock": 11143072,
+    "requestId": 32,
+    "fulfilled": false,
+    "callbacks": 0,
+    "movementIndexHttp": 404
+  }
+}

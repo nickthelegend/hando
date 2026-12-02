@@ -1,0 +1,16 @@
+{
+  "authenticators": [
+    {
+      "scheme": "secp256k1",
+      "pubkey_hex": "6e13487ca35c657eb89a5be5bf9e1117cece0422",
+      "permissions": [
+        "evm"
+      ],
+      "expiry_unix": "1796219894",
+      "label": "Hando purchasing agent",
+      "created_at_unix": "1796209125",
+      "revoked": true,
+      "has_spend_rule": false
+    }
+  ]
+}

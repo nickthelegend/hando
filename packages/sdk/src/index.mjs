@@ -6,3 +6,4 @@ export { mandateCheckout, dianaWindow, dianaSender, mandateAbi } from "./checkou
 export { createSession, verifySession, verifySessionOnChain, keypair, keyHash } from "./session.mjs";
 export { toAnthropicTools, runAnthropicToolUse, toOpenAITools, runOpenAIToolCalls, toVercelAITools, toLangChainTools } from "./adapters.mjs";
 export { mcpHandler, serveStdio } from "./mcp.mjs";
+export { dianaNativeBroadcast, nativeCapMessages, signNativePurchase, nativeExecutionOutcome } from "./native.mjs";

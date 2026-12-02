@@ -24,7 +24,7 @@ export function demoMarket(options?: {
 
 export type OrderStatus = "paid" | "moved zero" | "submitted" | "receipt pending" | "not submitted";
 export interface OrderResult {
-  status: OrderStatus; order?: Hex; block?: number; quote?: Hex; encryptedMovement?: Hex;
+  status: OrderStatus; order?: string; block?: number; quote?: Hex; encryptedMovement?: Hex;
   committeeReceipt?: Hex; committeeBlock?: number; note?: string; [extra: string]: unknown;
 }
 export type Checkout = (order: { seller: string; payee?: string; price: number; session: Session; agentKeys: MlDsaKeys;
@@ -53,9 +53,24 @@ export function handoTools(options: {
 export function runLocalBuyer(hando: HandoTools, dispatch?: (name: string, input: { seller: string }) => Promise<unknown>):
   Promise<Array<{ name: string; input: { seller: string }; output: unknown }>>;
 
+export interface NativeMessage { typeUrl: string; value: any }
+export interface NativeCap {
+  replaceInactiveRule?: boolean; dailyUqor: bigint | string; perOrderUqor: bigint | string; expiryUnix: number;
+  proof: { scheme: "secp256k1"; pubkey: Uint8Array; possessionProof: Uint8Array };
+}
+export interface NativeLane {
+  relayer: string; gasLimit?: number;
+  authenticator: { address: Hex; signMessage(input: {message: {raw: Uint8Array}}): Promise<Hex> };
+  /** Relay one hybrid-signed message and return the committed Cosmos hash (64 hex digits). */
+  submit(message: NativeMessage): Promise<string>;
+}
+export function dianaNativeBroadcast(options: { evmKeyFile: string; pqSeedFile: string; maxFeeUqor?: bigint }): (messages: NativeMessage[]) => Promise<string>;
+export function nativeCapMessages(options: NativeCap & {owner: Hex; mandate: Hex}): Promise<NativeMessage[]>;
+export function signNativePurchase(options: Omit<NativeLane, "submit"> & { owner: Hex; mandate: Hex; data: Hex; value: bigint }): Promise<NativeMessage>;
+export function nativeExecutionOutcome(raw: any): {success: boolean; gasUsed: bigint; reason: string};
 export interface ViemClients { pub: any; wallet: any; account: { address: string } }
 export function mandateCheckout(options: {
-  client: ViemClients; mandate: string; window?: (ctx: { mandate: string; account: string }) => Promise<unknown>;
+  client: ViemClients; mandate: string; native?: NativeLane; window?: (ctx: { mandate: string; account: string }) => Promise<unknown>;
   send?: (call: unknown) => Promise<Hex>; tick?: () => Promise<unknown>; relay?: (ctx: { id: bigint; handle: Hex; quote: Hex }) => Promise<unknown>;
   timeoutMs?: number; pollMs?: number;
 }): Checkout;
@@ -69,8 +84,8 @@ export const inputScheme: "fhish-tfhe-zkv2-1";
 export function sealBudget(options: {
   mandate: string; ceiling: bigint | number | string; suppliers: Array<{ payee: string; keyHash: Hex; name?: string }>;
   allowedSuppliers: string[]; tfhe?: unknown; simulate?: boolean; rpcUrl?: string; gateway?: string;
-  keyUrl?: string; crsUrl?: string; pub?: any;
-}): Promise<{ chainId: number; from: Hex; to: Hex; value: "0x0"; data: Hex; scheme: string; simulated: boolean }>;
+  keyUrl?: string; crsUrl?: string; pub?: any; nativeCap?: NativeCap;
+}): Promise<{ chainId: number; from: Hex; to: Hex; value: "0x0"; data: Hex; scheme: string; simulated: boolean; nativeMessages?: NativeMessage[] }>;
 
 export function createSession(options?: { id?: string; onEvent?: (e: SessionEvent) => void }): Session & { record(...args: unknown[]): SessionEvent };
 export function verifySession(session: Session): Promise<{ messages: number; actors: number }>;

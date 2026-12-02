@@ -13,7 +13,7 @@ await build({
   entryPoints: { index: "src/index.mjs", "hando-mcp": "bin/hando-mcp.mjs" },
   bundle: true, platform: "node", format: "esm", target: "node20", splitting: true,
   outdir: "dist", outExtension: { ".js": ".mjs" }, chunkNames: "chunk-[hash]",
-  external: ["viem", "viem/*", "@qorechain/*", "node-tfhe", "tfhe"],
+  external: ["viem", "viem/*", "cosmjs-types/*", "@qorechain/*", "node-tfhe", "tfhe"],
   legalComments: "none", logLevel: "warning",
 });
 console.log("built", root + "dist");

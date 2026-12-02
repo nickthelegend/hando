@@ -3,6 +3,8 @@
   "private": true,
   "type": "module",
   "dependencies": {
+    "cosmjs-types": "link:scripts/kits/node_modules/cosmjs-types",
+    "@qorechain/sdk": "link:scripts/kits/node_modules/@qorechain/sdk",
     "@qorechain/evm": "link:scripts/kits/node_modules/@qorechain/evm",
     "@fhish/node": "link:vendor/fhish/packages/node",
     "viem": "link:vendor/fhish/packages/node/node_modules/viem",
@@ -24,6 +26,7 @@
     "hando": "node bin/hando.mjs",
     "sdk:build": "node packages/sdk/scripts/build.mjs",
     "sdk:chain": "scripts/heavy.sh scripts/chain-lock.sh node packages/sdk/test/chain.integration.mjs",
+    "sdk:native": "node --test packages/sdk/test/native.integration.mjs",
     "sdk:live": "scripts/heavy.sh node packages/sdk/scripts/live-check.mjs",
     "hando-mcp": "node packages/sdk/bin/hando-mcp.mjs"
   },

@@ -29,7 +29,7 @@ const pick = (receipt, address, eventName) => parseEventLogs({
  * @param {(ctx:object) => Promise<void>} [o.relay] delivers the committee callback if no relayer does
  * @param {number} [o.timeoutMs]
  */
-export function mandateCheckout({ client, mandate, window, send, tick, relay, timeoutMs = 20 * 60_000, pollMs = 3000 }) {
+export function mandateCheckout({ client, mandate, window, send, native, tick, relay, timeoutMs = 20 * 60_000, pollMs = 3000 }) {
   if (!client?.pub || !client?.account) throw Error("Setup required · mandateCheckout needs the agent's viem clients.");
   const desk = { address: mandate, abi: mandateAbi };
   const read = (functionName, args) => client.pub.readContract({ ...desk, functionName, args });
@@ -39,7 +39,6 @@ export function mandateCheckout({ client, mandate, window, send, tick, relay, ti
     if (agent.toLowerCase() !== client.account.address.toLowerCase()) throw Error("This mandate names a different agent account.");
     if (agentKeyHash !== keyHash(agentKeys)) throw Error("This mandate names a different agent ML-DSA-87 key.");
     if (/^0x0+$/.test(supplierKey)) throw Error("This supplier is not on the mandate's public roster.");
-    const scope = window ? await window({ mandate, account: client.account.address }) : null;
     const offer = {
       payee, price: BigInt(price),
       expires: (await client.pub.getBlock()).timestamp + 600n,
@@ -50,12 +49,16 @@ export function mandateCheckout({ client, mandate, window, send, tick, relay, ti
     const buyer = signed(agentKeys, await read("orderDigest", [quote]));
     const call = { ...desk, functionName: "accept",
       args: [offer, supplier.publicKey, supplier.signature, buyer.publicKey, buyer.signature] };
+    const reservation = native ? await (await import("./native.mjs")).reserveNativePurchase({
+      pub: client.pub, mandate, offer, quote, native,
+    }) : null;
+    const scope = window ? await window({ mandate, account: client.account.address }) : null;
     const hash = send ? await send(call) : await client.wallet.writeContract({ ...call, account: client.account });
     const receipt = await client.pub.waitForTransactionReceipt({ hash, timeout: 180_000 });
     if (receipt.status !== "success") throw Error("The order transaction reverted: " + hash);
     const processed = pick(receipt, mandate, "Processed");
     if (processed?.quote !== quote) throw Error("The order receipt has no Processed event for this quote.");
-    const result = { order: hash, block: Number(receipt.blockNumber), quote, encryptedMovement: processed.encryptedMovement,
+    const result = { ...reservation, order: hash, block: Number(receipt.blockNumber), quote, encryptedMovement: processed.encryptedMovement,
       ...(scope && { window: scope.hash ?? scope }) };
     const check = pick(receipt, mandate, "CheckRequested");
     // A plain HandoMandate keeps the movement private to the owner; only it can decrypt the result.

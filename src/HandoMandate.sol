@@ -80,6 +80,7 @@ contract HandoMandate is TokenApp {
             keccak256(buyerKey) == agentKeyHash && PQC.verifyDigest(buyerKey, buyerSig, orderDigest(quote)),
             "agent signature"
         );
+        _fundOrder(quote, o.price);
         euint64 amount = FHE.asEuint64(o.price);
         euint64 zero = _zero();
         euint64 withinLimit = FHE.select(FHE.le(amount, ceiling), amount, zero);
@@ -88,6 +89,8 @@ contract HandoMandate is TokenApp {
         emit Processed(quote, FHE.toBytes32(moved));
         _afterPayment(quote, moved, zero);
     }
+
+    function _fundOrder(bytes32, uint64) internal virtual {}
 
     function _consume(bytes32) internal virtual {
         require(!consumed, "agent or consumed");

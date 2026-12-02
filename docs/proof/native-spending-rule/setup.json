@@ -1,0 +1,33 @@
+{
+  "chainId": 9800,
+  "owner": "qor1jejw2lxwrcvepmr66cga8z9wfyrpzgq5xddlsx",
+  "mandate": "0x0f4082c0c512337861ab48023b47a6d54a63f6c9",
+  "agent": "0x6e13487Ca35C657eb89a5Be5bf9E1117cece0422",
+  "relayer": "qor1dcf5sl9rt3jhawy6t0jml8s3zl8vuppzfdqtx5",
+  "creation": "0x6c8c2dd11c2a93a369717029be3922c2c17a46cd70ded309b445c99437e58022",
+  "configuration": "0x92a7618fb5ca678c20c9fdcda9b41cde977561e839309e6b0901fcf812350838",
+  "link": "68C78AF7CEB458E3D9F15D52700C88738B3B4B10F8BD4DEB559FF7D4942F59AD",
+  "balances": {
+    "height": "11142770",
+    "owner": {
+      "address": "0x9664E57cCe1e1990ec7aD611D388AE4906112014",
+      "qor": "0.647800025"
+    },
+    "agent": {
+      "address": "0x6e13487Ca35C657eb89a5Be5bf9E1117cece0422",
+      "qor": "0.8351965875"
+    },
+    "judge_agent": {
+      "address": "0x4ED21f7949BcE901Da11D6AdF49afB5cd86a229c",
+      "qor": "5.4617917"
+    },
+    "judge_relay": {
+      "address": "0x4A6aC770e74763b7a7BAB6A2b7FB1f819976555F",
+      "qor": "3.30313455"
+    },
+    "judge_deployer": {
+      "address": "0x3Bbd1B4B1E0A867893B01720718Ac02cd65C1eFE",
+      "qor": "59.24766825"
+    }
+  }
+}

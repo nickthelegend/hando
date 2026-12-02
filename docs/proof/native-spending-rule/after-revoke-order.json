@@ -1,0 +1,37 @@
+{
+  "chainId": 9800,
+  "mandate": "0x0f4082c0c512337861ab48023b47a6d54a63f6c9",
+  "session": "34f3213a-2935-4bb2-a785-f83eb130ae7c",
+  "hash": "017C424301D11401DD129722AFF972DF11DE2ECEB4DB8445E81EB58B1050FE22",
+  "buyer": "Local price comparison",
+  "price": 16,
+  "seller": "Ochre Press",
+  "reason": "017C424301D11401DD129722AFF972DF11DE2ECEB4DB8445E81EB58B1050FE22 · abstractaccount/10 · failed to execute message; message index: 0: linked key is unbound or revoked: authenticator not permitted for this action",
+  "verified": {
+    "messages": 13,
+    "actors": 4
+  },
+  "balances": {
+    "height": "11142963",
+    "owner": {
+      "address": "0x9664E57cCe1e1990ec7aD611D388AE4906112014",
+      "qor": "0.252824425"
+    },
+    "agent": {
+      "address": "0x6e13487Ca35C657eb89a5Be5bf9E1117cece0422",
+      "qor": "0.3515995875"
+    },
+    "judge_agent": {
+      "address": "0x4ED21f7949BcE901Da11D6AdF49afB5cd86a229c",
+      "qor": "5.4617917"
+    },
+    "judge_relay": {
+      "address": "0x4A6aC770e74763b7a7BAB6A2b7FB1f819976555F",
+      "qor": "3.30313455"
+    },
+    "judge_deployer": {
+      "address": "0x3Bbd1B4B1E0A867893B01720718Ac02cd65C1eFE",
+      "qor": "59.24766825"
+    }
+  }
+}

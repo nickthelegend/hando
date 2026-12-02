@@ -28,7 +28,7 @@ const abi = parseAbi([
  * @param {boolean} [o.simulate] eth_call the configure transaction from the owner first (default true)
  * @returns {Promise<{chainId:number, from:string, to:string, value:"0x0", data:string, scheme:string, simulated:boolean}>}
  */
-export async function sealBudget({ mandate, ceiling, suppliers, allowedSuppliers, tfhe, simulate = true,
+export async function sealBudget({ mandate, ceiling, suppliers, allowedSuppliers, nativeCap, tfhe, simulate = true,
   rpcUrl = DIANA.rpcUrl, gateway = DIANA.gateway, keyUrl, crsUrl, pub }) {
   const amount = BigInt(ceiling);
   if (amount < 0n || amount >= 2n ** 64n) throw Error("The ceiling must be a whole number from 0 to 2^64-1.");
@@ -42,6 +42,14 @@ export async function sealBudget({ mandate, ceiling, suppliers, allowedSuppliers
   const [chainId, owner, executor] = await Promise.all([pub.getChainId(), read("owner"), read("fhishExecutor")]);
   if (chainId !== DIANA.chainId && chainId !== DEVCHAIN)
     throw Error("sealBudget targets QoreChain Diana (9800) or a local Fhish devchain (98000); got chain " + chainId);
+  let nativeMessages;
+  if (nativeCap) {
+    if (chainId !== DIANA.chainId) throw Error("Native spending requires Diana chain 9800.");
+    await pub.readContract({ address: app, abi: parseAbi(["function reservedBacking(bytes32) view returns(uint256)"]),
+      functionName: "reservedBacking", args: ["0x" + "00".repeat(32)] });
+    const { nativeCapMessages } = await import("./native.mjs");
+    nativeMessages = await nativeCapMessages({ ...nativeCap, owner, mandate: app });
+  }
   const wasm = tfhe ?? (await import("node-tfhe"));
   const context = { chainId, executor, user: owner, app };
   let attest;
@@ -71,7 +79,7 @@ export async function sealBudget({ mandate, ceiling, suppliers, allowedSuppliers
   }
   const data = encodeFunctionData({ abi, functionName: "configure", args: [limit, candidates] });
   if (simulate) await pub.call({ account: owner, to: app, data, value: 0n });
-  return { chainId, from: owner, to: app, value: "0x0", data, scheme: chainId === DEVCHAIN ? "fhish-devchain" : inputScheme, simulated: simulate };
+  return { ...(nativeMessages && { nativeMessages }), chainId, from: owner, to: app, value: "0x0", data, scheme: chainId === DEVCHAIN ? "fhish-devchain" : inputScheme, simulated: simulate };
 }
 
 const DEVCHAIN = 98000;

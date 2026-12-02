@@ -1,0 +1,424 @@
+{
+  "tx": {
+    "body": {
+      "messages": [
+        {
+          "@type": "/qorechain.abstractaccount.v1.MsgUpdateSpendingRules",
+          "owner": "qor1jejw2lxwrcvepmr66cga8z9wfyrpzgq5xddlsx",
+          "account_address": "qor1jejw2lxwrcvepmr66cga8z9wfyrpzgq5xddlsx",
+          "rules": [
+            {
+              "id": "hando-purchases",
+              "daily_limit": "80",
+              "per_tx_limit": "20",
+              "allowed_denoms": [
+                "uqor"
+              ],
+              "enabled": true,
+              "allowed_evm_calls": [
+                "0x0f4082c0c512337861ab48023b47a6d54a63f6c9/0x5e5cb92b"
+              ],
+              "denom_limits": []
+            }
+          ]
+        },
+        {
+          "@type": "/qorechain.abstractaccount.v1.MsgRegisterAuthenticator",
+          "owner": "qor1jejw2lxwrcvepmr66cga8z9wfyrpzgq5xddlsx",
+          "account_address": "qor1jejw2lxwrcvepmr66cga8z9wfyrpzgq5xddlsx",
+          "scheme": "secp256k1",
+          "pubkey": "bhNIfKNcZX64mlvlv54RF87OBCI=",
+          "permissions": [
+            "evm"
+          ],
+          "expiry_unix": "1796219894",
+          "label": "Hando purchasing agent",
+          "possession_proof": "01B3yXekrOAljcWyfw+fHCK68ePcJx93HcC7Sh84clpj9BDmivH6SOz5NEtFKCbGWYEKWl3Cu6hAbF/R6Fe+lxw="
+        }
+      ],
+      "memo": "",
+      "timeout_height": "0",
+      "unordered": false,
+      "timeout_timestamp": null,
+      "extension_options": [
+        {
+          "@type": "/qorechain.pqc.v1.PQCHybridSignature",
+          "algorithm_id": 1,
+          "pqc_signature": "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",
+          "pqc_public_key": null
+        }
+      ],
+      "non_critical_extension_options": []
+    },
+    "auth_info": {
+      "signer_infos": [
+        {
+          "public_key": {
+            "@type": "/cosmos.evm.crypto.v1.ethsecp256k1.PubKey",
+            "key": "Ao1qgT5vspZDrcQlN8d6L0SDDFL75+vl9GTC/IrWPxMb"
+          },
+          "mode_info": {
+            "single": {
+              "mode": "SIGN_MODE_DIRECT"
+            }
+          },
+          "sequence": "22"
+        }
+      ],
+      "fee": {
+        "amount": [
+          {
+            "denom": "uqor",
+            "amount": "25501"
+          }
+        ],
+        "gas_limit": "255008",
+        "payer": "",
+        "granter": ""
+      },
+      "tip": null
+    },
+    "signatures": [
+      "ThqkHxvRyam6UbV8j5bvszwEE3DDELoRDAfhSbj76Td7e0fTegWRlVNNI8YYKfUxg89GGI5Oa0pEuLxvnfi7Kw=="
+    ]
+  },
+  "tx_response": {
+    "height": "11142801",
+    "txhash": "68C78AF7CEB458E3D9F15D52700C88738B3B4B10F8BD4DEB559FF7D4942F59AD",
+    "codespace": "",
+    "code": 0,
+    "data": "123E0A3C2F716F7265636861696E2E61627374726163746163636F756E742E76312E4D73675570646174655370656E64696E6752756C6573526573706F6E736512400A3E2F716F7265636861696E2E61627374726163746163636F756E742E76312E4D7367526567697374657241757468656E74696361746F72526573706F6E7365",
+    "raw_log": "",
+    "logs": [],
+    "info": "",
+    "gas_wanted": "255008",
+    "gas_used": "227235",
+    "tx": {
+      "@type": "/cosmos.tx.v1beta1.Tx",
+      "body": {
+        "messages": [
+          {
+            "@type": "/qorechain.abstractaccount.v1.MsgUpdateSpendingRules",
+            "owner": "qor1jejw2lxwrcvepmr66cga8z9wfyrpzgq5xddlsx",
+            "account_address": "qor1jejw2lxwrcvepmr66cga8z9wfyrpzgq5xddlsx",
+            "rules": [
+              {
+                "id": "hando-purchases",
+                "daily_limit": "80",
+                "per_tx_limit": "20",
+                "allowed_denoms": [
+                  "uqor"
+                ],
+                "enabled": true,
+                "allowed_evm_calls": [
+                  "0x0f4082c0c512337861ab48023b47a6d54a63f6c9/0x5e5cb92b"
+                ],
+                "denom_limits": []
+              }
+            ]
+          },
+          {
+            "@type": "/qorechain.abstractaccount.v1.MsgRegisterAuthenticator",
+            "owner": "qor1jejw2lxwrcvepmr66cga8z9wfyrpzgq5xddlsx",
+            "account_address": "qor1jejw2lxwrcvepmr66cga8z9wfyrpzgq5xddlsx",
+            "scheme": "secp256k1",
+            "pubkey": "bhNIfKNcZX64mlvlv54RF87OBCI=",
+            "permissions": [
+              "evm"
+            ],
+            "expiry_unix": "1796219894",
+            "label": "Hando purchasing agent",
+            "possession_proof": "01B3yXekrOAljcWyfw+fHCK68ePcJx93HcC7Sh84clpj9BDmivH6SOz5NEtFKCbGWYEKWl3Cu6hAbF/R6Fe+lxw="
+          }
+        ],
+        "memo": "",
+        "timeout_height": "0",
+        "unordered": false,
+        "timeout_timestamp": null,
+        "extension_options": [
+          {
+            "@type": "/qorechain.pqc.v1.PQCHybridSignature",
+            "algorithm_id": 1,
+            "pqc_signature": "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",
+            "pqc_public_key": null
+          }
+        ],
+        "non_critical_extension_options": []
+      },
+      "auth_info": {
+        "signer_infos": [
+          {
+            "public_key": {
+              "@type": "/cosmos.evm.crypto.v1.ethsecp256k1.PubKey",
+              "key": "Ao1qgT5vspZDrcQlN8d6L0SDDFL75+vl9GTC/IrWPxMb"
+            },
+            "mode_info": {
+              "single": {
+                "mode": "SIGN_MODE_DIRECT"
+              }
+            },
+            "sequence": "22"
+          }
+        ],
+        "fee": {
+          "amount": [
+            {
+              "denom": "uqor",
+              "amount": "25501"
+            }
+          ],
+          "gas_limit": "255008",
+          "payer": "",
+          "granter": ""
+        },
+        "tip": null
+      },
+      "signatures": [
+        "ThqkHxvRyam6UbV8j5bvszwEE3DDELoRDAfhSbj76Td7e0fTegWRlVNNI8YYKfUxg89GGI5Oa0pEuLxvnfi7Kw=="
+      ]
+    },
+    "timestamp": "2026-12-02T10:58:45Z",
+    "events": [
+      {
+        "type": "pqc_verify",
+        "attributes": [
+          {
+            "key": "address",
+            "value": "qor1jejw2lxwrcvepmr66cga8z9wfyrpzgq5xddlsx",
+            "index": true
+          },
+          {
+            "key": "key_type",
+            "value": "hybrid",
+            "index": true
+          },
+          {
+            "key": "algorithm_id",
+            "value": "dilithium5",
+            "index": true
+          },
+          {
+            "key": "hybrid_mode",
+            "value": "required",
+            "index": true
+          },
+          {
+            "key": "status",
+            "value": "algorithm_active",
+            "index": true
+          }
+        ]
+      },
+      {
+        "type": "pqc_hybrid_verify",
+        "attributes": [
+          {
+            "key": "address",
+            "value": "qor1jejw2lxwrcvepmr66cga8z9wfyrpzgq5xddlsx",
+            "index": true
+          },
+          {
+            "key": "algorithm_id",
+            "value": "dilithium5",
+            "index": true
+          },
+          {
+            "key": "status",
+            "value": "verified",
+            "index": true
+          }
+        ]
+      },
+      {
+        "type": "ai_anomaly_check",
+        "attributes": [
+          {
+            "key": "score_millionths",
+            "value": "0",
+            "index": true
+          },
+          {
+            "key": "action",
+            "value": "allow",
+            "index": true
+          },
+          {
+            "key": "is_anomalous",
+            "value": "false",
+            "index": true
+          }
+        ]
+      },
+      {
+        "type": "coin_spent",
+        "attributes": [
+          {
+            "key": "spender",
+            "value": "qor1jejw2lxwrcvepmr66cga8z9wfyrpzgq5xddlsx",
+            "index": true
+          },
+          {
+            "key": "amount",
+            "value": "25501uqor",
+            "index": true
+          }
+        ]
+      },
+      {
+        "type": "coin_received",
+        "attributes": [
+          {
+            "key": "receiver",
+            "value": "qor17xpfvakm2amg962yls6f84z3kell8c5lyj5r7l",
+            "index": true
+          },
+          {
+            "key": "amount",
+            "value": "25501uqor",
+            "index": true
+          }
+        ]
+      },
+      {
+        "type": "transfer",
+        "attributes": [
+          {
+            "key": "recipient",
+            "value": "qor17xpfvakm2amg962yls6f84z3kell8c5lyj5r7l",
+            "index": true
+          },
+          {
+            "key": "sender",
+            "value": "qor1jejw2lxwrcvepmr66cga8z9wfyrpzgq5xddlsx",
+            "index": true
+          },
+          {
+            "key": "amount",
+            "value": "25501uqor",
+            "index": true
+          }
+        ]
+      },
+      {
+        "type": "message",
+        "attributes": [
+          {
+            "key": "sender",
+            "value": "qor1jejw2lxwrcvepmr66cga8z9wfyrpzgq5xddlsx",
+            "index": true
+          }
+        ]
+      },
+      {
+        "type": "tx",
+        "attributes": [
+          {
+            "key": "fee",
+            "value": "25501uqor",
+            "index": true
+          },
+          {
+            "key": "fee_payer",
+            "value": "qor1jejw2lxwrcvepmr66cga8z9wfyrpzgq5xddlsx",
+            "index": true
+          }
+        ]
+      },
+      {
+        "type": "tx",
+        "attributes": [
+          {
+            "key": "acc_seq",
+            "value": "qor1jejw2lxwrcvepmr66cga8z9wfyrpzgq5xddlsx/22",
+            "index": true
+          }
+        ]
+      },
+      {
+        "type": "tx",
+        "attributes": [
+          {
+            "key": "signature",
+            "value": "ThqkHxvRyam6UbV8j5bvszwEE3DDELoRDAfhSbj76Td7e0fTegWRlVNNI8YYKfUxg89GGI5Oa0pEuLxvnfi7Kw==",
+            "index": true
+          }
+        ]
+      },
+      {
+        "type": "message",
+        "attributes": [
+          {
+            "key": "action",
+            "value": "/qorechain.abstractaccount.v1.MsgUpdateSpendingRules",
+            "index": true
+          },
+          {
+            "key": "sender",
+            "value": "qor1jejw2lxwrcvepmr66cga8z9wfyrpzgq5xddlsx",
+            "index": true
+          },
+          {
+            "key": "module",
+            "value": "abstractaccount",
+            "index": true
+          },
+          {
+            "key": "msg_index",
+            "value": "0",
+            "index": true
+          }
+        ]
+      },
+      {
+        "type": "message",
+        "attributes": [
+          {
+            "key": "action",
+            "value": "/qorechain.abstractaccount.v1.MsgRegisterAuthenticator",
+            "index": true
+          },
+          {
+            "key": "sender",
+            "value": "qor1jejw2lxwrcvepmr66cga8z9wfyrpzgq5xddlsx",
+            "index": true
+          },
+          {
+            "key": "module",
+            "value": "abstractaccount",
+            "index": true
+          },
+          {
+            "key": "msg_index",
+            "value": "1",
+            "index": true
+          }
+        ]
+      },
+      {
+        "type": "aa_register_authenticator",
+        "attributes": [
+          {
+            "key": "account",
+            "value": "qor1jejw2lxwrcvepmr66cga8z9wfyrpzgq5xddlsx",
+            "index": true
+          },
+          {
+            "key": "scheme",
+            "value": "secp256k1",
+            "index": true
+          },
+          {
+            "key": "expiry",
+            "value": "2026-12-02T13:58:14Z",
+            "index": true
+          },
+          {
+            "key": "msg_index",
+            "value": "1",
+            "index": true
+          }
+        ]
+      }
+    ]
+  }
+}

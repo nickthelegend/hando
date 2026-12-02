@@ -1,0 +1,8 @@
+{
+  "config": {
+    "enabled": true,
+    "max_session_keys": 10,
+    "max_spending_rules": 5,
+    "default_session_ttl": "86400"
+  }
+}

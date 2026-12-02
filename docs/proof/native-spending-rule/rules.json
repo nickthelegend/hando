@@ -1,0 +1,18 @@
+{
+  "rules": [
+    {
+      "id": "hando-purchases",
+      "daily_limit": "80",
+      "per_tx_limit": "20",
+      "allowed_denoms": [
+        "uqor"
+      ],
+      "enabled": true,
+      "allowed_evm_calls": [
+        "0x0f4082c0c512337861ab48023b47a6d54a63f6c9/0x5e5cb92b"
+      ],
+      "denom_limits": []
+    }
+  ],
+  "authenticator_rules": []
+}

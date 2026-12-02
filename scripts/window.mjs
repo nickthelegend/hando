@@ -57,6 +57,7 @@ export async function sendNative(
   messages,
   mode = "hybrid",
   maxFeeUqor,
+  { simulationGas = 850000n, fixedGas, minimumGas = 0n, acceptFailedReceipt = false, onBroadcast } = {},
 ) {
   const { account } = await get(
     "/cosmos/auth/v1beta1/accounts/" + sender.bech32,
@@ -87,20 +88,21 @@ export async function sendNative(
       signBytesVersion: "v2",
     }).txBytes;
   }
-  const sim = await simulateTx({
-    rest,
-    txBytes: sign(850000n),
-    exactSimulation: true,
-  });
-  assert(sim.gasUsed > 0n);
-  const gas = (sim.gasUsed * 110n + 99n) / 100n + 5000n;
+  let gas = fixedGas;
+  if (gas === undefined) {
+    const sim = await simulateTx({ rest, txBytes: sign(simulationGas), exactSimulation: true });
+    assert(sim.gasUsed > 0n);
+    gas = (sim.gasUsed * 110n + 99n) / 100n + 5000n;
+    if (gas < minimumGas) gas = minimumGas;
+  } else if (maxFeeUqor == null) throw Error("An explicit gas limit needs a fee cap.");
   const feeUqor = (gas + 9n) / 10n;
   if (maxFeeUqor != null && feeUqor > BigInt(maxFeeUqor)) throw Error("Native fee exceeds reservation");
   const txBytes = sign(gas);
   const hash = createHash("sha256").update(txBytes).digest("hex").toUpperCase();
   const sent = await broadcastTx({ rest, txBytes });
-  assert.equal(sent.code, 0);
+  assert.equal(sent.code, 0, "Diana CheckTx " + sent.code + ": " + sent.log);
   assert.equal(sent.txhash, hash);
+  await onBroadcast?.(hash);
   for (let i = 0; i < 65; i++) {
     const tx = await get("/cosmos/tx/v1beta1/txs/" + hash).catch(() => null);
     if (!tx) {
@@ -108,7 +110,9 @@ export async function sendNative(
       continue;
     }
     const receipt = tx.tx_response;
-    assert.equal(Number(receipt.code), 0);
+    if (Number(receipt.code) && acceptFailedReceipt) return { hash, block: Number(receipt.height),
+      code: receipt.code, codespace: receipt.codespace, reason: receipt.raw_log, feeUqor: String(feeUqor) };
+    assert.equal(Number(receipt.code), 0, receipt.raw_log);
     if (mode === "hybrid")
       assert(
         receipt.events.some(
