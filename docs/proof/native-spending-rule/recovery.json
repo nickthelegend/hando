@@ -1,0 +1,366 @@
+{
+  "checkedAt": "2026-12-02T12:43:43.213Z",
+  "block": 11147107,
+  "network": "Diana",
+  "chainId": 9800,
+  "sourceTx": "CCFA6F81309140A5645312A31095D9ACAFD2E3154333C6A4AE16857D40404DC2",
+  "operations": {
+    "block": 11142836,
+    "first": 1792,
+    "last": 1806,
+    "oracleRequestEvents": 0
+  },
+  "archiveSha256": "e4361bb43bc1e38a3ca91acc901df318f3dec3effb77f97a6dd241353d3eeee8",
+  "backup": {
+    "takenAt": "2026-12-02T12:21:38Z",
+    "checkpointOperations": 1804,
+    "batches": 173
+  },
+  "coprocessor": {
+    "start": "2026-12-02T12:25:10.503826675Z",
+    "statusSamples": [
+      {
+        "at": "2026-12-02T12:40:15Z",
+        "ops": 1834,
+        "batches": 175,
+        "stats": {
+          "evaluated": 15,
+          "inputs": 4,
+          "batches": 2,
+          "evalMs": 8564,
+          "errors": 0
+        }
+      },
+      {
+        "at": "2026-12-02T12:43:43.213Z",
+        "ops": 1834,
+        "batches": 175,
+        "stats": {
+          "evaluated": 15,
+          "inputs": 4,
+          "batches": 2,
+          "evalMs": 8564,
+          "errors": 0
+        }
+      }
+    ],
+    "logCounts": {
+      "at": "2026-12-02T12:41:12.483185+00:00",
+      "leafCountMismatch": 0,
+      "failedTicks": 0
+    }
+  },
+  "posted": {
+    "batch": 173,
+    "first": 1792,
+    "last": 1819,
+    "root": "0xa3415355e5c68b114b7074c7c459765ca8ba7caf8bf65d5dbc63f7090cb58141",
+    "block": 11146374,
+    "evm": "0x895bfefe6b86bcdb14ae73ca05606358d7097c671e3d9660f029cb4113726500",
+    "cosmos": "BD2B624DAF2A7504C991E0C92013809A0920C630FE1A234CF3257E70121B4247",
+    "verifiedMerkleLeaves": 28
+  },
+  "hostedWatchtower": {
+    "url": "https://fhish-api.201-18-198-162.sslip.io/watchtower/status",
+    "before": {
+      "phase": "following",
+      "indexedBlock": 11146316,
+      "lastCompletedAt": "2026-12-02T12:24:26.031Z",
+      "observedBatches": 173,
+      "replayed": 173,
+      "leaves": 1838,
+      "matched": 1837,
+      "differences": 1,
+      "finalizedDifferences": 0,
+      "unavailable": 0,
+      "pendingLeaves": 0,
+      "lastError": null
+    },
+    "after": {
+      "phase": "following",
+      "indexedBlock": 11147097,
+      "lastCompletedAt": "2026-12-02T12:43:29.397Z",
+      "observedBatches": 175,
+      "replayed": 175,
+      "leaves": 1881,
+      "matched": 1880,
+      "differences": 1,
+      "finalizedDifferences": 0,
+      "unavailable": 0,
+      "pendingLeaves": 0,
+      "lastError": null,
+      "reconstructedFromCalldata": 15
+    },
+    "recoveryBatch": {
+      "id": 173,
+      "epoch": "vps",
+      "storedStatus": "Pending",
+      "chainStatus": "Finalized",
+      "final": true,
+      "finalAt": 11146434,
+      "leaves": 28,
+      "replay": {
+        "tx": "0x895bfefe6b86bcdb14ae73ca05606358d7097c671e3d9660f029cb4113726500",
+        "matched": 28,
+        "differences": [],
+        "unavailable": [],
+        "calldataOperations": [
+          {
+            "seq": 1792,
+            "block": 11142836,
+            "tx": "CCFA6F81309140A5645312A31095D9ACAFD2E3154333C6A4AE16857D40404DC2"
+          },
+          {
+            "seq": 1793,
+            "block": 11142836,
+            "tx": "CCFA6F81309140A5645312A31095D9ACAFD2E3154333C6A4AE16857D40404DC2"
+          },
+          {
+            "seq": 1794,
+            "block": 11142836,
+            "tx": "CCFA6F81309140A5645312A31095D9ACAFD2E3154333C6A4AE16857D40404DC2"
+          },
+          {
+            "seq": 1795,
+            "block": 11142836,
+            "tx": "CCFA6F81309140A5645312A31095D9ACAFD2E3154333C6A4AE16857D40404DC2"
+          },
+          {
+            "seq": 1796,
+            "block": 11142836,
+            "tx": "CCFA6F81309140A5645312A31095D9ACAFD2E3154333C6A4AE16857D40404DC2"
+          },
+          {
+            "seq": 1797,
+            "block": 11142836,
+            "tx": "CCFA6F81309140A5645312A31095D9ACAFD2E3154333C6A4AE16857D40404DC2"
+          },
+          {
+            "seq": 1798,
+            "block": 11142836,
+            "tx": "CCFA6F81309140A5645312A31095D9ACAFD2E3154333C6A4AE16857D40404DC2"
+          },
+          {
+            "seq": 1799,
+            "block": 11142836,
+            "tx": "CCFA6F81309140A5645312A31095D9ACAFD2E3154333C6A4AE16857D40404DC2"
+          },
+          {
+            "seq": 1800,
+            "block": 11142836,
+            "tx": "CCFA6F81309140A5645312A31095D9ACAFD2E3154333C6A4AE16857D40404DC2"
+          },
+          {
+            "seq": 1801,
+            "block": 11142836,
+            "tx": "CCFA6F81309140A5645312A31095D9ACAFD2E3154333C6A4AE16857D40404DC2"
+          },
+          {
+            "seq": 1802,
+            "block": 11142836,
+            "tx": "CCFA6F81309140A5645312A31095D9ACAFD2E3154333C6A4AE16857D40404DC2"
+          },
+          {
+            "seq": 1803,
+            "block": 11142836,
+            "tx": "CCFA6F81309140A5645312A31095D9ACAFD2E3154333C6A4AE16857D40404DC2"
+          },
+          {
+            "seq": 1804,
+            "block": 11142836,
+            "tx": "CCFA6F81309140A5645312A31095D9ACAFD2E3154333C6A4AE16857D40404DC2"
+          },
+          {
+            "seq": 1805,
+            "block": 11142836,
+            "tx": "CCFA6F81309140A5645312A31095D9ACAFD2E3154333C6A4AE16857D40404DC2"
+          },
+          {
+            "seq": 1806,
+            "block": 11142836,
+            "tx": "CCFA6F81309140A5645312A31095D9ACAFD2E3154333C6A4AE16857D40404DC2"
+          }
+        ]
+      }
+    },
+    "buyerBatch": {
+      "id": 174,
+      "epoch": "vps",
+      "storedStatus": "Pending",
+      "chainStatus": "Finalized",
+      "final": true,
+      "finalAt": 11146627,
+      "leaves": 15,
+      "replay": {
+        "tx": "0x0d0b93e81c503e8d43b8187a22dc43cae06adb47c10e9da7c3fb833c2cb2ef8c",
+        "matched": 15,
+        "differences": [],
+        "unavailable": []
+      }
+    }
+  },
+  "independentReplay": {
+    "service": "isolated read-only replay",
+    "batchId": 173,
+    "matched": 28,
+    "differences": 0,
+    "unavailable": 0,
+    "leaves": [
+      {
+        "seq": 1792,
+        "op": "trivial",
+        "digest": "0x17010766084b1f2468a576854e27e97ad4944c942710e1ddedf69e738e2eca5c"
+      },
+      {
+        "seq": 1793,
+        "op": "add",
+        "digest": "0xedb3754412008a35121b8c49770b4df26531bfe7fbaf2332fe25919530a32e50"
+      },
+      {
+        "seq": 1794,
+        "op": "trivial",
+        "digest": "0x9ab22969bd667a9dcf1dfee7f06ef9c77f5f6759ae5e40c6197646c262ba2599"
+      },
+      {
+        "seq": 1795,
+        "op": "add",
+        "digest": "0xf8fc6380ba22c5fe60ccea0f349a12b791db94571533e1bd315e6a6a9e89d004"
+      },
+      {
+        "seq": 1796,
+        "op": "trivial",
+        "digest": "0x17010766084b1f2468a576854e27e97ad4944c942710e1ddedf69e738e2eca5c"
+      },
+      {
+        "seq": 1797,
+        "op": "trivial",
+        "digest": "0x9ab22969bd667a9dcf1dfee7f06ef9c77f5f6759ae5e40c6197646c262ba2599"
+      },
+      {
+        "seq": 1798,
+        "op": "le",
+        "digest": "0x92355b5d1db8170af5c584784de82755302efbe673ee5492ea87cf869e44c353"
+      },
+      {
+        "seq": 1799,
+        "op": "select",
+        "digest": "0xe45e6222672a5880d5050eb43d1cc6309344f123ed1b55ac5bc609e06cb21baa"
+      },
+      {
+        "seq": 1800,
+        "op": "select",
+        "digest": "0xffef00b26c51b28944bfcedd474bf62ee8fb659544f12ffe4da95cca9da06243"
+      },
+      {
+        "seq": 1801,
+        "op": "le",
+        "digest": "0x81e9feeb16651dc560f7bd23125ff8fe84024d00f72447181582e1fde6022091"
+      },
+      {
+        "seq": 1802,
+        "op": "trivial",
+        "digest": "0x9ab22969bd667a9dcf1dfee7f06ef9c77f5f6759ae5e40c6197646c262ba2599"
+      },
+      {
+        "seq": 1803,
+        "op": "select",
+        "digest": "0x12a4d1068c2d42a445d982d9d5d7ad4454f10699bdb6836bf2f18bf50982d91a"
+      },
+      {
+        "seq": 1804,
+        "op": "sub",
+        "digest": "0x81d5e5c7be43907cb74ae8009afec4c79157362ac6c9cfc001afca70bb298ad2"
+      },
+      {
+        "seq": 1805,
+        "op": "add",
+        "digest": "0x3ccb598c14f7b1805d1e0ed85ddaa334f339ad995b17e9f81ea5f2a8265b28b1"
+      },
+      {
+        "seq": 1806,
+        "op": "eq",
+        "digest": "0x8273d752b6317a0dd4b28f71939592a6690104aeb4f48e2b1f8729bd55cf9455"
+      },
+      {
+        "seq": 1807,
+        "op": "trivial",
+        "digest": "0x9ab22969bd667a9dcf1dfee7f06ef9c77f5f6759ae5e40c6197646c262ba2599"
+      },
+      {
+        "seq": 1808,
+        "op": "trivial",
+        "digest": "0xe88fa50c7b664405bd6e69000181ca71c68b567ca3cdb9b2899482c9ede67166"
+      },
+      {
+        "seq": 1809,
+        "op": "add",
+        "digest": "0xde064883adc39b2af08de24fd5778def1a32a0e6a05b68955053f95df9a68d08"
+      },
+      {
+        "seq": 1810,
+        "op": "trivial",
+        "digest": "0x9ab22969bd667a9dcf1dfee7f06ef9c77f5f6759ae5e40c6197646c262ba2599"
+      },
+      {
+        "seq": 1811,
+        "op": "trivial",
+        "digest": "0xe88fa50c7b664405bd6e69000181ca71c68b567ca3cdb9b2899482c9ede67166"
+      },
+      {
+        "seq": 1812,
+        "op": "add",
+        "digest": "0xde064883adc39b2af08de24fd5778def1a32a0e6a05b68955053f95df9a68d08"
+      },
+      {
+        "seq": 1813,
+        "op": "trivial",
+        "digest": "0x9ab22969bd667a9dcf1dfee7f06ef9c77f5f6759ae5e40c6197646c262ba2599"
+      },
+      {
+        "seq": 1814,
+        "op": "trivial",
+        "digest": "0xe88fa50c7b664405bd6e69000181ca71c68b567ca3cdb9b2899482c9ede67166"
+      },
+      {
+        "seq": 1815,
+        "op": "add",
+        "digest": "0xde064883adc39b2af08de24fd5778def1a32a0e6a05b68955053f95df9a68d08"
+      },
+      {
+        "seq": 1816,
+        "op": "input",
+        "digest": "0x6cea81b69e5526b9139be5bfcfbd3bd8145ab5866f46dfdc35d24cb1992d7b56"
+      },
+      {
+        "seq": 1817,
+        "op": "input",
+        "digest": "0x8aaaae0e3ae32c2e57fb19cf8e9df86a3af5cc5182a73c90898719c3c4857a0c"
+      },
+      {
+        "seq": 1818,
+        "op": "input",
+        "digest": "0xdae0c49d19a4ab81d4a49f01e92a187125f5866a0a079030afd0049bd6976139"
+      },
+      {
+        "seq": 1819,
+        "op": "input",
+        "digest": "0xb56f82ec13ea58476be63290859f480fa9d765c9ec9a4f03f186946560715fcf"
+      }
+    ],
+    "evaluatorSha256": "a44661cd2a0ff101b7a46c36e0f04a030ed698c8ae800a84fb9abc3114786abb",
+    "evaluationKeySha3_256": "7765a313ed29741345c0991f8c90f83eedca87672b3d2c561a75fe9149297e4e",
+    "rayonThreads": 1,
+    "cpu": "AMD EPYC 9355P"
+  },
+  "pilot": {
+    "requestId": 32,
+    "fulfilled": false,
+    "movementIndexed": true,
+    "checkedAtBlock": 11147107,
+    "callbackBlock": 0,
+    "callbackCount": 0,
+    "handle": "0x0cf3771508f6184409b21fade1c5009aa2827f91a68e5a51ea6a8fa4c88e0001",
+    "requester": "0x0F4082C0c512337861Ab48023B47a6d54A63F6c9",
+    "requestBlock": 11142836
+  }
+}
