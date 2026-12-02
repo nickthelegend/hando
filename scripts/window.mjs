@@ -57,13 +57,13 @@ export async function sendNative(
   messages,
   mode = "hybrid",
   maxFeeUqor,
-  { simulationGas = 850000n, fixedGas, minimumGas = 0n, acceptFailedReceipt = false, onBroadcast } = {},
+  { simulationGas = 850000n, fixedGas, minimumGas = 0n, acceptFailedReceipt = false, onBroadcast, memo } = {},
 ) {
   const { account } = await get(
     "/cosmos/auth/v1beta1/accounts/" + sender.bech32,
   );
   const native = account.base_account ?? account;
-  const bodyBytes = message(...messages.map((m) => field(1, encodeAny(m))));
+  const bodyBytes = message(...messages.map((m) => field(1, encodeAny(m))), ...(memo ? [field(2, memo)] : []));
   const pubKey = encodeAny({
     typeUrl: "/cosmos.evm.crypto.v1.ethsecp256k1.PubKey",
     value: field(1, classical.publicKey),
