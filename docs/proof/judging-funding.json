@@ -1,0 +1,119 @@
+{
+  "network": "qorechain-diana",
+  "chainId": 9800,
+  "status": "blocked",
+  "blocker": "Native transfers require the deployer’s ML-DSA credential. The Fhish funding signer reads it from a separate seed file outside the authorized environment file.",
+  "addresses": {
+    "agent": "0x4ED21f7949BcE901Da11D6AdF49afB5cd86a229c",
+    "relay": "0x4A6aC770e74763b7a7BAB6A2b7FB1f819976555F",
+    "deployer": "0x3Bbd1B4B1E0A867893B01720718Ac02cd65C1eFE"
+  },
+  "signerSource": "Read-only setup() on the running Hando API, using mandate.agent and relay.client.account.address.",
+  "before": {
+    "block": 11118593,
+    "blockHash": "0xda28a56020f327e5e5c0f0bee4dbc7c60d51c14c2d05cced522ffd73aaee6b06",
+    "blockTimeUTC": "2026-12-02T01:09:56.000Z",
+    "balancesQor": {
+      "agent": "0.6161547",
+      "relay": "0.63128855",
+      "deployer": "17.5428956375"
+    }
+  },
+  "sizing": {
+    "source": "docs/proof/diana-matrix/admissions.json",
+    "samples": [
+      {
+        "session": "9d2bd40b-ea91-44b4-bd60-990765fa39b0",
+        "agent": {
+          "tx": "0xedfe7b90b7c75068cb63eac48ea09c265c5f822b084633c621b4e7abce4ead23",
+          "windowFeeUqor": "21370",
+          "gasQor": "0.19309725",
+          "goodsQor": "0",
+          "chargeQor": "0.21446725"
+        },
+        "relay": {
+          "tx": "0x6e1f413830193a63cacb996ad5b5b1654e1890173abceacff3f4d1c3063a7f78",
+          "windowFeeUqor": "21359",
+          "gasQor": "0.076548825",
+          "goodsQor": "0",
+          "chargeQor": "0.097907825"
+        },
+        "chargeQor": "0.312375075"
+      },
+      {
+        "session": "d8bc0857-fb73-482b-baf9-6ba48d9a0aff",
+        "agent": {
+          "tx": "0xfc8e6c08c9360087656e588af8b51708f80481a774dc0521a5486ce2d9152fbe",
+          "windowFeeUqor": "21359",
+          "gasQor": "0.1834414875",
+          "goodsQor": "0",
+          "chargeQor": "0.2048004875"
+        },
+        "relay": {
+          "tx": "0xc3c37d2f11408a2301328ab83ed2a647299d3054607884c47028913787b8949d",
+          "windowFeeUqor": "21359",
+          "gasQor": "0.0764528625",
+          "goodsQor": "0",
+          "chargeQor": "0.0978118625"
+        },
+        "chargeQor": "0.30261235"
+      },
+      {
+        "session": "d466a2d7-3de2-43ba-9c3a-1a9aebbbd703",
+        "agent": {
+          "tx": "0x49e474a1997058d3454853036cccdd11bec3f31397bd4f86968740d3bdd9562b",
+          "windowFeeUqor": "21359",
+          "gasQor": "0.1834306875",
+          "goodsQor": "0",
+          "chargeQor": "0.2047896875"
+        },
+        "relay": {
+          "tx": "0x1c3bde106ca8f471528d81342b56220ff584cd593aecf2de08cc066c9ca74228",
+          "windowFeeUqor": "21367",
+          "gasQor": "0.0764839125",
+          "goodsQor": "0",
+          "chargeQor": "0.0978509125"
+        },
+        "chargeQor": "0.3026406"
+      }
+    ],
+    "sampleSumQor": "0.917628025",
+    "meanChargeQorApprox": 0.30587600833333334,
+    "dailyCapQor": "1.4",
+    "reservationPerAdmissionQor": "0.5951",
+    "runsPerDayAtMean": 3,
+    "admissionFormula": "1 + floor((dailyCap - reservation) / meanCharge), assuming each run reconciles before the next admission.",
+    "daysAtFullAdmission": 8,
+    "runsAtFullAdmission": 24,
+    "observedSpendForEightDaysQor": "7.3410242",
+    "headroomPercent": 30,
+    "spendWithHeadroomQor": "9.54333146",
+    "walletTargets": {
+      "agent": {
+        "chargesWithHeadroomQor": "6.49019722",
+        "reserveQor": "0.3451",
+        "targetBalanceQor": "6.83529722",
+        "topUpUqor": "6219143"
+      },
+      "relay": {
+        "chargesWithHeadroomQor": "3.05313424",
+        "reserveQor": "0.25",
+        "targetBalanceQor": "3.30313424",
+        "topUpUqor": "2671846"
+      }
+    },
+    "deployerFloorQor": "6"
+  },
+  "coverage": {
+    "runsAtMeanBeforeFunding": 2,
+    "nextAllowanceResetUTC": "2026-12-03T00:00:00Z"
+  },
+  "transfers": [],
+  "signingRequirements": {
+    "block": 11118593,
+    "hybridSignatureMode": "required",
+    "allowClassicalFallback": false,
+    "deployerEvmWindowLive": false,
+    "deployerEvmWindowExpiryBlock": 11081000
+  }
+}

@@ -2,6 +2,8 @@
 
 ## Hando release checks
 
+**Judging refill blocked.** At Diana block 11,118,593 the agent held 0.6161547 QOR and the relay held 0.63128855 QOR. Funding requires authorization for the Fhish signer’s separate ML-DSA credential. The December 2 funding check used read-only API and chain queries. [Balances and reconciled charges](docs/proof/judging-funding.json)
+
 The December 2 claims audit repeated the public receipt, local Node, Solidity, process-permission, admission, privacy-scan and signed-out browser checks. The stress campaigns and private validator figures below describe archived runs. [Full claim index](docs/CLAIMS.md) · [Recheck output](docs/proof/claims-recheck.json)
 
 | Check | Observed result |

@@ -2,6 +2,8 @@
 
 ## December 2 public Diana run
 
+**Judging refill blocked.** The December 3 reset opens capacity for about two runs at observed prices. The eight-day plan needs 6.219143 QOR for the agent and 2.671846 QOR for the relay. The Fhish signer requires permission to read its ML-DSA credential outside the deployer environment file. [Balances and sizing](proof/judging-funding.json)
+
 The public desk submitted three denied Margin Supply orders. Batches 91–93 and committee checks 24–26 confirmed zero movement. The verified matrix also includes the December 1 premium and standard controls. **Fresh premium and standard orders are blocked until the December 3 00:00 UTC allowance reset.** The December 2 ledger reconciled 0.917628025 QOR and has 0.482371975 QOR left. Admission requires 0.5951 QOR, a shortfall of 0.112728025 QOR in daily capacity. Both controls returned HTTP 429. [Public Diana matrix](../README.md#public-diana-matrix) · [Admissions](proof/diana-matrix/admissions.json)
 
 The hosted API was redeployed with its existing image, 256 MiB limit and read-only root. The first public desk order followed the original attested ceiling and Margin membership into the executor's order operations. The public Node ingress check independently verified a freshly proven input against the registered attestor. [Desk receipt](proof/diana-matrix/public-desk.json) · [Fresh input verification](proof/diana-input-ingress.json)
