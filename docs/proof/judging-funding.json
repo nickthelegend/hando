@@ -1,8 +1,7 @@
 {
   "network": "qorechain-diana",
   "chainId": 9800,
-  "status": "blocked",
-  "blocker": "Native transfers require the deployer’s ML-DSA credential. The Fhish funding signer reads it from a separate seed file outside the authorized environment file.",
+  "status": "confirmed",
   "addresses": {
     "agent": "0x4ED21f7949BcE901Da11D6AdF49afB5cd86a229c",
     "relay": "0x4A6aC770e74763b7a7BAB6A2b7FB1f819976555F",
@@ -106,14 +105,75 @@
   },
   "coverage": {
     "runsAtMeanBeforeFunding": 2,
-    "nextAllowanceResetUTC": "2026-12-03T00:00:00Z"
+    "nextAllowanceResetUTC": "2026-12-03T00:00:00Z",
+    "estimatedRunsAtObservedMean": 32,
+    "withThirtyPercentHeadroom": {
+      "fromUTC": "2026-12-03",
+      "throughUTC": "2026-12-10",
+      "runsPerDay": 3,
+      "totalRuns": 24
+    },
+    "spreadAcrossJudgingAtObservedMean": {
+      "fromUTC": "2026-12-03",
+      "throughUTC": "2026-12-15",
+      "runsPerDay": 2,
+      "totalRuns": 26
+    },
+    "assumptions": "Dates are inclusive. Estimates use the observed per-signer mean charges and require both admission reserves before each run. The desk does not pace demand across days."
   },
-  "transfers": [],
+  "transfers": [
+    {
+      "role": "agent",
+      "from": "0x3Bbd1B4B1E0A867893B01720718Ac02cd65C1eFE",
+      "to": "0x4ED21f7949BcE901Da11D6AdF49afB5cd86a229c",
+      "hash": "2C3FD310C87FB05A20C96F39EDFCC2C52E755EFCD0EC0750AF9F7202DF2D0FD7",
+      "explorer": "https://explore.qore.network/tx/2C3FD310C87FB05A20C96F39EDFCC2C52E755EFCD0EC0750AF9F7202DF2D0FD7",
+      "block": 11118819,
+      "timestampUTC": "2026-12-02T01:15:25Z",
+      "code": 0,
+      "hybridSignature": "verified",
+      "amountQor": "6.219143",
+      "feeUqor": "23154",
+      "gasUsed": "188817",
+      "recipientBalanceBeforeQor": "0.6161547",
+      "recipientBalanceAfterQor": "6.8352977",
+      "deployerBalanceAfterQor": "11.3005986375"
+    },
+    {
+      "role": "relay",
+      "from": "0x3Bbd1B4B1E0A867893B01720718Ac02cd65C1eFE",
+      "to": "0x4A6aC770e74763b7a7BAB6A2b7FB1f819976555F",
+      "hash": "1700B6295F105197598201792399C372DDEF14F234790F98CAD4EEDCFCA8DC92",
+      "explorer": "https://explore.qore.network/tx/1700B6295F105197598201792399C372DDEF14F234790F98CAD4EEDCFCA8DC92",
+      "block": 11118823,
+      "timestampUTC": "2026-12-02T01:15:31Z",
+      "code": 0,
+      "hybridSignature": "verified",
+      "amountQor": "2.671846",
+      "feeUqor": "23159",
+      "gasUsed": "188823",
+      "recipientBalanceBeforeQor": "0.63128855",
+      "recipientBalanceAfterQor": "3.30313455",
+      "deployerBalanceAfterQor": "8.6055936375"
+    }
+  ],
   "signingRequirements": {
     "block": 11118593,
     "hybridSignatureMode": "required",
     "allowClassicalFallback": false,
     "deployerEvmWindowLive": false,
     "deployerEvmWindowExpiryBlock": 11081000
+  },
+  "after": {
+    "block": 11118823,
+    "blockHash": "0xfb8ce864a0c3d7335083d71699fd86ef9adfa9406c9b30be14999b981b2e6f4a",
+    "blockTimeUTC": "2026-12-02T01:15:31.000Z",
+    "balancesQor": {
+      "agent": "6.8352977",
+      "relay": "3.30313455",
+      "deployer": "8.6055936375"
+    },
+    "totalTransferredQor": "8.890989",
+    "totalFeesQor": "0.046313"
   }
 }
